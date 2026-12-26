@@ -1,0 +1,31 @@
+# COMPASSを社内サーバーで動かす構成です。使い方は docs/deployment.md を参照してください。
+name: compass
+
+services:
+  compass:
+    build:
+      context: ..
+    image: compass:local
+    restart: unless-stopped
+    init: true
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      Schedule__InitialAdminEmail: ${COMPASS_ADMIN_EMAIL:-}
+      Schedule__InitialAdminPassword: ${COMPASS_ADMIN_PASSWORD:-}
+      Schedule__InitialAdminName: ${COMPASS_ADMIN_NAME:-システム管理者}
+      Mcp__Enabled: ${COMPASS_MCP_ENABLED:-false}
+    ports:
+      - "${COMPASS_HTTP_PORT:-8080}:8080"
+    volumes:
+      - compass-data:/data
+      - ./backups:/backups
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "5"
+
+volumes:
+  compass-data:

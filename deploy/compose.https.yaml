@@ -1,0 +1,28 @@
+# compose.yaml に重ねて使い、CaddyでHTTPS化します。
+services:
+  compass:
+    environment:
+      # 中継役が渡す接続元と通信方式を信用します。安全なCookieと、利用者ごとのログイン制限に必要です。
+      # 偽装を防ぐため、COMPASSのポートは直接公開しません。
+      ASPNETCORE_FORWARDEDHEADERS_ENABLED: "true"
+    ports: !reset []
+
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      compass:
+        condition: service_healthy
+    environment:
+      COMPASS_HOST: ${COMPASS_HOST:?.envにCOMPASS_HOSTを設定してください}
+      COMPASS_TLS: ${COMPASS_TLS:-internal}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./certs:/certs:ro
+      - caddy-data:/data
+
+volumes:
+  caddy-data:

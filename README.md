@@ -118,6 +118,7 @@ flowchart LR
 │   ├── performance/              # 大量案件・大量タスクの性能検証
 │   └── fixtures/                 # テスト用の案件データ
 ├── docs/                         # アーキテクチャ、DB設計、ロードマップ
+├── deploy/                       # 社内サーバー向けのCompose構成
 └── Dockerfile                    # フロントエンドとAPIの統合イメージ
 ```
 
@@ -201,7 +202,7 @@ docker run --rm \
 
 [http://127.0.0.1:8080/](http://127.0.0.1:8080/) を開きます。SQLiteのデータは`compass-data`ボリュームに保存されます。
 
-本番運用では`ASPNETCORE_ENVIRONMENT=Production`を指定し、初期管理者の作成経路と秘密情報を別途用意してください。
+社内サーバーで本番運用する場合は、HTTPS、初期管理者、バックアップを含む[配置手順](docs/deployment.md)を使ってください。
 
 ## 検証
 
@@ -338,6 +339,7 @@ docs: READMEに連携ロードマップを追加
 - [`docs/api-frontend-notes.md`](docs/api-frontend-notes.md): APIとフロントエンドの接続メモ
 - [`docs/frontend-architecture.md`](docs/frontend-architecture.md): フロントエンドの依存方向と責務境界
 - [`docs/mcp.md`](docs/mcp.md): ClaudeやChatGPTからの状況確認と更新
+- [`docs/deployment.md`](docs/deployment.md): 社内Linuxサーバーへの配置、更新、バックアップ、復元
 - [`docs/operations.md`](docs/operations.md): 監視、バックアップ、PostgreSQL、復元
 - [`docs/roadmap.md`](docs/roadmap.md): 現在の到達点と次の開発候補
 - [`docs/archive/README.md`](docs/archive/README.md): 過去の検証記録

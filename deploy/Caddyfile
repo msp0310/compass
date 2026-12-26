@@ -1,0 +1,7 @@
+{$COMPASS_HOST} {
+	# internal: Caddyが社内用の証明書を発行します。
+	# 会社の証明書を使う場合は、証明書と秘密鍵のパスを空白で区切って指定します。
+	tls {$COMPASS_TLS}
+	encode zstd gzip
+	reverse_proxy compass:8080
+}
