@@ -129,3 +129,8 @@ export const DependencyCascadeDialog = lazy(() =>
     default: module.DependencyCascadeDialog,
   })),
 );
+export const ProjectOverviewPanel = lazy(() =>
+  import("../features/projectOverview/components/ProjectOverviewPanel").then((module) => ({
+    default: module.ProjectOverviewPanel,
+  })),
+);

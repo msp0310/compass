@@ -651,6 +651,56 @@ namespace Schedule.Api.Infrastructure.PostgresMigrations
                     b.ToTable("ProjectIssues");
                 });
 
+            modelBuilder.Entity("Schedule.Api.Domain.ProjectLinkEntity", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Category")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("CreatedAt")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Note")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ProjectId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("UpdatedAt")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("UpdatedBy")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Url")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProjectId", "SortOrder");
+
+                    b.ToTable("ProjectLinks");
+                });
+
             modelBuilder.Entity("Schedule.Api.Domain.ProjectMemberEntity", b =>
                 {
                     b.Property<string>("ProjectId")
@@ -670,6 +720,32 @@ namespace Schedule.Api.Infrastructure.PostgresMigrations
                     b.HasIndex("MemberId");
 
                     b.ToTable("ProjectMembers");
+                });
+
+            modelBuilder.Entity("Schedule.Api.Domain.ProjectOverviewEntity", b =>
+                {
+                    b.Property<string>("ProjectId")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Body")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("UpdatedAt")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("UpdatedBy")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("integer");
+
+                    b.HasKey("ProjectId");
+
+                    b.ToTable("ProjectOverviews");
                 });
 
             modelBuilder.Entity("Schedule.Api.Domain.ProjectWorkLogEntity", b =>
@@ -1126,6 +1202,17 @@ namespace Schedule.Api.Infrastructure.PostgresMigrations
                     b.Navigation("Project");
                 });
 
+            modelBuilder.Entity("Schedule.Api.Domain.ProjectLinkEntity", b =>
+                {
+                    b.HasOne("Schedule.Api.Domain.ProjectEntity", "Project")
+                        .WithMany()
+                        .HasForeignKey("ProjectId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Project");
+                });
+
             modelBuilder.Entity("Schedule.Api.Domain.ProjectMemberEntity", b =>
                 {
                     b.HasOne("Schedule.Api.Domain.MemberEntity", "Member")
@@ -1141,6 +1228,17 @@ namespace Schedule.Api.Infrastructure.PostgresMigrations
                         .IsRequired();
 
                     b.Navigation("Member");
+
+                    b.Navigation("Project");
+                });
+
+            modelBuilder.Entity("Schedule.Api.Domain.ProjectOverviewEntity", b =>
+                {
+                    b.HasOne("Schedule.Api.Domain.ProjectEntity", "Project")
+                        .WithOne()
+                        .HasForeignKey("Schedule.Api.Domain.ProjectOverviewEntity", "ProjectId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Project");
                 });

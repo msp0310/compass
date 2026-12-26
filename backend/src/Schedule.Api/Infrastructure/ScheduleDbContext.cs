@@ -29,6 +29,8 @@ public class ScheduleDbContext(DbContextOptions options) : DbContext(options)
     public DbSet<ScheduleChangeLogEntity> ScheduleChangeLogs => Set<ScheduleChangeLogEntity>();
     public DbSet<ImportJobEntity> ImportJobs => Set<ImportJobEntity>();
     public DbSet<AuditLogEntity> AuditLogs => Set<AuditLogEntity>();
+    public DbSet<ProjectOverviewEntity> ProjectOverviews => Set<ProjectOverviewEntity>();
+    public DbSet<ProjectLinkEntity> ProjectLinks => Set<ProjectLinkEntity>();
     public DbSet<PjmgtIntegrationSettingEntity> PjmgtIntegrationSettings => Set<PjmgtIntegrationSettingEntity>();
 
     /// <summary>一意制約、複合キー、削除規則、検索用インデックスを設定します。</summary>
@@ -115,6 +117,18 @@ public class ScheduleDbContext(DbContextOptions options) : DbContext(options)
             .HasForeignKey(entity => entity.ProjectId)
             .OnDelete(DeleteBehavior.Cascade);
 
+        modelBuilder.Entity<ProjectOverviewEntity>()
+            .HasOne(entity => entity.Project)
+            .WithOne()
+            .HasForeignKey<ProjectOverviewEntity>(entity => entity.ProjectId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<ProjectLinkEntity>()
+            .HasOne(entity => entity.Project)
+            .WithMany()
+            .HasForeignKey(entity => entity.ProjectId)
+            .OnDelete(DeleteBehavior.Cascade);
+
         modelBuilder.Entity<TaskEntity>()
             .HasMany(entity => entity.Assignments)
             .WithOne(entity => entity.Task)
@@ -130,6 +144,8 @@ public class ScheduleDbContext(DbContextOptions options) : DbContext(options)
         modelBuilder.Entity<ProjectEntity>().HasIndex(entity => entity.TeamId);
         // アプリ側の期待バージョン確認に加え、DB更新時の競合も検知します。
         modelBuilder.Entity<ProjectEntity>().Property(entity => entity.Version).IsConcurrencyToken();
+        modelBuilder.Entity<ProjectOverviewEntity>().Property(entity => entity.Version).IsConcurrencyToken();
+        modelBuilder.Entity<ProjectLinkEntity>().HasIndex(entity => new { entity.ProjectId, entity.SortOrder });
         modelBuilder.Entity<ProjectMemberEntity>().HasIndex(entity => entity.MemberId);
         modelBuilder.Entity<ProjectIssueEntity>().HasIndex(entity => new { entity.ProjectId, entity.UpdatedAt });
         modelBuilder.Entity<ProjectWorkLogEntity>().HasIndex(entity => new { entity.ProjectId, entity.Date });

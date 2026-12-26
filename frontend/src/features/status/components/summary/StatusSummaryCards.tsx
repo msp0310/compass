@@ -76,7 +76,7 @@ function getProjectHealthDetail(props: StatusSummaryCardsProps) {
     return `遅延 ${props.stats.delayed}件 / 高負荷 ${props.highLoadCount}名`;
   }
   if (props.blockedCount > 0) {
-    return `前提未完了 ${props.blockedCount}件 / 高負荷 ${props.highLoadCount}名`;
+    return `前提の遅れ ${props.blockedCount}件 / 高負荷 ${props.highLoadCount}名`;
   }
   return `稼働日 ${props.workingDays}日 / 全${props.projectDays}日`;
 }

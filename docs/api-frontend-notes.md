@@ -5,12 +5,15 @@
 - `GET /api/workspace/summary`: チームと軽量案件集計
 - `GET /api/projects/{projectId}/schedule`: 選択案件のタスク・課題・実績・カレンダー
 - `GET /api/daily-reports?page=1&pageSize=100`: 日報のページング取得
+- `GET /api/projects/{projectId}/overview`: 案件概要とリンク集
 - 全案件の詳細をまとめるAPIは提供しない
 
 ## 更新境界
 
 - `PUT /api/projects/{projectId}/schedule`: PM / PLによる案件計画保存。メンバーは計画項目が不変の場合に限り、課題・コメント・本人の作業時間を保存
 - `PATCH /api/projects/{projectId}/tasks/{taskId}/actual`: 担当者の実績入力
+- `PUT /api/projects/{projectId}/overview`: 案件概要の本文保存。日程とは別の`expectedVersion`で競合を検出し、案件のバージョンは変えない（PM / PL）
+- `POST / PUT / DELETE /api/projects/{projectId}/overview/links`: リンク集の更新と並べ替え（案件メンバー）
 - `POST /api/projects`: 案件作成
 - `PUT /api/admin/teams/{teamId}`: チームと所属・チーム権限
 - `PUT /api/admin/members/{memberId}`: メンバーマスター

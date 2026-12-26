@@ -16,3 +16,4 @@
 - 設計書を実装に合わせ、`tables.md` をエンティティ定義からの自動生成に変更した。
 - 初版で予定していた `activity_logs`、`task_comments`、`task_links`、`task_checklist_items` などの個別テーブルは作らず、JSON列または端末内の履歴として実装している。
 - `task_schedule_changes` は `ScheduleChangeLogs` として実装している。
+- 案件概要（`ProjectOverviews`）とリンク集（`ProjectLinks`）を追加した。日程の編集と競合させないため、`Projects`の列にはせず独立したバージョンで保存する。

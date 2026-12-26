@@ -54,7 +54,7 @@ ExternalApi__Clients__0__ProjectIds__0=site-renewal
 
 | スコープ        | 許可する操作                       |
 | --------------- | ---------------------------------- |
-| `projects:read` | 案件一覧・案件詳細の取得           |
+| `projects:read` | 案件一覧・案件詳細・案件概要の取得 |
 | `tasks:read`    | 案件単位のタスク取得               |
 | `tasks:write`   | タスク計画全体の保存               |
 | `actuals:write` | 状態・進捗・実績開始・終了日の更新 |
@@ -63,14 +63,15 @@ ExternalApi__Clients__0__ProjectIds__0=site-renewal
 
 ## エンドポイント
 
-| メソッド | パス                                                      | 用途                       |
-| -------- | --------------------------------------------------------- | -------------------------- |
-| `GET`    | `/api/external/v1/`                                       | 接続クライアントと権限確認 |
-| `GET`    | `/api/external/v1/projects`                               | 軽量案件一覧               |
-| `GET`    | `/api/external/v1/projects/{projectId}`                   | 案件詳細・集計             |
-| `GET`    | `/api/external/v1/projects/{projectId}/tasks`             | タスク計画                 |
-| `PUT`    | `/api/external/v1/projects/{projectId}/tasks`             | タスク計画の置換           |
-| `PATCH`  | `/api/external/v1/projects/{projectId}/tasks/{id}/actual` | タスク実績更新             |
+| メソッド | パス                                                      | 用途                           |
+| -------- | --------------------------------------------------------- | ------------------------------ |
+| `GET`    | `/api/external/v1/`                                       | 接続クライアントと権限確認     |
+| `GET`    | `/api/external/v1/projects`                               | 軽量案件一覧                   |
+| `GET`    | `/api/external/v1/projects/{projectId}`                   | 案件詳細・集計                 |
+| `GET`    | `/api/external/v1/projects/{projectId}/overview`          | 案件概要（Markdown）とリンク集 |
+| `GET`    | `/api/external/v1/projects/{projectId}/tasks`             | タスク計画                     |
+| `PUT`    | `/api/external/v1/projects/{projectId}/tasks`             | タスク計画の置換               |
+| `PATCH`  | `/api/external/v1/projects/{projectId}/tasks/{id}/actual` | タスク実績更新                 |
 
 案件一覧は`teamId`、`lifecycleStatus`、`query`、`offset`、`limit`で絞り込めます。`limit`は最大500件です。
 
@@ -109,6 +110,7 @@ curl -X PATCH \
 将来のMCPでは、RESTのリソースをそのまま大量返却せず、目的別Toolへ変換します。
 
 - `list_projects`: 案件検索とページング
+- `get_project_overview`: 案件の目的・対象範囲・関連資料の取得
 - `get_project_tasks`: 指定案件のタスク取得
 - `update_task_actual`: 担当タスクの実績更新
 - `replace_task_plan`: PM/PL向け計画同期

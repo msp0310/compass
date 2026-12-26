@@ -8,6 +8,7 @@ import {
   CalendarPanel,
   MilestonePanel,
   ProjectIssuePanel,
+  ProjectOverviewPanel,
   ResourcePanel,
   SummaryStrip,
   WeeklyReportPanel,
@@ -29,6 +30,7 @@ export function WorkbenchProjectViews({ controller }: WorkbenchProjectViewsProps
     activeTeamReviewSchedules,
     activeWorkLogs,
     addProjectAttachment,
+    addToast,
     calendarAware,
     canEditPlan,
     captureBaseline,
@@ -169,19 +171,29 @@ export function WorkbenchProjectViews({ controller }: WorkbenchProjectViewsProps
         </div>
       ) : null}
       {activeTab === "Status" ? (
-        <SummaryStrip
-          calendar={schedule.calendar}
-          calendarAware={calendarAware}
-          healthReport={healthReport}
-          members={projectMembers}
-          onCaptureBaseline={captureBaseline}
-          onOpenHealthIssue={openHealthIssue}
-          onSelectTask={selectTaskFromSecondaryView}
-          project={schedule.project}
-          resourceRows={resourceRows}
-          stats={stats}
-          tasks={tasks}
-        />
+        <>
+          <ProjectOverviewPanel
+            canEditBody={canEditPlan}
+            canEditLinks={schedule.access?.canComment ?? false}
+            members={schedule.members}
+            onToast={addToast}
+            project={schedule.project}
+            teamName={activeTeam?.name}
+          />
+          <SummaryStrip
+            calendar={schedule.calendar}
+            calendarAware={calendarAware}
+            healthReport={healthReport}
+            members={projectMembers}
+            onCaptureBaseline={captureBaseline}
+            onOpenHealthIssue={openHealthIssue}
+            onSelectTask={selectTaskFromSecondaryView}
+            project={schedule.project}
+            resourceRows={resourceRows}
+            stats={stats}
+            tasks={tasks}
+          />
+        </>
       ) : null}
       {activeTab === "Analysis" ? (
         <AnalysisPanel

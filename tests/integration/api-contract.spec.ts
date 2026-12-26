@@ -661,3 +661,24 @@ test("既存案件のカレンダーを複製して案件を作成できる", as
   expect(copy.calendar.id).not.toBe(source.calendar.id);
   expect(copy.calendar.holidays).toEqual(source.calendar.holidays);
 });
+
+test("外部APIから案件概要とリンク集を取得できる", async ({ request }) => {
+  const session = await login(request);
+  const projectsResponse = await request.get("/api/external/v1/projects?limit=1", {
+    headers: externalApiHeaders,
+  });
+  const projects = (await projectsResponse.json()) as { items: { id: string }[] };
+  const targetId = projects.items[0]?.id;
+  const link = await request.post(`/api/projects/${targetId}/overview/links`, {
+    data: { category: "environment", title: "検証環境", url: "https://stg.example.com/" },
+    headers: csrfHeaders(session),
+  });
+  expect(link.ok()).toBe(true);
+
+  const response = await request.get(`/api/external/v1/projects/${targetId}/overview`, {
+    headers: externalApiHeaders,
+  });
+  expect(response.ok()).toBe(true);
+  const overview = (await response.json()) as { body: string; links: { title: string }[] };
+  expect(overview.links.map((item) => item.title)).toContain("検証環境");
+});

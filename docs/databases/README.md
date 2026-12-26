@@ -42,6 +42,8 @@ erDiagram
   Projects ||--o{ ScheduleChangeLogs : "変更履歴"
   Projects ||--o{ ProjectIssues : "課題"
   Projects ||--o{ ProjectWorkLogs : "作業時間"
+  Projects ||--o| ProjectOverviews : "概要"
+  Projects ||--o{ ProjectLinks : "リンク集"
   Projects ||--o{ Attachments : "添付"
   Members ||--o{ DailyReports : "日報"
   DailyReports |o--o{ ProjectWorkLogs : "実績反映"

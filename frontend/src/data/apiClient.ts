@@ -68,3 +68,16 @@ export async function requestJson<T>(
     globalThis.clearTimeout(timeoutId);
   }
 }
+
+/** APIが返した利用者向けメッセージを取り出し、なければ代替文を返します。 */
+export function getApiErrorMessage(error: unknown, fallback: string) {
+  if (!(error instanceof ApiRequestError)) {
+    return fallback;
+  }
+  try {
+    const body = JSON.parse(error.message) as { message?: unknown };
+    return typeof body.message === "string" ? body.message : fallback;
+  } catch {
+    return fallback;
+  }
+}

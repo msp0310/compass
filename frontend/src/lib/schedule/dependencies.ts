@@ -42,6 +42,11 @@ export function getDependencyIssues(
   });
 }
 
+/** 前提タスクの遅れが影響し、対応が必要なタスクかを返します。 */
+export function hasDependencyAlert(task: DependentTask, tasks: Map<string, ScheduleTask>) {
+  return getDependencyIssues(task, tasks).some((issue) => issue.severity === "alert");
+}
+
 /** 基準計画がなければ遅れと判断できないため、計画上の重なりとして扱います。 */
 function hasOverlapGrown(task: DependentTask, dependency: ScheduleTask) {
   if (!task.baselineStart || !dependency.baselineEnd) {

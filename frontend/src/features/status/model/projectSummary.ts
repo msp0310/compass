@@ -1,4 +1,5 @@
 import { daysInclusive } from "../../../lib/schedule/dates";
+import { hasDependencyAlert } from "../../../lib/schedule/dependencies";
 import { getWorkingDays } from "../../../lib/schedule/workingDays";
 import type { ScheduleHealthReport } from "../../../lib/scheduleHealth";
 import type {
@@ -36,12 +37,7 @@ export function buildProjectSummaryModel({
     .filter((task) => task.status === "delayed")
     .toSorted((left, right) => left.end.localeCompare(right.end));
   const blockedTasks = actionableTasks
-    .filter((task) =>
-      (task.dependencies ?? []).some((dependencyId) => {
-        const dependency = taskById.get(dependencyId);
-        return dependency != null && dependency.status !== "done";
-      }),
-    )
+    .filter((task) => hasDependencyAlert(task, taskById))
     .slice(0, 4);
   const highLoadRows = resourceRows
     .filter((row) => row.utilization >= 80)

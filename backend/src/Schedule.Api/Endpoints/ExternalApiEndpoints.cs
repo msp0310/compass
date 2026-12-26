@@ -75,6 +75,21 @@ public static class ExternalApiEndpoints
         .WithName("ExternalGetProject")
         .WithSummary("案件情報と集計を取得します。");
 
+        api.MapGet("/projects/{projectId}/overview", async (
+            string projectId,
+            HttpContext context,
+            ProjectOverviewService overviews,
+            CancellationToken cancellationToken) =>
+        {
+            var client = GetClient(context);
+            var accessError = ValidateProjectAccess(client, projectId, ExternalApiScopes.ProjectsRead);
+            if (accessError is not null) return accessError;
+            var overview = await overviews.GetAsync(projectId, client.ToSystemUser(), cancellationToken);
+            return overview is null ? Results.NotFound() : Results.Ok(overview);
+        })
+        .WithName("ExternalGetProjectOverview")
+        .WithSummary("案件の目的・対象範囲などの概要（Markdown）と、関連資料のリンクを取得します。");
+
         api.MapGet("/projects/{projectId}/tasks", async (
             string projectId,
             HttpContext context,

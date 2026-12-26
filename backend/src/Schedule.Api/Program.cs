@@ -82,6 +82,7 @@ builder.Services.AddScoped<ProjectPlanWriter>();
 builder.Services.AddScoped<ProjectActivityWriter>();
 builder.Services.AddScoped<TaskChangeRecorder>();
 builder.Services.AddScoped<ScheduleService>();
+builder.Services.AddScoped<ProjectOverviewService>();
 builder.Services.AddScoped<AttachmentService>();
 builder.Services.AddScoped<DailyReportService>();
 builder.Services.AddOptions<ExternalApiOptions>()
@@ -189,6 +190,7 @@ app.Use(async (context, next) =>
 });
 app.MapAuthEndpoints();
 app.MapScheduleEndpoints();
+app.MapProjectOverviewEndpoints();
 app.MapDailyReportEndpoints();
 app.MapAdministrationEndpoints();
 app.MapPjmgtIntegrationEndpoints();

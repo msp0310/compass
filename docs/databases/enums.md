@@ -133,6 +133,16 @@ DBには文字列をそのまま保存し、APIと画面でも同じ表記（cam
 | manager | チーム責任者 |
 | member  | 所属メンバー |
 
+## ProjectLinks.Category
+
+| 値            | 意味   |
+| ------------- | ------ |
+| design        | 設計   |
+| development   | 開発   |
+| environment   | 環境   |
+| communication | 連絡   |
+| other         | その他 |
+
 ## Users.Role
 
 | 値    | 意味           |

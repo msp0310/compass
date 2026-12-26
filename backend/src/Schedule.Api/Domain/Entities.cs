@@ -395,3 +395,33 @@ public sealed class ImportJobEntity
     public string? AppliedAt { get; set; }
     public string? PayloadJson { get; set; }
 }
+
+/// <summary>案件の目的や対象範囲などを共有する概要です。日程とは独立したバージョンで保存します。</summary>
+public sealed class ProjectOverviewEntity
+{
+    [Key]
+    public string ProjectId { get; set; } = "";
+    public string Body { get; set; } = "";
+    public int Version { get; set; } = 1;
+    public string UpdatedAt { get; set; } = "";
+    public string UpdatedBy { get; set; } = "";
+    public ProjectEntity? Project { get; set; }
+}
+
+/// <summary>案件の関連資料や環境へのリンクです。</summary>
+public sealed class ProjectLinkEntity
+{
+    [Key]
+    public string Id { get; set; } = "";
+    public string ProjectId { get; set; } = "";
+    public string Title { get; set; } = "";
+    public string Url { get; set; } = "";
+    public string Category { get; set; } = "";
+    public string? Note { get; set; }
+    public int SortOrder { get; set; }
+    public string CreatedAt { get; set; } = "";
+    public string CreatedBy { get; set; } = "";
+    public string UpdatedAt { get; set; } = "";
+    public string UpdatedBy { get; set; } = "";
+    public ProjectEntity? Project { get; set; }
+}

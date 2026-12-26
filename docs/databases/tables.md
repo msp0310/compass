@@ -461,6 +461,40 @@
 - 検索: `ScopeType`, `ScopeId`, `CreatedAt`
 - 検索: `UserId`, `CreatedAt`
 
+## ProjectOverviews
+
+案件の目的や対象範囲などを共有する概要です。日程とは独立したバージョンで保存します。
+
+| 列        | 型     | NULL | 主キー |
+| --------- | ------ | ---- | ------ |
+| ProjectId | string |      | ○      |
+| Body      | string |      |        |
+| Version   | int    |      |        |
+| UpdatedAt | string |      |        |
+| UpdatedBy | string |      |        |
+
+## ProjectLinks
+
+案件の関連資料や環境へのリンクです。
+
+| 列        | 型     | NULL | 主キー |
+| --------- | ------ | ---- | ------ |
+| Id        | string |      | ○      |
+| ProjectId | string |      |        |
+| Title     | string |      |        |
+| Url       | string |      |        |
+| Category  | string |      |        |
+| Note      | string | 可   |        |
+| SortOrder | int    |      |        |
+| CreatedAt | string |      |        |
+| CreatedBy | string |      |        |
+| UpdatedAt | string |      |        |
+| UpdatedBy | string |      |        |
+
+インデックス:
+
+- 検索: `ProjectId`, `SortOrder`
+
 ## PjmgtIntegrationSettings
 
 PJMGT連携の接続設定と最終実行状態です。

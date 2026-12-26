@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 
 import { BurndownChart } from "../../../components/charts/BurndownChart";
+import { hasDependencyAlert } from "../../../lib/schedule/dependencies";
 import { getProgressStats } from "../../../lib/schedule/taskStatus";
 import type {
   CalendarDefinition,
@@ -60,14 +61,7 @@ export function AnalysisPanel({
   );
   const blockedTasks = useMemo(() => {
     const taskById = new Map(tasks.map((task) => [task.id, task]));
-    return tasks.filter(
-      (task) =>
-        task.type === "task" &&
-        (task.dependencies ?? []).some((dependencyId) => {
-          const dependency = taskById.get(dependencyId);
-          return dependency != null && dependency.status !== "done";
-        }),
-    );
+    return tasks.filter((task) => task.type === "task" && hasDependencyAlert(task, taskById));
   }, [tasks]);
   const riskTasks = useMemo(
     () =>
@@ -209,7 +203,7 @@ export function AnalysisPanel({
           <AnalysisKpi
             label="要確認タスク"
             value={`${riskTasks.length}件`}
-            detail={`遅延 ${delayedTasks.length} / 前提未完了 ${blockedTasks.length}`}
+            detail={`遅延 ${delayedTasks.length} / 前提の遅れ ${blockedTasks.length}`}
             tone={riskTasks.length > 0 ? "orange" : "teal"}
           />
         </div>
@@ -230,7 +224,7 @@ export function AnalysisPanel({
           <div className="dashboard-panel-header">
             <div>
               <h2>要確認タスク</h2>
-              <span>遅延・前提未完了</span>
+              <span>遅延・前提の遅れ</span>
             </div>
             <strong>{riskTasks.length}件</strong>
           </div>
