@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 
 import type { AuthUser } from "../data/authRepository";
 import { loadLocalScheduleDraft } from "../data/localScheduleStorage";
@@ -30,16 +30,27 @@ export function useAppBootstrap(currentUser: AuthUser | null): AppBootstrapState
   const [generation, setGeneration] = useState(0);
   const enabled = Boolean(currentUser && !currentUser.passwordResetRequired);
   const summaryQuery = useQuery({ ...workspaceSummaryQueryOptions(), enabled });
+  const loadId = `${currentUser?.id ?? ""}:${generation}`;
+  const initialProjectRef = useRef<{ loadId: string; projectId: string } | null>(null);
   const initialProject = useMemo(() => {
     if (!summaryQuery.data) {
+      initialProjectRef.current = null;
       return undefined;
     }
+    // 一覧は保存後やウィンドウへ戻ったときにも再取得されます。
+    // そのたびに選び直すと画面が作り直され、未保存の編集が失われるため、起動ごとに一度だけ決めます。
+    const selected = initialProjectRef.current;
+    if (selected?.loadId === loadId) {
+      return { id: selected.projectId };
+    }
     const draft = loadLocalScheduleDraft();
-    return selectInitialProject(summaryQuery.data, {
+    const project = selectInitialProject(summaryQuery.data, {
       draftProjectId: draft?.activeProjectId,
       hashProjectId: getProjectIdFromCurrentRoute(),
     });
-  }, [summaryQuery.data]);
+    initialProjectRef.current = project ? { loadId, projectId: project.id } : null;
+    return project ? { id: project.id } : undefined;
+  }, [loadId, summaryQuery.data]);
   const scheduleQuery = useQuery({
     ...projectScheduleQueryOptions(initialProject?.id ?? ""),
     enabled: enabled && Boolean(initialProject),
@@ -78,7 +89,7 @@ export function useAppBootstrap(currentUser: AuthUser | null): AppBootstrapState
   }
   return {
     initialAppState,
-    loadId: `${currentUser.id}:${initialProject.id}:${generation}`,
+    loadId,
     reload,
     status: "ready",
   };

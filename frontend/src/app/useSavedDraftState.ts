@@ -1,7 +1,7 @@
 import { useCallback, useRef, useState } from "react";
 
 import { saveLocalScheduleDraft } from "../data/localScheduleStorage";
-import type { ScheduleSnapshot } from "../data/scheduleRepository";
+import type { ProjectSummary, ScheduleSnapshot } from "../data/scheduleRepository";
 import { mergeScheduleIntoWorkspace } from "../lib/scheduleWorkspace";
 import { copyLocalDraftState, createDraftSignature } from "./appState";
 import type { AppInitialState, PersistableDraft } from "./appTypes";
@@ -36,13 +36,23 @@ export function useSavedDraftState(initialAppState: AppInitialState) {
     [persistLocalState],
   );
 
-  /** APIから読み込んだ案件を保存済みとして扱い、未保存と誤判定させません。 */
-  const mergeSavedSchedules = useCallback((schedules: ScheduleSnapshot[]) => {
-    const workspace = schedules.reduce(mergeScheduleIntoWorkspace, savedDraftRef.current.workspace);
-    savedDraftRef.current = { ...savedDraftRef.current, workspace };
-    setSavedWorkspace(workspace);
-    setSavedSignature(createDraftSignature(savedDraftRef.current));
-  }, []);
+  /** APIから取得・作成した案件を保存済みとして扱い、未保存と誤判定させません。 */
+  const mergeSavedSchedules = useCallback(
+    (schedules: ScheduleSnapshot[], addedSummaries: ProjectSummary[] = []) => {
+      const merged = schedules.reduce(mergeScheduleIntoWorkspace, savedDraftRef.current.workspace);
+      const workspace =
+        addedSummaries.length > 0
+          ? {
+              ...merged,
+              projectSummaries: [...(merged.projectSummaries ?? []), ...addedSummaries],
+            }
+          : merged;
+      savedDraftRef.current = { ...savedDraftRef.current, workspace };
+      setSavedWorkspace(workspace);
+      setSavedSignature(createDraftSignature(savedDraftRef.current));
+    },
+    [],
+  );
 
   return {
     lastSavedAt,

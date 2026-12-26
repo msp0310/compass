@@ -262,6 +262,7 @@ export function useAppWorkbenchController({
     closeTransientUi,
     initialFavoriteProjectIds: initialAppState.favoriteProjectIds,
     initializeProject,
+    mergeSavedSchedules: savedState.mergeSavedSchedules,
     navigateToProjectView,
     persistNavigationState: savedState.persistNavigationState,
     projectSummaries,

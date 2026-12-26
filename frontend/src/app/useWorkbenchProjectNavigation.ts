@@ -33,6 +33,7 @@ type UseWorkbenchProjectNavigationOptions = {
   closeTransientUi: () => void;
   initialFavoriteProjectIds: Set<string>;
   initializeProject: (projectId: string, tasks: ScheduleTask[]) => void;
+  mergeSavedSchedules: (schedules: ScheduleSnapshot[], addedSummaries?: ProjectSummary[]) => void;
   navigateToProjectView: (
     projectId: string,
     tab?: ViewTab,
@@ -70,6 +71,7 @@ export function useWorkbenchProjectNavigation({
   closeTransientUi,
   initialFavoriteProjectIds,
   initializeProject,
+  mergeSavedSchedules,
   navigateToProjectView,
   persistNavigationState,
   projectSummaries,
@@ -160,7 +162,13 @@ export function useWorkbenchProjectNavigation({
         setLoadingProjectId(projectId);
         queryClient
           .fetchQuery(projectScheduleQueryOptions(projectId))
-          .then(completeActivation)
+          .then((loadedSchedule) => {
+            // 開いただけの案件が、すべて追加された変更として扱われるのを防ぎます。
+            if (projectLoadRequestIdRef.current === requestId) {
+              mergeSavedSchedules([loadedSchedule]);
+            }
+            completeActivation(loadedSchedule);
+          })
           .catch((error: unknown) => {
             if (projectLoadRequestIdRef.current !== requestId) {
               return;
@@ -185,6 +193,7 @@ export function useWorkbenchProjectNavigation({
       closeTransientUi,
       initializeProject,
       loadingProjectId,
+      mergeSavedSchedules,
       navigateToProjectView,
       persistNavigationState,
       projectSummaries,
@@ -258,10 +267,10 @@ export function useWorkbenchProjectNavigation({
       }
       const nextSummary = createProjectSummaryFromSnapshot(createdSchedule);
       setWorkspace((current) => ({
-        ...current,
+        ...mergeScheduleIntoWorkspace(current, createdSchedule),
         projectSummaries: [...(current.projectSummaries ?? []), nextSummary],
-        schedules: [...current.schedules, createdSchedule],
       }));
+      mergeSavedSchedules([createdSchedule], [nextSummary]);
       replaceProject(createdSchedule.project.id, createdSchedule.tasks);
       setActiveTeamId(createdSchedule.project.teamId ?? "");
       setActiveProjectId(createdSchedule.project.id);
@@ -288,6 +297,7 @@ export function useWorkbenchProjectNavigation({
       calendarAware,
       closeTransientUi,
       createProjectOnServer,
+      mergeSavedSchedules,
       navigateToProjectView,
       nextProjectIndex,
       recordActivity,
