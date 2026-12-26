@@ -14,7 +14,7 @@ import {
   useState,
 } from "react";
 
-import type { DependencyIssue } from "../../../lib/schedule";
+import type { DependencyIssue } from "../../../lib/schedule/dependencies";
 import type { ScheduleTask, TaskInspectorFocusTarget, TaskRow } from "../../../types/schedule";
 import type { TaskTreeGuideState } from "../lib/taskTableModel";
 import { getTaskSelectionOptions } from "../utils/taskSelection";

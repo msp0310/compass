@@ -2,12 +2,12 @@ import type { ViewTab } from "../components/layout/ViewTabs";
 import { loadLocalScheduleDraft } from "../data/localScheduleStorage";
 import type { ScheduleWorkspace } from "../data/scheduleRepository";
 import type { TaskHistory } from "../features/gantt/types/ganttState";
-import type { ConfigChangeReview } from "../lib/changeReview";
+import type { ConfigChangeReview } from "../lib/changeReview/types";
 import { isProjectArchived } from "../lib/projects";
 import { defaultResourceDisplaySettings } from "../lib/resourceDisplaySettings";
-import { addDays, parseDate, toDateKey } from "../lib/schedule";
+import { addDays, parseDate, toDateKey } from "../lib/schedule/dates";
 import type { ScheduleHealthIssue } from "../lib/scheduleHealth";
-import { normalizeSummaryTasks } from "../lib/taskOperations";
+import { normalizeSummaryTasks } from "../lib/tasks/taskSummary";
 import type {
   ActivityLogEntry,
   GanttColumnVisibility,

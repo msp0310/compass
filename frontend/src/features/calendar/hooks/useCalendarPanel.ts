@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 
 import { fetchJapanesePublicHolidays, mergeCalendarHolidays } from "../../../data/publicHolidays";
-import { isWorkingDay, parseDate, toDateKey } from "../../../lib/schedule";
+import { parseDate, toDateKey } from "../../../lib/schedule/dates";
+import { isWorkingDay } from "../../../lib/schedule/workingDays";
 import type {
   CalendarDefinition,
   CalendarHoliday,

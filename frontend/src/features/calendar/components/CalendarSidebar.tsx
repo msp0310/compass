@@ -1,6 +1,7 @@
 import { TrashIcon } from "@heroicons/react/24/outline";
 
-import { formatDateWithWeekday, formatShortDate, statusLabels } from "../../../lib/schedule";
+import { formatDateWithWeekday, formatShortDate } from "../../../lib/schedule/dates";
+import { statusLabels } from "../../../lib/schedule/taskStatus";
 import type {
   CalendarDefinition,
   CalendarHoliday,

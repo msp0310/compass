@@ -6,10 +6,7 @@ import {
 } from "@heroicons/react/24/outline";
 import { useMemo, useState } from "react";
 
-import type {
-  ProjectImportData,
-  ProjectImportValidation,
-} from "../../../data/scheduleImportExport";
+import type { ProjectImportData, ProjectImportValidation } from "../../../data/projectImport/types";
 import type { Project } from "../../../types/schedule";
 
 export type ProjectImportMode = "add" | "replace";

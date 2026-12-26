@@ -1,5 +1,5 @@
 import type { ProjectSummary, ScheduleSnapshot } from "../data/scheduleRepository";
-import { getProgressStats } from "./schedule";
+import { getProgressStats } from "./schedule/taskStatus";
 
 /** 詳細スナップショットから案件一覧用の軽量集計を作成します。 */
 export function createProjectSummaryFromSnapshot(snapshot: ScheduleSnapshot): ProjectSummary {

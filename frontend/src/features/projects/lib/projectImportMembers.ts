@@ -1,4 +1,4 @@
-import type { TaskCsvImportDraft } from "../../../data/scheduleImportExport";
+import type { TaskCsvImportDraft } from "../../../data/projectImport/types";
 import type { Member } from "../../../types/schedule";
 
 /** Brabio要員を既存要員へ照合し、タスクの担当者IDも既存IDへ置き換えます。 */

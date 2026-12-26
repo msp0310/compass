@@ -1,7 +1,8 @@
 import { XMarkIcon } from "@heroicons/react/24/outline";
 
 import { Avatar } from "../../../components/ui/Avatar";
-import { formatShortDate, statusLabels } from "../../../lib/schedule";
+import { formatShortDate } from "../../../lib/schedule/dates";
+import { statusLabels } from "../../../lib/schedule/taskStatus";
 import type {
   ResourceCell,
   ResourceRowModel,

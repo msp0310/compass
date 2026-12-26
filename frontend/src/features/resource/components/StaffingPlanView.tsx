@@ -1,4 +1,4 @@
-import type { buildWeekColumns } from "../../../lib/schedule";
+import type { buildWeekColumns } from "../../../lib/schedule/timeline";
 import type { Member, StaffingDemand } from "../../../types/schedule";
 import type { AssignmentWithProject, OpenDemandWithProject } from "../model/workloadPlanning";
 import { AssignmentPlanBoard } from "./AssignmentPlanBoard";

@@ -2,11 +2,11 @@ import { useMemo } from "react";
 
 import type { ViewTab } from "../components/layout/ViewTabs";
 import type { ScheduleSnapshot, ScheduleWorkspace } from "../data/scheduleRepository";
+import { buildWorkspaceConfigChangeReview } from "../lib/changeReview/configChangeReview";
 import {
   buildTaskChangeReview,
-  buildWorkspaceConfigChangeReview,
   buildWorkspaceTaskChangeReview,
-} from "../lib/changeReview";
+} from "../lib/changeReview/taskChangeReview";
 import type { ScheduleTask } from "../types/schedule";
 import {
   createConfigChangeReviewFromRows,

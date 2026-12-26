@@ -3,13 +3,8 @@ import { useMemo } from "react";
 import type { ScheduleSnapshot } from "../data/scheduleRepository";
 import { getActiveMembers, isMemberActive } from "../lib/members";
 import { getProjectAssignedMembers } from "../lib/projects";
-import {
-  buildGanttHeaderColumns,
-  buildTimeline,
-  buildWeekColumns,
-  filterTaskRows,
-  flattenTasks,
-} from "../lib/schedule";
+import { filterTaskRows, flattenTasks } from "../lib/schedule/taskRows";
+import { buildGanttHeaderColumns, buildTimeline, buildWeekColumns } from "../lib/schedule/timeline";
 import type { GanttTimeUnit, ScheduleFilters, ScheduleTask, Team } from "../types/schedule";
 import { getGanttTimelineRange } from "./appState";
 

@@ -1,4 +1,4 @@
-import type { buildWeekColumns } from "../../../lib/schedule";
+import type { buildWeekColumns } from "../../../lib/schedule/timeline";
 import {
   aggregateDemandRoles,
   buildMonthGroups,

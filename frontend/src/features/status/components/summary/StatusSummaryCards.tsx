@@ -1,4 +1,4 @@
-import { formatDateWithWeekday } from "../../../../lib/schedule";
+import { formatDateWithWeekday } from "../../../../lib/schedule/dates";
 import type { ScheduleHealthReport } from "../../../../lib/scheduleHealth";
 import type { ProgressStats, Project, ScheduleTask } from "../../../../types/schedule";
 

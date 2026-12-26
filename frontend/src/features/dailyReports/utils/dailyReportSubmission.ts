@@ -1,4 +1,5 @@
-import { isWorkingDay, parseDate } from "../../../lib/schedule";
+import { parseDate } from "../../../lib/schedule/dates";
+import { isWorkingDay } from "../../../lib/schedule/workingDays";
 import type { CalendarDefinition, Member } from "../../../types/schedule";
 
 /** チームカレンダーと個人休暇を合わせ、日報の提出対象か判定します。 */

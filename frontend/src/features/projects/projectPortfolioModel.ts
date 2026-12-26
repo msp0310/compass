@@ -5,11 +5,9 @@ import {
   getProjectLifecycleStatus,
   projectLifecycleLabels,
 } from "../../lib/projects";
-import {
-  getProgressStats,
-  getTaskAssigneeAllocationPercent,
-  getWorkingDays,
-} from "../../lib/schedule";
+import { getTaskAssigneeAllocationPercent } from "../../lib/schedule/assigneeAllocations";
+import { getProgressStats } from "../../lib/schedule/taskStatus";
+import { getWorkingDays } from "../../lib/schedule/workingDays";
 import type { Member, Project, ScheduleTask, Team } from "../../types/schedule";
 import type {
   ProjectPortfolioBuildInput,

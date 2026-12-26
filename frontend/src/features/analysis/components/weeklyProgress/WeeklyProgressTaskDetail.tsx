@@ -1,4 +1,5 @@
-import { formatShortDate, statusLabels } from "../../../../lib/schedule";
+import { formatShortDate } from "../../../../lib/schedule/dates";
+import { statusLabels } from "../../../../lib/schedule/taskStatus";
 import type { ScheduleTask } from "../../../../types/schedule";
 import {
   formatWeekLabel,

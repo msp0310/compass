@@ -8,7 +8,7 @@ import {
   useState,
 } from "react";
 
-import type { TaskSiblingReorderPlacement } from "../../../lib/taskOperations";
+import type { TaskSiblingReorderPlacement } from "../../../lib/tasks/taskReorder";
 import type { ScheduleTask, TaskRow } from "../../../types/schedule";
 import { rowHeight } from "../components/constants";
 import {

@@ -11,7 +11,7 @@ import {
 import type { CSSProperties, RefObject } from "react";
 
 import { getActiveMembers } from "../../../lib/members";
-import { statusLabels } from "../../../lib/schedule";
+import { statusLabels } from "../../../lib/schedule/taskStatus";
 import type { Member, ScheduleTask, TaskStatus } from "../../../types/schedule";
 import type { TaskContextMenuState } from "../hooks/useTaskContextMenu";
 

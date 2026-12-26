@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 
-import { normalizeSummaryTasks } from "../../../lib/taskOperations";
+import { normalizeSummaryTasks } from "../../../lib/tasks/taskSummary";
 import type { ActivityCategory, ActivityTone, ScheduleTask } from "../../../types/schedule";
 import type { TaskHistory } from "../types/ganttState";
 

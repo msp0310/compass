@@ -5,13 +5,12 @@ import {
   addDays,
   daysInclusive,
   formatShortDate,
-  getWorkingDaySpan,
-  isWorkingDay,
   parseDate,
-  statusLabels,
   toDateKey,
-} from "../../../lib/schedule";
-import { normalizeProgressStatus } from "../../../lib/taskOperations";
+} from "../../../lib/schedule/dates";
+import { statusLabels } from "../../../lib/schedule/taskStatus";
+import { getWorkingDaySpan, isWorkingDay } from "../../../lib/schedule/workingDays";
+import { normalizeProgressStatus } from "../../../lib/tasks/taskSummary";
 import type { CalendarDefinition, Member, ScheduleTask } from "../../../types/schedule";
 import {
   buildAdjustedAssigneeAllocations,

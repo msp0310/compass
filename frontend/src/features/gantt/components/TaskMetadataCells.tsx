@@ -2,8 +2,9 @@ import { useEffect, useState } from "react";
 
 import { Avatar } from "../../../components/ui/Avatar";
 import { getAssignableMembers } from "../../../lib/members";
-import { formatShortDate, statusLabels } from "../../../lib/schedule";
-import { normalizeProgressStatus } from "../../../lib/taskOperations";
+import { formatShortDate } from "../../../lib/schedule/dates";
+import { statusLabels } from "../../../lib/schedule/taskStatus";
+import { normalizeProgressStatus } from "../../../lib/tasks/taskSummary";
 import type { GanttColumnVisibility, Member, ScheduleTask, TaskRow } from "../../../types/schedule";
 import { getTaskSelectionOptions } from "../utils/taskSelection";
 

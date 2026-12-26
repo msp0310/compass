@@ -1,11 +1,8 @@
 import { type KeyboardEvent, type MouseEvent, useEffect, useRef } from "react";
 
-import {
-  formatShortDate,
-  getDateDeltaForTimeUnit,
-  getTaskTimelineSpan,
-} from "../../../lib/schedule";
-import { getMovedTaskDateRange, getResizedTaskDateRange } from "../../../lib/taskOperations";
+import { formatShortDate } from "../../../lib/schedule/dates";
+import { getDateDeltaForTimeUnit, getTaskTimelineSpan } from "../../../lib/schedule/timeline";
+import { getMovedTaskDateRange, getResizedTaskDateRange } from "../../../lib/tasks/taskDates";
 import type {
   CalendarDefinition,
   GanttTimeUnit,

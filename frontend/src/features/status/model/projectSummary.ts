@@ -1,4 +1,5 @@
-import { daysInclusive, getWorkingDays } from "../../../lib/schedule";
+import { daysInclusive } from "../../../lib/schedule/dates";
+import { getWorkingDays } from "../../../lib/schedule/workingDays";
 import type { ScheduleHealthReport } from "../../../lib/scheduleHealth";
 import type {
   CalendarDefinition,

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { getTimelineSlotIndex } from "../../../lib/schedule";
+import { getTimelineSlotIndex } from "../../../lib/schedule/timeline";
 import type { GanttTimeUnit, ScheduleTask, TaskRow, TimelineDay } from "../../../types/schedule";
 import { rowHeight, todayKey } from "../components/constants";
 

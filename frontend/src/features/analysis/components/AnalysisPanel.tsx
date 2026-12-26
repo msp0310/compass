@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 
 import { BurndownChart } from "../../../components/charts/BurndownChart";
-import { getProgressStats } from "../../../lib/schedule";
+import { getProgressStats } from "../../../lib/schedule/taskStatus";
 import type {
   CalendarDefinition,
   Project,

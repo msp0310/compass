@@ -1,6 +1,6 @@
 import type { ScheduleSnapshot } from "../../../data/scheduleRepository";
 import { isMemberActive } from "../../../lib/members";
-import type { buildWeekColumns } from "../../../lib/schedule";
+import type { buildWeekColumns } from "../../../lib/schedule/timeline";
 import type {
   Member,
   ProjectAssignment,

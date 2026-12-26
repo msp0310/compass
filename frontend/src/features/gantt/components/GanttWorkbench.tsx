@@ -1,8 +1,8 @@
 import { type CSSProperties, useMemo, useState } from "react";
 
 import "./GanttViewport.css";
-import { type DependencyIssue, getDependencyIssues } from "../../../lib/schedule";
-import type { TaskSiblingReorderPlacement } from "../../../lib/taskOperations";
+import { type DependencyIssue, getDependencyIssues } from "../../../lib/schedule/dependencies";
+import type { TaskSiblingReorderPlacement } from "../../../lib/tasks/taskReorder";
 import type {
   CalendarDefinition,
   GanttColumnVisibility,

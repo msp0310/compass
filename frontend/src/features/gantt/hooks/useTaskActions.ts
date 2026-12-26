@@ -1,28 +1,33 @@
 import type { Dispatch, SetStateAction } from "react";
 
-import { statusLabels } from "../../../lib/schedule";
+import { statusLabels } from "../../../lib/schedule/taskStatus";
+import {
+  type TaskPasteMode,
+  duplicateTaskSubtrees,
+  pasteTaskSubtree,
+} from "../../../lib/tasks/taskClipboard";
 import {
   type TaskInsertionResult,
-  type TaskPasteMode,
-  type TaskSiblingReorderPlacement,
   addMilestone,
   addTask,
-  deleteTaskSubtrees,
-  duplicateTaskSubtrees,
-  getTaskSubtrees,
   insertTaskAtTaskPosition,
+} from "../../../lib/tasks/taskCreation";
+import {
   moveTaskByDays,
   moveTaskSubtreesByDays,
+  resizeTaskByDays,
+  updateTaskById,
+} from "../../../lib/tasks/taskDates";
+import { deleteTaskSubtrees, getTaskSubtrees } from "../../../lib/tasks/taskHierarchy";
+import {
+  type TaskSiblingReorderPlacement,
   moveTaskSubtreesToParent,
   moveTaskSubtreesToParentPosition,
   moveTaskSubtreesToSiblingPosition,
   moveTaskSubtreesWithinSiblings,
-  normalizeSummaryTasks,
   outdentTask,
-  pasteTaskSubtree,
-  resizeTaskByDays,
-  updateTaskById,
-} from "../../../lib/taskOperations";
+} from "../../../lib/tasks/taskReorder";
+import { normalizeSummaryTasks } from "../../../lib/tasks/taskSummary";
 import type {
   ActivityCategory,
   ActivityTone,

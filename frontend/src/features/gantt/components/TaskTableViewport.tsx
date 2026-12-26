@@ -6,7 +6,7 @@ import type {
   UIEventHandler,
 } from "react";
 
-import type { DependencyIssue } from "../../../lib/schedule";
+import type { DependencyIssue } from "../../../lib/schedule/dependencies";
 import type {
   GanttColumnVisibility,
   Member,

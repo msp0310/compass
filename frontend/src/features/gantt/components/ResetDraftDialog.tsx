@@ -4,7 +4,7 @@ import type {
   ConfigChangeReview,
   ConfigChangeRow,
   TaskChangeReview,
-} from "../../../lib/changeReview";
+} from "../../../lib/changeReview/types";
 import type { LocalDraftChangeSummary, Project } from "../../../types/schedule";
 
 type ResetDraftDialogProps = {

@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 
-import { getTaskAssigneeAllocationMap } from "../../../lib/schedule";
+import { getTaskAssigneeAllocationMap } from "../../../lib/schedule/assigneeAllocations";
 import type { Member, ScheduleTask } from "../../../types/schedule";
 
 /** 複数担当者の作業配分を合計100%で編集します。 */

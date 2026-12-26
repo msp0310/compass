@@ -1,4 +1,5 @@
-import { isWorkingDay, toDateKey } from "../../../lib/schedule";
+import { toDateKey } from "../../../lib/schedule/dates";
+import { isWorkingDay } from "../../../lib/schedule/workingDays";
 import type {
   CalendarDefinition,
   ScheduleTask,

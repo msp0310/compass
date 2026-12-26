@@ -1,6 +1,6 @@
 import { ArrowLeftIcon, ArrowRightIcon, XMarkIcon } from "@heroicons/react/24/outline";
 
-import { statusLabels } from "../../../lib/schedule";
+import { statusLabels } from "../../../lib/schedule/taskStatus";
 import type { Member, ScheduleTask, TaskStatus } from "../../../types/schedule";
 
 type SelectedTaskSummary = {

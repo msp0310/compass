@@ -2,14 +2,16 @@ import { ArrowPathIcon, DocumentTextIcon, XMarkIcon } from "@heroicons/react/24/
 import { useEffect, useMemo, useState } from "react";
 
 import {
+  taskCsvColumnLabels,
+  taskCsvRequiredColumns,
+} from "../../../data/projectImport/taskCsvColumns";
+import {
   type ProjectImportValidation,
   type TaskCsvColumn,
   type TaskCsvImportData,
   type TaskCsvImportDraft,
   type TaskCsvImportMapping,
-  taskCsvColumnLabels,
-  taskCsvRequiredColumns,
-} from "../../../data/scheduleImportExport";
+} from "../../../data/projectImport/types";
 import type { TaskCsvImportOptions } from "../../../types/projectImport";
 import type { Member, Project } from "../../../types/schedule";
 

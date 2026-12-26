@@ -1,13 +1,8 @@
 import { ExclamationTriangleIcon, MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 import { useEffect, useMemo, useState } from "react";
 
-import {
-  addDays,
-  formatShortDate,
-  isWorkingDay,
-  parseDate,
-  toDateKey,
-} from "../../../lib/schedule";
+import { addDays, formatShortDate, parseDate, toDateKey } from "../../../lib/schedule/dates";
+import { isWorkingDay } from "../../../lib/schedule/workingDays";
 import type { CalendarDefinition, ScheduleTask } from "../../../types/schedule";
 import { TaskChecklistSection } from "./TaskChecklistSection";
 import { TaskReferenceLinksSection } from "./TaskReferenceLinksSection";

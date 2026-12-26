@@ -1,4 +1,4 @@
-import { formatShortDate } from "../../../../lib/schedule";
+import { formatShortDate } from "../../../../lib/schedule/dates";
 import type { ProjectLifecycleStatus } from "../../../../types/schedule";
 import type { ProjectPortfolioItem } from "../projectPortfolioTypes";
 

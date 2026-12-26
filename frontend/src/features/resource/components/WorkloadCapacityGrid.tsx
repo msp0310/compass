@@ -1,5 +1,5 @@
 import { Avatar } from "../../../components/ui/Avatar";
-import type { buildWeekColumns } from "../../../lib/schedule";
+import type { buildWeekColumns } from "../../../lib/schedule/timeline";
 import type { ResourceRowModel, Team } from "../../../types/schedule";
 import {
   aggregateTeamCapacityCell,

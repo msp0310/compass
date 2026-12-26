@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 
 import type { TopbarNotification } from "../components/layout/Topbar";
-import { formatShortDate } from "../lib/schedule";
+import { formatShortDate } from "../lib/schedule/dates";
 import type { ScheduleHealthReport } from "../lib/scheduleHealth";
 import type { DailyReportReminder, ResourceRowModel, ScheduleTask } from "../types/schedule";
 

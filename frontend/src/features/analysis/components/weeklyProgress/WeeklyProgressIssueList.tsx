@@ -1,4 +1,4 @@
-import { formatShortDate } from "../../../../lib/schedule";
+import { formatShortDate } from "../../../../lib/schedule/dates";
 import type { Member, ProjectIssue } from "../../../../types/schedule";
 import {
   formatIssueAssignees,

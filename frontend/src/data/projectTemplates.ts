@@ -1,4 +1,4 @@
-import { addWorkingDays } from "../lib/schedule";
+import { addWorkingDays } from "../lib/schedule/workingDays";
 import type { CalendarDefinition, Member, Project, ScheduleTask } from "../types/schedule";
 import type { ScheduleSnapshot } from "./scheduleRepository";
 

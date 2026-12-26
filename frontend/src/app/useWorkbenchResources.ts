@@ -4,7 +4,8 @@ import type { ScheduleSnapshot } from "../data/scheduleRepository";
 import { isMemberActive } from "../lib/members";
 import { isProjectArchived } from "../lib/projects";
 import { buildCrossProjectResourceRows } from "../lib/resourceCalculations";
-import { buildResourceMatrix, buildTimeline, buildWeekColumns } from "../lib/schedule";
+import { buildResourceMatrix } from "../lib/schedule/resourceMatrix";
+import { buildTimeline, buildWeekColumns } from "../lib/schedule/timeline";
 import type { Member, ResourceScope, ScheduleTask, Team, TimelineColumn } from "../types/schedule";
 
 type UseWorkbenchResourcesOptions = {

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import type { TaskCsvImportDraft } from "../src/data/scheduleImportExport.ts";
+import type { TaskCsvImportDraft } from "../src/data/projectImport/types.ts";
 import { resolveTaskImportMembers } from "../src/features/projects/lib/projectImportMembers.ts";
 import type { Member } from "../src/types/schedule.ts";
 

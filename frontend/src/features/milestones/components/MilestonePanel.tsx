@@ -3,7 +3,8 @@ import { useEffect, useMemo, useState } from "react";
 
 import { Avatar } from "../../../components/ui/Avatar";
 import { getActiveMembers } from "../../../lib/members";
-import { formatDateWithWeekday, formatShortDate, statusLabels } from "../../../lib/schedule";
+import { formatDateWithWeekday, formatShortDate } from "../../../lib/schedule/dates";
+import { statusLabels } from "../../../lib/schedule/taskStatus";
 import type { CreateMilestoneInput, Member, Project, ScheduleTask } from "../../../types/schedule";
 
 type MilestonePanelProps = {

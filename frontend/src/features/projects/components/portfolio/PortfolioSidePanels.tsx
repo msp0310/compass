@@ -1,7 +1,7 @@
 import { ExclamationTriangleIcon, FlagIcon, UserGroupIcon } from "@heroicons/react/24/outline";
 import type { ReactNode } from "react";
 
-import { formatShortDate } from "../../../../lib/schedule";
+import { formatShortDate } from "../../../../lib/schedule/dates";
 import type { TeamWorkloadItem } from "../../projectPortfolioModel";
 import type { ProjectPortfolioItem } from "../projectPortfolioTypes";
 

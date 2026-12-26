@@ -1,5 +1,5 @@
 import type { TopbarSyncQueueItem, TopbarSyncStatus } from "../components/layout/Topbar";
-import type { ConfigChangeReview, TaskChangeReview } from "../lib/changeReview";
+import type { ConfigChangeReview, TaskChangeReview } from "../lib/changeReview/types";
 import type { LocalDraftChangeSummary } from "../types/schedule";
 import type { ApiSyncState } from "./appTypes";
 

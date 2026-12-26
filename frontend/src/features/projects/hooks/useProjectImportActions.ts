@@ -1,13 +1,10 @@
 import { type Dispatch, type SetStateAction, useCallback } from "react";
 
-import {
-  ProjectImportError,
-  type TaskCsvImportMapping,
-  createBrabioXlsxImportDraft,
-  createTaskCsvImportDraft,
-  parseProjectImportJson,
-  validateProjectImportData,
-} from "../../../data/scheduleImportExport";
+import { createBrabioXlsxImportDraft } from "../../../data/projectImport/brabioXlsx";
+import { parseProjectImportJson } from "../../../data/projectImport/projectJson";
+import { createTaskCsvImportDraft } from "../../../data/projectImport/taskCsv";
+import { ProjectImportError, type TaskCsvImportMapping } from "../../../data/projectImport/types";
+import { validateProjectImportData } from "../../../data/projectImport/validation";
 import type { ScheduleSnapshot } from "../../../data/scheduleRepository";
 import type { ToastInput } from "../../../hooks/useToastQueue";
 import type { PendingProjectImport, PendingTaskCsvImport } from "../../../types/projectImport";

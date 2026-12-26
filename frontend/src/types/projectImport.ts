@@ -3,7 +3,7 @@ import type {
   ProjectImportValidation,
   TaskCsvImportData,
   TaskCsvImportDraft,
-} from "../data/scheduleImportExport";
+} from "../data/projectImport/types";
 import type { Member } from "./schedule";
 
 export type PendingProjectImport = {

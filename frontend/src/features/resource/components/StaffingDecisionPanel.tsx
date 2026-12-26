@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import type { buildWeekColumns } from "../../../lib/schedule";
+import type { buildWeekColumns } from "../../../lib/schedule/timeline";
 import type { Member } from "../../../types/schedule";
 import {
   addDateDays,

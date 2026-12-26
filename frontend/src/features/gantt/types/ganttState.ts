@@ -1,4 +1,4 @@
-import type { TaskSiblingReorderPlacement } from "../../../lib/taskOperations";
+import type { TaskSiblingReorderPlacement } from "../../../lib/tasks/taskReorder";
 import type { ScheduleTask, TaskInspectorFocusTarget } from "../../../types/schedule";
 
 export type TaskTableSortKey = "assignee" | "end" | "progress" | "start" | "status" | "title";

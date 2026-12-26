@@ -1,6 +1,6 @@
 import type { CSSProperties, RefObject } from "react";
 
-import { formatShortDate } from "../../../lib/schedule";
+import { formatShortDate } from "../../../lib/schedule/dates";
 import type { GanttTimeUnit, TimelineColumn, TimelineDay } from "../../../types/schedule";
 import type { VisibleTimelineSlotWindow } from "../types/ganttState";
 

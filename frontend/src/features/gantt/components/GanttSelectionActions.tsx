@@ -6,7 +6,7 @@ import {
   XMarkIcon,
 } from "@heroicons/react/24/outline";
 
-import { statusLabels } from "../../../lib/schedule";
+import { statusLabels } from "../../../lib/schedule/taskStatus";
 import type { Member, TaskStatus } from "../../../types/schedule";
 
 type GanttSelectionActionsProps = {

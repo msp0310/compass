@@ -23,10 +23,11 @@ import { createProjectExportFile } from "../features/projects/lib/projectExportS
 import { useMasterDataActions } from "../features/settings/hooks/useMasterDataActions";
 import { useToastQueue } from "../hooks/useToastQueue";
 import { isProjectArchived } from "../lib/projects";
-import { getProgressStats } from "../lib/schedule";
+import { getProgressStats } from "../lib/schedule/taskStatus";
 import { type ScheduleHealthIssue, buildScheduleHealthReport } from "../lib/scheduleHealth";
 import { mergeScheduleIntoWorkspace } from "../lib/scheduleWorkspace";
-import { type TaskPasteMode, normalizeSummaryTasks } from "../lib/taskOperations";
+import { type TaskPasteMode } from "../lib/tasks/taskClipboard";
+import { normalizeSummaryTasks } from "../lib/tasks/taskSummary";
 import type { TaskInspectorFocusTarget } from "../types/schedule";
 import {
   createDraftSignature,

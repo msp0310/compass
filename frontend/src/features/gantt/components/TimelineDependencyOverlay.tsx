@@ -1,4 +1,5 @@
-import { type DependencyIssue, getTaskTimelineSpan } from "../../../lib/schedule";
+import { type DependencyIssue } from "../../../lib/schedule/dependencies";
+import { getTaskTimelineSpan } from "../../../lib/schedule/timeline";
 import type { TaskRow, TimelineDay } from "../../../types/schedule";
 import { buildDependencyPath } from "../lib/timelineGeometry";
 import type { VisibleTimelineSlotWindow } from "../types/ganttState";

@@ -1,4 +1,4 @@
-import type { ConfigChangeReview, TaskChangeReview } from "../../../lib/changeReview";
+import type { ConfigChangeReview, TaskChangeReview } from "../../../lib/changeReview/types";
 import type { ActivityLogEntry, Project, TaskInspectorFocusTarget } from "../../../types/schedule";
 import { ActivityTimeline } from "./ActivityTimeline";
 import { ChangeReviewPanel } from "./ChangeReviewPanel";

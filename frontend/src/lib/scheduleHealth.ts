@@ -5,7 +5,8 @@ import type {
   ResourceRowModel,
   ScheduleTask,
 } from "../types/schedule";
-import { isWorkingDay, parseDate } from "./schedule";
+import { parseDate } from "./schedule/dates";
+import { isWorkingDay } from "./schedule/workingDays";
 
 export type ScheduleHealthSeverity = "danger" | "warning" | "info";
 

@@ -2,7 +2,7 @@ import { useMemo } from "react";
 
 import type { ScheduleSnapshot } from "../../../data/scheduleRepository";
 import { buildCrossProjectResourceRows } from "../../../lib/resourceCalculations";
-import { buildTimeline, buildWeekColumns } from "../../../lib/schedule";
+import { buildTimeline, buildWeekColumns } from "../../../lib/schedule/timeline";
 import type { CalendarDefinition, Team } from "../../../types/schedule";
 import {
   addDateDays,

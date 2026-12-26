@@ -1,10 +1,7 @@
 import { ArrowPathIcon, XMarkIcon } from "@heroicons/react/24/outline";
 import { useEffect, useMemo, useState } from "react";
 
-import type {
-  ProjectImportValidation,
-  TaskCsvImportData,
-} from "../../../data/scheduleImportExport";
+import type { ProjectImportValidation, TaskCsvImportData } from "../../../data/projectImport/types";
 import type { TaskCsvImportOptions } from "../../../types/projectImport";
 import type { Member, Project } from "../../../types/schedule";
 

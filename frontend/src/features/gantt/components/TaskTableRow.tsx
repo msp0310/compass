@@ -1,6 +1,7 @@
 import { type MouseEvent, type PointerEvent as ReactPointerEvent } from "react";
 
-import { type DependencyIssue, taskMatchesQuery } from "../../../lib/schedule";
+import { type DependencyIssue } from "../../../lib/schedule/dependencies";
+import { taskMatchesQuery } from "../../../lib/schedule/taskRows";
 import type {
   GanttColumnVisibility,
   Member,

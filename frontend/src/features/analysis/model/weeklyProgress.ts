@@ -1,4 +1,4 @@
-import { addDays, parseDate, toDateKey } from "../../../lib/schedule";
+import { addDays, parseDate, toDateKey } from "../../../lib/schedule/dates";
 import type {
   Member,
   ProjectIssue,

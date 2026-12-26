@@ -1,4 +1,5 @@
-import { formatShortDate, statusLabels } from "../../../../lib/schedule";
+import { formatShortDate } from "../../../../lib/schedule/dates";
+import { statusLabels } from "../../../../lib/schedule/taskStatus";
 import type { Member, ResourceRowModel, ScheduleTask } from "../../../../types/schedule";
 import { getLoadTone } from "../../model/projectSummary";
 import { PanelHeader } from "./TaskProgressPanels";

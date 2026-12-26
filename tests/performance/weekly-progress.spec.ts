@@ -4,7 +4,7 @@ import {
   buildWeeklyProgressRows,
   getIssuesDueByWeek,
 } from "../../frontend/src/features/analysis/model/weeklyProgress";
-import { addDays, parseDate, toDateKey } from "../../frontend/src/lib/schedule";
+import { addDays, parseDate, toDateKey } from "../../frontend/src/lib/schedule/dates";
 import type { ProjectIssue, ScheduleTask } from "../../frontend/src/types/schedule";
 
 function createTasks(count: number): ScheduleTask[] {

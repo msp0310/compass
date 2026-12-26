@@ -5,7 +5,7 @@ import type {
   ConfigChangeReview,
   ConfigChangeRow,
   TaskChangeReview,
-} from "../../../lib/changeReview";
+} from "../../../lib/changeReview/types";
 import type { Project, TaskInspectorFocusTarget } from "../../../types/schedule";
 
 type SaveReviewDialogProps = {

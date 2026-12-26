@@ -1,4 +1,5 @@
-import { addDays, isWorkingDay, parseDate, toDateKey } from "../../../lib/schedule.ts";
+import { addDays, parseDate, toDateKey } from "../../../lib/schedule/dates.ts";
+import { isWorkingDay } from "../../../lib/schedule/workingDays.ts";
 import type {
   CalendarDefinition,
   ScheduleTask,

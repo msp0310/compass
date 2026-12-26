@@ -6,8 +6,10 @@ import {
   useState,
 } from "react";
 
-import { type DependencyIssue, formatShortDate, getTaskTimelineSpan } from "../../../lib/schedule";
-import { normalizeProgressStatus } from "../../../lib/taskOperations";
+import { formatShortDate } from "../../../lib/schedule/dates";
+import { type DependencyIssue } from "../../../lib/schedule/dependencies";
+import { getTaskTimelineSpan } from "../../../lib/schedule/timeline";
+import { normalizeProgressStatus } from "../../../lib/tasks/taskSummary";
 import type {
   CalendarDefinition,
   GanttTimeUnit,

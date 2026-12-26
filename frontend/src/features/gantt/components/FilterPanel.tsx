@@ -1,7 +1,7 @@
 import { CalendarDaysIcon, XMarkIcon } from "@heroicons/react/24/outline";
 
 import { getActiveMembers } from "../../../lib/members";
-import { statusLabels } from "../../../lib/schedule";
+import { statusLabels } from "../../../lib/schedule/taskStatus";
 import type { Member, ScheduleFilters, TaskStatus } from "../../../types/schedule";
 
 type FilterPanelProps = {

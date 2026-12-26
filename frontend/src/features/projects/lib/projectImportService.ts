@@ -1,11 +1,10 @@
 import {
-  ProjectImportError,
-  type TaskCsvImportDraft,
   parseTaskCsvImportFromDraft,
   validateTaskCsvImportData,
-} from "../../../data/scheduleImportExport";
+} from "../../../data/projectImport/taskCsv";
+import { ProjectImportError, type TaskCsvImportDraft } from "../../../data/projectImport/types";
 import type { ScheduleSnapshot, ScheduleWorkspace } from "../../../data/scheduleRepository";
-import { normalizeSummaryTasks } from "../../../lib/taskOperations";
+import { normalizeSummaryTasks } from "../../../lib/tasks/taskSummary";
 import type {
   PendingProjectImport,
   PendingTaskCsvImport,

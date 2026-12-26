@@ -5,10 +5,10 @@ import {
   daysInclusive,
   diffDays,
   formatShortDate,
-  getWorkingDays,
   parseDate,
   toDateKey,
-} from "../../lib/schedule";
+} from "../../lib/schedule/dates";
+import { getWorkingDays } from "../../lib/schedule/workingDays";
 import type { CalendarDefinition, ScheduleTask } from "../../types/schedule";
 
 type BurndownChartProps = {

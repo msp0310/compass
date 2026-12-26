@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { filterTaskRows } from "../src/lib/schedule.ts";
+import { filterTaskRows } from "../src/lib/schedule/taskRows.ts";
 import type { ScheduleFilters, TaskRow, TaskType } from "../src/types/schedule.ts";
 
 const statuses: ScheduleFilters["statuses"] = {

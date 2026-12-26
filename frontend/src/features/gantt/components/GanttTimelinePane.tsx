@@ -1,7 +1,7 @@
 import { CalendarDaysIcon } from "@heroicons/react/24/outline";
 import type { MouseEvent, RefObject } from "react";
 
-import type { DependencyIssue } from "../../../lib/schedule";
+import type { DependencyIssue } from "../../../lib/schedule/dependencies";
 import type {
   CalendarDefinition,
   GanttTimeUnit,

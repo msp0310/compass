@@ -8,7 +8,7 @@ import type {
   TimelineColumn,
   UtilizationTone,
 } from "../types/schedule";
-import { buildResourceMatrix } from "./schedule";
+import { buildResourceMatrix } from "./schedule/resourceMatrix";
 
 /** チーム横断の負荷計算に使うタスクへ、所属プロジェクト情報を付与します。 */
 function addProjectContext(tasks: ScheduleTask[], snapshot: ScheduleSnapshot): ScheduleTask[] {

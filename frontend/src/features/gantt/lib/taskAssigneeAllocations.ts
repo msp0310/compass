@@ -1,4 +1,4 @@
-import { getTaskAssigneeAllocationMap } from "../../../lib/schedule";
+import { getTaskAssigneeAllocationMap } from "../../../lib/schedule/assigneeAllocations";
 import type { ScheduleTask } from "../../../types/schedule";
 
 /** 担当者を追加したとき、合計100%になるよう均等配分します。 */

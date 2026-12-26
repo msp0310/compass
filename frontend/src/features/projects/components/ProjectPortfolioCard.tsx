@@ -2,7 +2,8 @@ import { ArrowRightIcon, FlagIcon, StarIcon, UserGroupIcon } from "@heroicons/re
 import type { CSSProperties } from "react";
 
 import { projectLifecycleLabels, projectLifecycleOptions } from "../../../lib/projects";
-import { formatShortDate, statusLabels } from "../../../lib/schedule";
+import { formatShortDate } from "../../../lib/schedule/dates";
+import { statusLabels } from "../../../lib/schedule/taskStatus";
 import type { ProjectLifecycleStatus } from "../../../types/schedule";
 import type { ProjectPortfolioItem } from "./projectPortfolioTypes";
 

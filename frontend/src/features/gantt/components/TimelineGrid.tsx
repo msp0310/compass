@@ -1,6 +1,7 @@
 import { type CSSProperties, type MouseEvent, type RefObject } from "react";
 
-import { type DependencyIssue, taskMatchesQuery } from "../../../lib/schedule";
+import { type DependencyIssue } from "../../../lib/schedule/dependencies";
+import { taskMatchesQuery } from "../../../lib/schedule/taskRows";
 import type {
   CalendarDefinition,
   GanttTimeUnit,

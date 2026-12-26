@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { filterTaskRows, flattenTasks } from "../../frontend/src/lib/schedule";
+import { filterTaskRows, flattenTasks } from "../../frontend/src/lib/schedule/taskRows";
 import type { ScheduleFilters, ScheduleTask } from "../../frontend/src/types/schedule";
 
 /** 10万段の深い階層を作り、階層表示の上限耐性を検証します。 */

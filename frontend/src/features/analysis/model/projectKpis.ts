@@ -1,4 +1,5 @@
-import { daysInclusive, getWorkingDays } from "../../../lib/schedule.ts";
+import { daysInclusive } from "../../../lib/schedule/dates.ts";
+import { getWorkingDays } from "../../../lib/schedule/workingDays.ts";
 import type {
   CalendarDefinition,
   ProjectWorkLog,
