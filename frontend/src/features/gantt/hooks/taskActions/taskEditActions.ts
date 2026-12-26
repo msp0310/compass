@@ -11,6 +11,7 @@ export function createTaskEditActions({
   canEnterActual,
   calendar,
   calendarAware,
+  commitDateChange,
   commitTasks,
   onActivity,
   onUpdateComment,
@@ -41,11 +42,17 @@ export function createTaskEditActions({
       onToast({ title: "計画の編集権限がありません", tone: "warning" });
       return;
     }
-    commitTasks((current) => updateTaskById(current, taskId, patch, calendar, calendarAware));
+    const updater = (current: ScheduleTask[]) =>
+      updateTaskById(current, taskId, patch, calendar, calendarAware);
+    if (patch.start === undefined && patch.end === undefined) {
+      commitTasks(updater);
+      return;
+    }
+    commitDateChange(updater);
   }
 
   function setTaskDates(taskId: string, patch: Partial<Pick<ScheduleTask, "end" | "start">>) {
-    commitTasks((current) =>
+    commitDateChange((current) =>
       normalizeSummaryTasks(
         current.map((task) => {
           if (task.id !== taskId) {

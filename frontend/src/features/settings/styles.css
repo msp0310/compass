@@ -105,7 +105,7 @@
 
 .settings-overlay {
   position: fixed;
-  z-index: 25;
+  z-index: 60;
   inset: 0;
   background: rgba(15, 28, 46, 0.16);
 }

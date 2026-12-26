@@ -30,30 +30,41 @@ export function normalizeSummaryTasks(tasks: ScheduleTask[]): ScheduleTask[] {
     if (!parent || children.length === 0) {
       return;
     }
-    const actionableChildren = children.filter((child) => child.type !== "milestone");
-    const sourceChildren = actionableChildren.length > 0 ? actionableChildren : children;
-    const start = sourceChildren.reduce(
-      (min, task) => (task.start < min ? task.start : min),
-      sourceChildren[0].start,
-    );
-    const end = sourceChildren.reduce(
-      (max, task) => (task.end > max ? task.end : max),
-      sourceChildren[0].end,
-    );
+    const sourceChildren = getSummarySourceTasks(children);
     const progress = Math.round(
       sourceChildren.reduce((sum, task) => sum + task.progress, 0) / sourceChildren.length,
     );
     const status = deriveStatus(sourceChildren, progress);
     taskMap.set(parentId, {
       ...parent,
-      start,
-      end,
+      ...getSummaryDateRange(children),
       progress,
       status,
     });
   });
 
   return tasks.map((task) => taskMap.get(task.id) ?? task);
+}
+
+/** 親行の集計対象を返します。作業が一つでもあれば、マイルストーンは期間や進捗に含めません。 */
+function getSummarySourceTasks(children: ScheduleTask[]) {
+  const actionableChildren = children.filter((child) => child.type !== "milestone");
+  return actionableChildren.length > 0 ? actionableChildren : children;
+}
+
+/** 子タスクから親行の開始日と終了日を求めます。 */
+export function getSummaryDateRange(children: ScheduleTask[]): Pick<ScheduleTask, "end" | "start"> {
+  const sourceTasks = getSummarySourceTasks(children);
+  return {
+    end: sourceTasks.reduce(
+      (latest, task) => (task.end > latest ? task.end : latest),
+      sourceTasks[0].end,
+    ),
+    start: sourceTasks.reduce(
+      (earliest, task) => (task.start < earliest ? task.start : earliest),
+      sourceTasks[0].start,
+    ),
+  };
 }
 
 function deriveStatus(tasks: ScheduleTask[], progress: number): TaskStatus {

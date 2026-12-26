@@ -124,3 +124,8 @@ export const TaskInspector = lazy(() =>
     default: module.TaskInspector,
   })),
 );
+export const DependencyCascadeDialog = lazy(() =>
+  import("../features/gantt/components/DependencyCascadeDialog").then((module) => ({
+    default: module.DependencyCascadeDialog,
+  })),
+);

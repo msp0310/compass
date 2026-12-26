@@ -612,6 +612,11 @@ test.describe("COMPASSの認証とプロジェクト導線", () => {
     await page.mouse.move(firstBefore.x + firstBefore.width / 2 + 24, firstBefore.y + 6);
     await expect(page.locator(".drag-preview-bubble")).toContainText("2件");
     await page.mouse.up();
+    // 後続フェーズへの影響確認では、選択したタスクだけの移動を選びます。
+    await page
+      .getByRole("dialog", { name: "後続タスクへの影響" })
+      .getByRole("button", { name: "後続は動かさない" })
+      .click();
 
     const firstAfter = await firstBar.boundingBox();
     const secondAfter = await secondBar.boundingBox();

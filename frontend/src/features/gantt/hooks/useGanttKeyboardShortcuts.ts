@@ -11,6 +11,7 @@ type UseGanttKeyboardShortcutsOptions = {
   hasTaskClipboard: boolean;
   onChangeTab: (tab: ViewTab) => void;
   onClearTaskSelection: () => void;
+  onCancelDateCascade: () => void;
   onCloseCreateSheet: () => void;
   onCloseFilter: () => void;
   onCloseProjectCreateSheet: () => void;
@@ -42,6 +43,7 @@ type UseGanttKeyboardShortcutsOptions = {
   onShiftSelectedTasks: (deltaDays: number) => void;
   onShowToday: () => void;
   onUndo: () => void;
+  pendingDateCascade: boolean;
   pendingProjectImport: boolean;
   pendingTaskCsvImport: boolean;
   selectedTaskId: string | null;
@@ -69,6 +71,7 @@ export function useGanttKeyboardShortcuts({
   hasTaskClipboard,
   onChangeTab,
   onClearTaskSelection,
+  onCancelDateCascade,
   onCloseCreateSheet,
   onCloseFilter,
   onCloseProjectCreateSheet,
@@ -100,6 +103,7 @@ export function useGanttKeyboardShortcuts({
   onShiftSelectedTasks,
   onShowToday,
   onUndo,
+  pendingDateCascade,
   pendingProjectImport,
   pendingTaskCsvImport,
   selectedTaskId,
@@ -252,6 +256,16 @@ export function useGanttKeyboardShortcuts({
 
       const key = event.key.toLowerCase();
       const commandKey = event.metaKey || event.ctrlKey;
+      if (pendingDateCascade) {
+        // 日程変更の確認中は、確定前の計画を保存・取り消し・編集させません。
+        if (event.key === "Escape") {
+          event.preventDefault();
+          onCancelDateCascade();
+        } else if (commandKey && (key === "s" || key === "z")) {
+          event.preventDefault();
+        }
+        return;
+      }
       if (commandKey && key === "s") {
         event.preventDefault();
         onRequestSave();
@@ -517,6 +531,7 @@ export function useGanttKeyboardShortcuts({
     hasTaskClipboard,
     onChangeTab,
     onClearTaskSelection,
+    onCancelDateCascade,
     onCloseCreateSheet,
     onCloseFilter,
     onCloseProjectCreateSheet,
@@ -548,6 +563,7 @@ export function useGanttKeyboardShortcuts({
     onShiftSelectedTasks,
     onShowToday,
     onUndo,
+    pendingDateCascade,
     pendingProjectImport,
     pendingTaskCsvImport,
     selectedTaskId,

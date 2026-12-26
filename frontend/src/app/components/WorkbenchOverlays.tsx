@@ -7,6 +7,7 @@ import type { AppWorkbenchController } from "../useAppWorkbenchController";
 import {
   BrabioTaskImportSheet,
   CreateTaskSheet,
+  DependencyCascadeDialog,
   ProjectCreateSheet,
   ProjectImportSheet,
   ResetDraftDialog,
@@ -152,6 +153,15 @@ export function WorkbenchOverlays({ controller }: WorkbenchOverlaysProps) {
             onClose={() => setShowCreateSheet(false)}
             onCreateTask={taskActions.createTask}
             tasks={tasks}
+          />
+        ) : null}
+        {taskActions.dateCascade.pending ? (
+          <DependencyCascadeDialog
+            onApply={taskActions.dateCascade.applyAll}
+            onCancel={taskActions.dateCascade.cancel}
+            onKeepSuccessors={taskActions.dateCascade.applyEditOnly}
+            plan={taskActions.dateCascade.pending.plan}
+            projectEnd={schedule.project.rangeEnd}
           />
         ) : null}
         {showShortcutHelp ? <ShortcutHelpSheet onClose={() => setShowShortcutHelp(false)} /> : null}

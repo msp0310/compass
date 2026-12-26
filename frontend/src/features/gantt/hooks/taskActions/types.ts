@@ -57,5 +57,10 @@ export type UseTaskActionsOptions = {
 
 /** 各操作群が共有する入力と、現在の選択行を取得する関数です。 */
 export type TaskActionContext = UseTaskActionsOptions & {
+  /** 日程変更を確定します。後続へ影響する場合は確認を挟み、確定後に`onCommitted`を呼びます。 */
+  commitDateChange: (
+    updater: (current: ScheduleTask[]) => ScheduleTask[],
+    onCommitted?: () => void,
+  ) => void;
   getSelectedTaskIdList: (taskIdOverride?: string | null) => string[];
 };
