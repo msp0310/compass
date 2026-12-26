@@ -1,15 +1,15 @@
 # Design QA: ガント階層表示
 
-- Source visual truth: `C:\Users\m_sawada\.codex\generated_images\019f78a1-5ac3-7381-ba9d-66815e60adc2\exec-7cb02236-ad0e-4450-a0b4-5248d09de431.png`
-- Implementation URL: `http://172.22.80.1/projects/pjmgt-project-efd1d0d0083b4572/gantt`
-- Browser-rendered implementation: `C:\Users\m_sawada\.codex\visualizations\2026\07\19\019f78a1-5ac3-7381-ba9d-66815e60adc2\compass-gantt-implementation.png`
+- Source visual truth: （開発PC内の画像。リポジトリには含まれません）
+- Implementation URL: `（社内環境）`
+- Browser-rendered implementation: （開発PC内の画像。リポジトリには含まれません）
 - Viewport: 1672 x 941
 - State: production deployment, authenticated administrator, Gantt view, day scale, standard width, no filters, current imported project data
 
 ## Comparison evidence
 
-- Full-view combined comparison: `C:\Users\m_sawada\.codex\visualizations\2026\07\19\019f78a1-5ac3-7381-ba9d-66815e60adc2\design-qa-full.png`
-- Focused hierarchy comparison: `C:\Users\m_sawada\.codex\visualizations\2026\07\19\019f78a1-5ac3-7381-ba9d-66815e60adc2\design-qa-hierarchy.png`
+- Full-view combined comparison: （開発PC内の画像。リポジトリには含まれません）
+- Focused hierarchy comparison: （開発PC内の画像。リポジトリには含まれません）
 - The focused comparison was required because the 10–12 px indent, tree rails, elbow connectors, folder/leaf icons, font weights, and row separators are too small to judge reliably in the full-view composite.
 - The full-view comparison confirms the intended hierarchy emphasis and subtle today line while preserving the production app shell, toolbar functionality, and real project dates. Differences in visible bar spans come from production task dates; the mock's illustrative spans were not copied over the source data.
 

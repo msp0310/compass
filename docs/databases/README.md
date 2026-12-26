@@ -1,89 +1,54 @@
-# Database Design
+# データベース設計
 
-SI向けプロジェクト管理 / ガント管理アプリのDB設計メモです。
-まずは SQLite + C# API で扱いやすい形を前提にしつつ、将来 PostgreSQL などへ移しやすい命名に寄せます。
+SQLiteを標準とし、設定でPostgreSQLも選べます。スキーマの正本はEF CoreのエンティティとMigrationです。
+
+| 文書                           | 内容                                 | 更新方法                |
+| ------------------------------ | ------------------------------------ | ----------------------- |
+| [tables.md](tables.md)         | 全テーブルの列、主キー、インデックス | `npm run docs:database` |
+| [enums.md](enums.md)           | 状態や種別として保存する値           | 手動                    |
+| [change-log.md](change-log.md) | 設計判断の履歴                       | 手動                    |
+
+`npm run docs:check` で、エンティティと `tables.md` のずれを検出できます。外部キーからEF Coreが自動作成するインデックスは `tables.md` に載りません。
 
 ## 方針
 
-- データ構造は `team > project > task` を基本にする。
-- プロジェクトはチーム未所属を許可する。`projects.team_id` は `NULL` を許容し、`未所属` は表示ラベルとして扱う。
-- ガントはプロジェクトに属するタスク階層として表現する。
-- 課題はプロジェクトに属し、将来GitHub Issuesと同期できる項目を先に保持する。
-- 要員はチーム所属、プロジェクト参画、タスク担当を分けて管理する。
-- マイルストーンはまず `tasks.type = milestone` として扱う。
-- 画面の履歴表示用ログと、PM分析用のスケジュール変更履歴は分ける。
-- 日付は `YYYY-MM-DD`、日時は UTC の ISO-8601 文字列を `text` で保存する。
-- boolean は SQLite では `integer` の `0 / 1` として扱う。
-- enum は `text` とし、アプリ層または migration の `CHECK` 制約で検証する。
+- 基本構造は `Team > Project > Task` とする。
+- `Projects.TeamId` は `NULL` を許し、画面では `未所属` と表示する。仮のチームは作らない。
+- 要員は、チーム所属（`TeamMembers`）、案件参画（`ProjectMembers`）、期間と配分率の計画（`ProjectAssignments`）、タスク担当（`TaskAssignments`）を分けて管理する。
+- マイルストーンは独立したテーブルにせず、`Tasks.Type = milestone` で表す。
+- 日付は `YYYY-MM-DD`、日時はUTCのISO 8601形式の文字列で保存する。
+- 単独で検索・集計しない明細（チェックリスト、コメント、リンク、課題の返信など）は、`...Json` 列にまとめて保存する。
+- `ScheduleChangeLogs` はPM分析用の変更履歴、`AuditLogs` は操作の追跡用で、目的を分ける。
+- `Projects.Version` で同時更新を検出する。
 
-## Directory
-
-```text
-docs/databases/
-  README.md       -- 全体方針とER図
-  tables.md       -- テーブル定義
-  enums.md        -- 固定値 / enum定義
-  indexes.md      -- Index / constraint方針
-  change-log.md   -- 設計変更メモ
-```
-
-## ER Diagram
+## 主な関連
 
 ```mermaid
 erDiagram
-  teams ||--o{ team_members : has
-  members ||--o{ team_members : belongs
-
-  teams ||--o{ projects : owns
-  calendars ||--o{ projects : uses
-  projects ||--o{ project_members : assigns
-  projects ||--o{ project_issues : tracks
-  members ||--o{ project_members : joins
-
-  projects ||--o{ tasks : has
-  tasks ||--o{ tasks : parent
-  tasks ||--o{ task_assignments : has
-  members ||--o{ task_assignments : assigned
-  tasks ||--o{ task_dependencies : successor
-  tasks ||--o{ task_dependencies : predecessor
-
-  calendars ||--o{ calendar_work_weekdays : defines
-  calendars ||--o{ calendar_holidays : has
-  members ||--o{ member_availability_overrides : has
-
-  tasks ||--o{ task_checklist_items : has
-  tasks ||--o{ task_comments : has
-  tasks ||--o{ task_links : has
-  tasks ||--o{ task_schedule_changes : tracked
-  projects ||--o{ task_schedule_changes : analyzes
-  projects ||--o{ activity_logs : records
+  Users ||--o{ AuthSessions : "ログイン"
+  Members |o--o| Users : "アカウント"
+  Teams ||--o{ TeamMembers : "所属"
+  Members ||--o{ TeamMembers : "所属"
+  Teams |o--o{ Projects : "担当"
+  Projects ||--|| Calendars : "稼働日"
+  Calendars ||--o{ CalendarHolidays : "休日"
+  Projects ||--o{ ProjectMembers : "参画"
+  Projects ||--o{ ProjectAssignments : "要員計画"
+  Projects ||--o{ StaffingDemands : "不足要員"
+  Projects ||--o{ Tasks : "計画"
+  Tasks |o--o{ Tasks : "親子"
+  Tasks ||--o{ TaskAssignments : "担当"
+  Tasks ||--o{ TaskDependencies : "先行"
+  Projects ||--o{ ScheduleChangeLogs : "変更履歴"
+  Projects ||--o{ ProjectIssues : "課題"
+  Projects ||--o{ ProjectWorkLogs : "作業時間"
+  Projects ||--o{ Attachments : "添付"
+  Members ||--o{ DailyReports : "日報"
+  DailyReports |o--o{ ProjectWorkLogs : "実績反映"
 ```
 
-## MVP Tables
+論理的な関連を示しています。一部はDBの外部キー制約ではなく、アプリ側で整合性を保ちます。
 
-- `teams`
-- `members`
-- `team_members`
-- `calendars`
-- `calendar_work_weekdays`
-- `calendar_holidays`
-- `member_availability_overrides`
-- `projects`
-- `project_members`
-- `project_issues`
-- `tasks`
-- `task_assignments`
-- `task_dependencies`
-- `task_checklist_items`
-- `task_comments`
-- `task_links`
-- `task_schedule_changes`
-- `activity_logs`
+## 未使用のテーブル
 
-## Notes
-
-- `activity_logs` は画面に出す操作履歴向け。
-- `project_issues` はアプリ内課題管理向け。GitHub同期は後工程とし、まず紐付け用の項目だけ保持する。
-- `task_schedule_changes` はPM分析向け。タスクごとの日程変更回数、フェーズ別の変更集中、見積もり精度の分析に使う。
-- Brabio / CSV 取り込みは `task_schedule_changes.source` と `activity_logs.metadata_json` で由来を残す。
-- ログイン情報はメンバーに紐づく資格情報として扱い、画面/API上は `members` に統合して扱う。
+`ImportJobs` は初期スキーマにありますが、現在のAPIからは読み書きしていません。

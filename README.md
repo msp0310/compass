@@ -107,13 +107,17 @@ flowchart LR
 │   ├── src/components/           # 機能横断で利用するUIとレイアウト
 │   ├── src/hooks/                # 共通Hooks
 │   ├── src/data/                 # API、永続化、取込・出力
+│   ├── src/styles/               # 既存画面の領域別CSS
 │   └── src/lib/                  # 日付、階層、負荷計算などのドメイン処理
 ├── backend/
 │   └── src/Schedule.Api/         # API、ドメイン、EF Core、Migration
 ├── tests/
-│   ├── e2e/                      # 認証、案件導線、保存、API契約
-│   └── performance/              # 大量案件・大量タスクの性能検証
-├── docs/                         # アーキテクチャとDB設計
+│   ├── unit/                     # 計算・変換・表示モデル
+│   ├── integration/              # API契約と保存
+│   ├── e2e/                      # 認証、案件導線、画面操作
+│   ├── performance/              # 大量案件・大量タスクの性能検証
+│   └── fixtures/                 # テスト用の案件データ
+├── docs/                         # アーキテクチャ、DB設計、ロードマップ
 └── Dockerfile                    # フロントエンドとAPIの統合イメージ
 ```
 
@@ -213,11 +217,15 @@ docker run --rm \
 | E2E UIモード             | `npm run test:e2e:ui`                      |
 | 性能テスト               | `npm run test:performance`                 |
 | テストコード型検査       | `npm run test:types`                       |
+| DB設計書の再生成         | `npm run docs:database`                    |
+| DB設計書のずれ検出       | `npm run docs:check`                       |
 | APIビルド                | `dotnet build backend/ScheduleManager.sln` |
 
 性能テストでは、大量案件、深いタスク階層、数千タスクの要員集計を継続的に確認します。
 
 ## ロードマップ
+
+ガントと分析の次の開発候補は[`docs/roadmap.md`](docs/roadmap.md)にまとめています。ここでは外部連携の計画を示します。
 
 COMPASSの外部連携は、次の責務分担を前提に進めます。
 
@@ -328,7 +336,9 @@ docs: READMEに連携ロードマップを追加
 - [`docs/architecture.md`](docs/architecture.md): API境界、保存、性能方針
 - [`docs/databases/README.md`](docs/databases/README.md): データモデルとDB設計
 - [`docs/api-frontend-notes.md`](docs/api-frontend-notes.md): APIとフロントエンドの接続メモ
-- [`frontend/design-qa.md`](frontend/design-qa.md): フロントエンドの検証記録
-- [`frontend/product-backlog.md`](frontend/product-backlog.md): 今後の改善候補
+- [`docs/frontend-architecture.md`](docs/frontend-architecture.md): フロントエンドの依存方向と責務境界
+- [`docs/operations.md`](docs/operations.md): 監視、バックアップ、PostgreSQL、復元
+- [`docs/roadmap.md`](docs/roadmap.md): 現在の到達点と次の開発候補
+- [`docs/archive/README.md`](docs/archive/README.md): 過去の検証記録
 - [`docs/releases/README.md`](docs/releases/README.md): リリースノートの生成・公開手順
 - [`CONTRIBUTING.md`](CONTRIBUTING.md): 開発・コミット規約

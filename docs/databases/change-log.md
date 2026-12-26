@@ -10,3 +10,9 @@
 - 案件単位の課題管理として `project_issues` を追加し、返信履歴と将来のGitHub Issues連携用項目を持たせた。
 - PM分析向けに `task_schedule_changes` を追加した。
 - 画面表示用の履歴として `activity_logs` を追加した。
+
+## 2026-12-26
+
+- 設計書を実装に合わせ、`tables.md` をエンティティ定義からの自動生成に変更した。
+- 初版で予定していた `activity_logs`、`task_comments`、`task_links`、`task_checklist_items` などの個別テーブルは作らず、JSON列または端末内の履歴として実装している。
+- `task_schedule_changes` は `ScheduleChangeLogs` として実装している。

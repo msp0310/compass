@@ -21,7 +21,7 @@ public sealed class UserEntity
     public List<AuthSessionEntity> Sessions { get; set; } = [];
 }
 
-/// <summary>Bearerトークンのサーバーセッションエンティティです。</summary>
+/// <summary>ログインセッションのエンティティです。トークンはハッシュだけを保存します。</summary>
 public sealed class AuthSessionEntity
 {
     [Key]

@@ -22,6 +22,8 @@
     "test:e2e:ui": "node scripts/run-playwright.mjs test tests/e2e --ui",
     "test:performance": "node scripts/run-playwright.mjs test tests/performance",
     "performance:fixture": "node scripts/generate-performance-fixture.mjs",
+    "docs:database": "node scripts/generate-database-docs.mjs && oxfmt --write docs/databases/tables.md",
+    "docs:check": "node scripts/generate-database-docs.mjs --check",
     "release:notes": "node scripts/generate-release-notes.mjs",
     "test:release-notes": "node --test scripts/release-notes/*.test.mjs",
     "test:types": "tsc -p tests/tsconfig.json --noEmit"

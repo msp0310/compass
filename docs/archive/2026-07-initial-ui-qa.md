@@ -58,21 +58,21 @@
 
 - P3: Tune typography scale slightly smaller if the eventual production dataset has many more task rows.
 
-source visual truth path: `/Users/sawada/Documents/New project/frontend/src/assets/reference-concept-2.png`
+source visual truth path: `frontend/src/assets/reference-concept-2.png`
 
-implementation screenshot path: `/Users/sawada/Documents/New project/frontend/screenshots/gantt-app-viewport-final.png`
+implementation screenshot path: `2026-07-initial-ui-screenshots/gantt-app-viewport-final.png`
 
-latest Gantt tab screenshot path: `/Users/sawada/Documents/New project/frontend/screenshots/gantt-main-tab-viewport.png`
+latest Gantt tab screenshot path: `2026-07-initial-ui-screenshots/gantt-main-tab-viewport.png`
 
-latest Resource tab screenshot path: `/Users/sawada/Documents/New project/frontend/screenshots/resource-tab-viewport.png`
+latest Resource tab screenshot path: `2026-07-initial-ui-screenshots/resource-tab-viewport.png`
 
-functional Gantt screenshot path: `/Users/sawada/Documents/New project/frontend/screenshots/gantt-functional-viewport.png`
+functional Gantt screenshot path: `2026-07-initial-ui-screenshots/gantt-functional-viewport.png`
 
 viewport: `1440 x 1024` browser viewport, captured as `1425 x 1013` content image due browser chrome/device pixel handling.
 
 state: desktop Gantt view, filter panel open, no task inspector open, holiday calendar enabled, mock project data loaded.
 
-full-view comparison evidence: `/Users/sawada/Documents/New project/frontend/screenshots/design-comparison-viewport.png`
+full-view comparison evidence: `2026-07-initial-ui-screenshots/design-comparison-viewport.png`
 
 focused region comparison evidence: the full-view comparison keeps the Gantt workspace, task table, filter panel, and resource panel legible side by side at the target desktop viewport. Additional focused crop was not required after the final comparison because the remaining deviations are intentional product choices or P3 polish.
 

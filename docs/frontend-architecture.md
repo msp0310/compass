@@ -64,6 +64,8 @@ Oxlintの`no-restricted-imports`を層ごとに設定し、`npm run check`で依
 - `useTaskDragSelection`: 空白領域からの範囲選択を管理する
 - `useTaskRowReorder`: 行の上下移動、子階層化、親階層化を管理する
 - `useTaskContextMenu`: 右クリックメニューの位置と終了条件を管理する
+- `useTaskActions`: 選択状態を共有し、`hooks/taskActions/`の編集・構造・日程・階層の各操作を合成する
+- `useBaselineCapture`: 現在の日程を基準計画として記録する
 - `useTimelineBarInteraction`: バーの選択、移動、リサイズ、自動スクロールを管理する
 - `taskTableModel`: 階層ソート、子孫探索、移動対象の判定を純粋関数として提供する
 - `TaskInspector`: タブ切替とフォーカス移動だけを調停する
@@ -211,6 +213,10 @@ repository呼び出しはController Hookだけが行い、編集コンポーネ�
 
 - `AppWorkbench`: Jotai Storeを生成し、ControllerとViewを接続するComposition Root
 - `useAppWorkbenchController`: feature Controllerを統合し、画面へ渡すView Modelと名前付き操作を公開する
+- `useSavedDraftState`: 未保存判定の基準となる、最後に保存した内容を管理する
+- `useWorkbenchSave`: 未保存差分、保存前確認、API送信、離脱警告を一つの保存境界にまとめる
+- `useProjectRouteSync` / `useSharedLinkNotice`: URLの案件と表示中の案件を同期し、共有リンクの結果を通知する
+- `useTaskDeepNavigation`: 分析や健全性レポートから該当タスク・画面へ移動する
 - `AppWorkbenchView`: Sidebar、Topbar、MainViews、Overlaysの配置だけを担当する
 - `WorkbenchNavigation`: 権限と現在地に応じたSidebar、Topbarの表示モデルを構築する
 - `WorkbenchMainViews`: 管理画面、横断画面、案件内画面を同じSuspense境界へ配置する
@@ -244,16 +250,31 @@ repository呼び出しはController Hookだけが行い、編集コンポーネ�
 
 仮想化された行では、行全体に一時編集状態を集約しません。タスク名と進捗のdraftは、その入力を所有するセルコンポーネントへ閉じ込めます。
 
+## 共通モジュールの責務境界
+
+複数featureが使う計算とI/Oは、変更理由ごとに次のディレクトリへ分けます。まとめて再exportするファイルは置かず、必要なモジュールを直接importします。
+
+| 場所                  | 責務                                                                           |
+| --------------------- | ------------------------------------------------------------------------------ |
+| `lib/schedule/`       | 日付、稼働日、タイムライン、行の平坦化と絞り込み、依存関係、担当配分、負荷集計 |
+| `lib/tasks/`          | タスクの作成、日程変更、階層、並べ替え、複製・貼り付け、親行の集計             |
+| `lib/changeReview/`   | 保存前後のタスク差分と設定差分                                                 |
+| `data/projectImport/` | JSON、CSV、Brabio XLSXの形式別の読み取りと、共通の検証                         |
+
+## CSS
+
+- 新しい画面はVanilla Extract（`*.css.ts`）で書く
+- 既存のグローバルCSSは、featureごとの`styles.css`と`src/styles/`の領域別ファイルに置く
+- `src/styles.css`は読み込み順だけを定義する。後のファイルが優先されるため、順番を変えない
+
 ## 現在の技術的債務
 
-| 優先度 | 債務                                            | 影響                               | 対応方針                                               |
-| ------ | ----------------------------------------------- | ---------------------------------- | ------------------------------------------------------ |
-| P1     | `useAppWorkbenchController`が大きなFacadeである | feature追加時に戻り値が増えやすい  | 新規処理はfeature Hookへ置き、Facadeには接続だけを残す |
-| P1     | `scheduleImportExport.ts`が複数形式を扱う       | CSV、JSON、Brabio変更が干渉する    | format別adapterと共通validationへ分割                  |
-| P1     | `taskOperations.ts`に編集操作が集中する         | 単体テストと権限境界が不鮮明       | hierarchy、date、clipboard、dependencyへ分割           |
-| P1     | API DTOと画面モデルの変換がrepositoryへ集中する | API変更がUIへ波及する              | mapperをAPI feature境界へ分離                          |
-| P2     | 一部CSSがglobal CSSとVanilla Extractに分散する  | 上書き関係を追いにくい             | 新規画面からVanilla Extractへ統一                      |
-| P2     | 一部feature Hookの引数と戻り値が多い            | 呼び出し側と操作境界が密結合になる | 入力、状態、操作のView Model型をfeature単位で定義する  |
+| 優先度 | 債務                                                 | 影響                                   | 対応方針                                                                     |
+| ------ | ---------------------------------------------------- | -------------------------------------- | ---------------------------------------------------------------------------- |
+| P1     | `useAppWorkbenchController`が約840行のFacadeである   | feature追加時に戻り値が増えやすい      | 戻り値を画面単位のView Modelへまとめ、各Viewが必要な分だけ受け取る           |
+| P1     | `lib/tasks`と`lib/schedule`の単体テストが少ない      | 日程計算の変更を画面テストに頼っている | 後続タスクの自動調整を実装する前に、稼働日と階層移動の境界値テストを追加する |
+| P2     | グローバルCSSが多く、一部はVanilla Extractと混在する | 上書き関係を追いにくい                 | 画面を変更するときに、その領域からVanilla Extractへ移す                      |
+| P2     | 一部feature Hookの引数と戻り値が多い                 | 呼び出し側と操作境界が密結合になる     | 入力、状態、操作のView Model型をfeature単位で定義する                        |
 
 ## 分割の完了条件
 

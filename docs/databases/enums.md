@@ -1,79 +1,77 @@
-# Enums
+# 保存する値の種類
 
-DBでは `text` として保存し、API / migration で制約する。
-フロントエンドのTypeScriptでは camelCase を使っている箇所があるため、API境界で snake_case に変換する。
+DBには文字列をそのまま保存し、APIと画面でも同じ表記（camelCase）を使います。
+型の定義は `frontend/src/types/schedule.ts`、権限の定義は `AuthorizationRoles.cs` にあります。
 
-## project_lifecycle_status
+## Projects.LifecycleStatus
 
-| Value       | Label    | Description |
-| ----------- | -------- | ----------- |
-| planning    | 計画     | 計画中      |
-| in_progress | 進行中   | 実行中      |
-| completed   | 完了済み | 完了        |
+| 値         | 意味     |
+| ---------- | -------- |
+| planning   | 計画     |
+| inProgress | 進行中   |
+| completed  | 完了済み |
 
-アーカイブは `projects.archived_at` で表す。
+## Projects.Status
 
-## member_status
+| 値       | 意味           |
+| -------- | -------------- |
+| active   | 利用中         |
+| archived | アーカイブ済み |
 
-| Value    | Label | Description                    |
-| -------- | ----- | ------------------------------ |
-| active   | 有効  | 新規アサイン候補に出す         |
-| inactive | 無効  | 既存履歴や過去担当としては残す |
+## Tasks.Type
 
-## availability_override_type
+| 値        | 意味           |
+| --------- | -------------- |
+| summary   | サマリー       |
+| phase     | フェーズ       |
+| task      | タスク         |
+| milestone | マイルストーン |
 
-| Value       | Label  | Description              |
-| ----------- | ------ | ------------------------ |
-| unavailable | 非稼働 | 休暇、外出、長期離脱など |
+## Tasks.Status
 
-## task_type
+| 値         | 意味   |
+| ---------- | ------ |
+| notStarted | 未着手 |
+| inProgress | 進行中 |
+| done       | 完了   |
+| delayed    | 遅延   |
 
-| Value     | Label          | Description                          |
-| --------- | -------------- | ------------------------------------ |
-| phase     | フェーズ       | 大工程                               |
-| summary   | サマリー       | 中間階層                             |
-| task      | 作業           | 実作業                               |
-| milestone | マイルストーン | マイルストーン。開始日と終了日は同日 |
+## ProjectAssignments.Status
 
-## task_status
+| 値        | 意味       |
+| --------- | ---------- |
+| draft     | 仮アサイン |
+| confirmed | 確定       |
 
-| Value       | Label  | Frontend value | Description |
-| ----------- | ------ | -------------- | ----------- |
-| not_started | 未着手 | notStarted     | 未着手      |
-| in_progress | 進行中 | inProgress     | 着手済み    |
-| done        | 完了   | done           | 完了        |
-| delayed     | 遅延   | delayed        | 遅延        |
+## StaffingDemands.Status
 
-## dependency_type
+| 値     | 意味   |
+| ------ | ------ |
+| open   | 募集中 |
+| filled | 充足   |
 
-| Value           | Label      | Description                        |
-| --------------- | ---------- | ---------------------------------- |
-| finish_to_start | 終了後開始 | 先行タスク完了後に後続タスクを開始 |
+## ProjectIssues.Status
 
-将来必要なら `start_to_start`, `finish_to_finish`, `start_to_finish` を追加する。
+| 値         | 意味     |
+| ---------- | -------- |
+| open       | 未対応   |
+| inProgress | 対応中   |
+| blocked    | ブロック |
+| resolved   | 解決     |
+| closed     | クローズ |
 
-## project_issue_status
+## ProjectIssues.Priority
 
-| Value       | Label    | Frontend value |
-| ----------- | -------- | -------------- |
-| open        | 未対応   | open           |
-| in_progress | 対応中   | inProgress     |
-| blocked     | ブロック | blocked        |
-| resolved    | 解決     | resolved       |
-| closed      | クローズ | closed         |
+| 値       | 意味 |
+| -------- | ---- |
+| critical | 緊急 |
+| high     | 高   |
+| medium   | 中   |
+| low      | 低   |
 
-## project_issue_priority
+## ProjectIssues.Type
 
-| Value    | Label |
-| -------- | ----- |
-| critical | 緊急  |
-| high     | 高    |
-| medium   | 中    |
-| low      | 低    |
-
-## project_issue_type
-
-| Value    | Label  |
+| 値       | 意味   |
 | -------- | ------ |
 | bug      | 不具合 |
 | change   | 変更   |
@@ -81,43 +79,82 @@ DBでは `text` として保存し、API / migration で制約する。
 | risk     | リスク |
 | task     | 作業   |
 
-## project_issue_sync_status
+## ProjectIssues.GitHubSyncStatus（同期処理は未実装）
 
-| Value    | Label      | Description                            |
-| -------- | ---------- | -------------------------------------- |
-| unlinked | 未連携     | GitHub項目なし                         |
-| linked   | リンク済み | GitHub項目あり、同期未実装または未同期 |
-| pending  | 同期待ち   | 将来の同期キュー用                     |
-| synced   | 同期済み   | 将来の同期完了状態                     |
-| error    | エラー     | 将来の同期失敗状態                     |
+| 値       | 意味       |
+| -------- | ---------- |
+| error    | エラー     |
+| linked   | リンク済み |
+| pending  | 同期待ち   |
+| synced   | 同期済み   |
+| unlinked | 未連携     |
 
-## schedule_change_source
+## ProjectWorkLogs.Category
 
-| Value         | Label      | Description                  |
-| ------------- | ---------- | ---------------------------- |
-| manual        | 手動       | 個別編集、ドラッグ、リサイズ |
-| bulk_edit     | 一括編集   | 複数タスクの一括変更         |
-| brabio_import | Brabio取込 | Brabio XLSXからの取り込み    |
-| csv_import    | CSV取込    | 汎用CSVからの取り込み        |
-| api           | API        | 外部API連携やバッチ          |
+| 値          | 意味       |
+| ----------- | ---------- |
+| improvement | 改善       |
+| incident    | 障害       |
+| maintenance | 保守       |
+| meeting     | 会議       |
+| other       | その他     |
+| support     | 問い合わせ |
 
-## activity_category
+## Members.Status
 
-| Value    | Label        |
-| -------- | ------------ |
-| calendar | カレンダー   |
-| import   | 取込         |
-| issue    | 課題         |
-| project  | プロジェクト |
-| sync     | 同期         |
-| task     | タスク       |
-| team     | チーム       |
+| 値       | 意味   |
+| -------- | ------ |
+| active   | 有効   |
+| inactive | 休止中 |
 
-## activity_tone
+## Attachments.OwnerType
 
-| Value   | Label |
-| ------- | ----- |
-| info    | 情報  |
-| success | 成功  |
-| warning | 注意  |
-| danger  | 危険  |
+| 値          | 意味             |
+| ----------- | ---------------- |
+| issue       | 課題             |
+| issueReply  | 課題の返信       |
+| task        | タスク           |
+| taskComment | タスクのコメント |
+| workLog     | 作業時間         |
+
+## ProjectMembers.ProjectRole
+
+| 値      | 意味                       |
+| ------- | -------------------------- |
+| owner   | PM相当。すべての案件操作   |
+| planner | PL相当。計画の編集         |
+| member  | 実績・課題・コメントの入力 |
+| viewer  | 参照のみ                   |
+
+## TeamMembers.TeamRole
+
+| 値      | 意味         |
+| ------- | ------------ |
+| manager | チーム責任者 |
+| member  | 所属メンバー |
+
+## Users.Role
+
+| 値    | 意味           |
+| ----- | -------------- |
+| admin | システム管理者 |
+| user  | 一般利用者     |
+
+## DailyReports.Status
+
+| 値        | 意味     |
+| --------- | -------- |
+| draft     | 下書き   |
+| submitted | 提出済み |
+
+## ScheduleChangeLogs.Field
+
+| 値          | 意味                                               |
+| ----------- | -------------------------------------------------- |
+| created     | タスクの追加                                       |
+| start / end | 開始日・終了日の変更。`DeltaDays` に移動日数を記録 |
+| progress    | 進捗の変更                                         |
+| status      | 状態の変更                                         |
+| assignees   | 担当者の変更                                       |
+
+タスクの削除は記録していません。

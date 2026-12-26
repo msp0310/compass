@@ -38,6 +38,22 @@ COMPASSの主な情報構造は `Team > Project > Task` です。
 - メンバーが案件全体保存を行う場合は計画フィンガープリントを照合し、課題・コメント・本人の作業時間だけを反映する
 - チーム・メンバー・標準カレンダー・案件作成は専用管理APIを正本とする
 
+## 保存処理の構成
+
+`backend/src/Schedule.Api/Application/Schedules/` で、案件スケジュールの読み書きを次のように分けています。
+
+| クラス                  | 責務                                         |
+| ----------------------- | -------------------------------------------- |
+| `ScheduleQueryService`  | 案件一覧、案件詳細、変更履歴の読み取り       |
+| `ScheduleService`       | 権限とバージョンの検証、保存の確定、監査ログ |
+| `ProjectPlanWriter`     | 要員、カレンダー、タスク計画の差分反映       |
+| `ProjectActivityWriter` | 課題、作業時間、コメントの差分反映           |
+| `TaskChangeRecorder`    | 分析用のタスク変更履歴の記録                 |
+| `SchedulePlanComparer`  | 権限外の計画変更の検出                       |
+| `TaskActualUpdater`     | 実績の入力規則と親行への集計                 |
+
+`...Writer`と`TaskChangeRecorder`はDbContextへ変更を積むだけで、保存の確定は`ScheduleService`だけが行います。
+
 ## 権限境界
 
 - システム権限: `admin` / `user`
@@ -54,7 +70,11 @@ COMPASSの主な情報構造は `Team > Project > Task` です。
 - ログインはIP単位で毎分5回に制限する
 - 案件、チーム、メンバー、実績変更を監査ログへ記録する
 
-## SQLite運用
+## データベース運用
+
+標準はSQLiteです。PostgreSQLを使う場合の設定は[運用ガイド](operations.md)を参照してください。
+
+### SQLite
 
 起動時に次の設定を明示します。
 
