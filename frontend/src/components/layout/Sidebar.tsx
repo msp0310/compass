@@ -21,6 +21,7 @@ import { type ComponentType, type SVGProps, useEffect, useRef, useState } from "
 
 import compassMark from "../../assets/compass-mark.png";
 import { SidebarImportExportDialog } from "./SidebarImportExportDialog";
+import { type SidebarProjectLink, SidebarProjectLinks } from "./SidebarProjectLinks";
 import type { ExportFormat } from "./topbar/types";
 import type { ViewTab } from "./ViewTabs";
 
@@ -104,6 +105,7 @@ const adminNavItem: NavItem = { label: "管理", icon: Cog6ToothIcon, action: "s
 
 type SidebarProps = {
   activeTab: ViewTab;
+  canEditProjectLinks: boolean;
   helpOpen: boolean;
   onHelp: () => void;
   onExportProject: (format: ExportFormat) => void;
@@ -113,6 +115,7 @@ type SidebarProps = {
   onMasterSettingsOpen: () => void;
   onNavigate: (tab: ViewTab) => void;
   onProjectSettingsOpen: () => void;
+  projectLinks?: SidebarProjectLink[];
   projectName: string;
   projectNo: string;
   projectNavigationVisible: boolean;
@@ -126,6 +129,7 @@ type SidebarProps = {
 /** 全体ナビゲーションと案件内ナビゲーションを分離して表示します。 */
 export function Sidebar({
   activeTab,
+  canEditProjectLinks,
   helpOpen,
   onHelp,
   onExportProject,
@@ -135,6 +139,7 @@ export function Sidebar({
   onMasterSettingsOpen,
   onNavigate,
   onProjectSettingsOpen,
+  projectLinks,
   projectName,
   projectNo,
   projectNavigationVisible,
@@ -284,6 +289,11 @@ export function Sidebar({
                     );
                   })}
                 </nav>
+                <SidebarProjectLinks
+                  canEdit={canEditProjectLinks}
+                  links={projectLinks}
+                  onOpenAll={() => onNavigate("Status")}
+                />
               </>
             ) : null}
           </aside>

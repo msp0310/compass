@@ -93,7 +93,21 @@ test("リンクを追加・並べ替え・編集・削除できる", async ({ pa
   await expect(links.getByRole("link").first()).toContainText("画面遷移図");
   await expect(links.getByRole("link").first()).toHaveAttribute("rel", /noopener/);
 
+  // 別の画面へ移っても、案件メニューから同じ並び順で開けます。
+  await page
+    .getByRole("navigation", { name: "案件内ナビゲーション" })
+    .getByRole("button", { name: "ガント" })
+    .click();
+  const menuLinks = page.getByRole("navigation", { name: "案件リンク" }).getByRole("link");
+  await expect(menuLinks).toHaveText(["画面遷移図", "基本設計書"]);
+  await expect(menuLinks.first()).toHaveAttribute("target", "_blank");
+  await page
+    .getByRole("navigation", { name: "案件内ナビゲーション" })
+    .getByRole("button", { name: "概要" })
+    .click();
+
   page.on("dialog", (dialog) => void dialog.accept());
   await links.getByRole("button", { name: "画面遷移図を削除" }).click();
   await expect(links.getByRole("link")).toHaveCount(1);
+  await expect(menuLinks).toHaveText(["基本設計書"]);
 });

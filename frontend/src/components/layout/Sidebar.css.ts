@@ -471,6 +471,24 @@ export const projectNavGroup = style({
   },
 });
 
+export const projectLinks = style({
+  width: 168,
+  boxSizing: "border-box",
+  padding: "0 8px 18px",
+  "@media": {
+    "(max-width: 760px)": {
+      width: "100%",
+      overflowX: "auto",
+      paddingBottom: 8,
+    },
+  },
+});
+
+// 長い名前でも列が広がらないようにし、末尾を省略記号で示します。
+globalStyle(`${projectLinks} > ${projectNavGroup}`, {
+  "@media": { "(min-width: 761px)": { gridTemplateColumns: "minmax(0, 1fr)" } },
+});
+
 export const projectNavEntry = style({
   display: "grid",
   minWidth: 0,
@@ -502,7 +520,9 @@ export const projectNavItem = style({
   color: "#43526a",
   background: "transparent",
   padding: "6px 8px",
+  boxSizing: "border-box",
   textAlign: "left",
+  textDecoration: "none",
   ":hover": {
     color: "#174bbf",
     background: "transparent",

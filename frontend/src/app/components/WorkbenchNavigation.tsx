@@ -1,5 +1,6 @@
 import { Sidebar } from "../../components/layout/Sidebar";
 import { Topbar } from "../../components/layout/Topbar";
+import { useProjectLinks } from "../../features/projectOverview/hooks/useProjectLinks";
 import type { AppWorkbenchController } from "../useAppWorkbenchController";
 
 type WorkbenchNavigationProps = {
@@ -24,10 +25,20 @@ export function WorkbenchSidebar({ controller }: WorkbenchNavigationProps) {
     showMasterSettings,
     showProjectSettings,
   } = controller;
+  const projectNavigationVisible =
+    !showMasterSettings &&
+    !showHelpPage &&
+    (showProjectSettings ||
+      (activeTab !== "Projects" &&
+        activeTab !== "Workload" &&
+        activeTab !== "DailyReports" &&
+        activeTab !== "PersonalAnalytics"));
+  const projectLinks = useProjectLinks(schedule.project.id, projectNavigationVisible);
 
   return (
     <Sidebar
       activeTab={activeTab}
+      canEditProjectLinks={schedule.access?.canComment ?? false}
       helpOpen={showHelpPage}
       onHelp={openHelpPage}
       onExportProject={exportProject}
@@ -37,17 +48,10 @@ export function WorkbenchSidebar({ controller }: WorkbenchNavigationProps) {
       onMasterSettingsOpen={openMasterSettings}
       onNavigate={changeTab}
       onProjectSettingsOpen={openProjectSettings}
+      projectLinks={projectLinks}
       projectName={schedule.project.workspace}
       projectNo={schedule.project.projectNo ?? schedule.project.name}
-      projectNavigationVisible={
-        !showMasterSettings &&
-        !showHelpPage &&
-        (showProjectSettings ||
-          (activeTab !== "Projects" &&
-            activeTab !== "Workload" &&
-            activeTab !== "DailyReports" &&
-            activeTab !== "PersonalAnalytics"))
-      }
+      projectNavigationVisible={projectNavigationVisible}
       projectSettingsOpen={showProjectSettings}
       projectStatusLabel={
         schedule.project.lifecycleStatus === "planning"

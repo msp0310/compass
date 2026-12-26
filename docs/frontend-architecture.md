@@ -142,6 +142,7 @@ Oxlintの`no-restricted-imports`を層ごとに設定し、`npm run check`で依
 
 - `ProjectOverviewPanel`: 案件概要とリンク集の配置と、取得失敗時の導線だけを行う
 - `useProjectOverview`: 取得、本文の保存と競合、リンクの更新を管理する。日程の保存処理とは独立する
+- `useProjectLinks`: 案件メニューへリンクを渡す公開Hook。概要と同じ並び順を返す
 - `overviewDraftsAtom`: 画面を移動しても書きかけの本文を失わないよう、案件ごとに下書きを保持する
 - `projectOverview`: 基本項目、リンクの分類と並べ替え、入力検証を純粋関数で提供する
 
