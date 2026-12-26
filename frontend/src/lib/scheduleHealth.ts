@@ -6,6 +6,7 @@ import type {
   ScheduleTask,
 } from "../types/schedule";
 import { parseDate } from "./schedule/dates";
+import { getDependencyIssues } from "./schedule/dependencies";
 import { isWorkingDay } from "./schedule/workingDays";
 
 export type ScheduleHealthSeverity = "danger" | "warning" | "info";
@@ -34,6 +35,7 @@ type ScheduleHealthInput = {
   project: Project;
   resourceRows: ResourceRowModel[];
   tasks: ScheduleTask[];
+  todayKey?: string;
 };
 export function buildScheduleHealthReport({
   calendar,
@@ -42,6 +44,7 @@ export function buildScheduleHealthReport({
   project,
   resourceRows,
   tasks,
+  todayKey,
 }: ScheduleHealthInput): ScheduleHealthReport {
   const issues: ScheduleHealthIssue[] = [];
   const taskIds = new Set(tasks.map((task) => task.id));
@@ -260,27 +263,26 @@ export function buildScheduleHealthReport({
         });
         return;
       }
-      if (dependency.status !== "done") {
-        issues.push({
-          category: "dependency",
-          detail: `${dependency.title} が未完了です。`,
-          id: `${task.id}-incomplete-dependency-${dependencyId}`,
-          severity: "warning",
-          taskId: task.id,
-          title: `${task.title} の前提が未完了です`,
-        });
-      }
-      if (dependency.end >= task.start) {
-        issues.push({
-          category: "dependency",
-          detail: `${dependency.title} (${dependency.end}) → ${task.title} (${task.start})`,
-          id: `${task.id}-date-dependency-${dependencyId}`,
-          severity: "warning",
-          taskId: task.id,
-          title: `${task.title} の依存日付を確認してください`,
-        });
-      }
     });
+
+    getDependencyIssues(task, taskById, todayKey)
+      .filter((issue) => issue.severity === "alert")
+      .forEach(({ dependency, reason }) => {
+        issues.push({
+          category: "dependency",
+          detail:
+            reason === "late"
+              ? `${dependency.title} が遅れています（予定 ${dependency.end}）。`
+              : `${dependency.title} (${dependency.end}) → ${task.title} (${task.start})`,
+          id: `${task.id}-dependency-${reason}-${dependency.id}`,
+          severity: "warning",
+          taskId: task.id,
+          title:
+            reason === "late"
+              ? `${task.title} の前提が遅れています`
+              : `${task.title} が前提タスクと重なりました`,
+        });
+      });
   });
 
   findCycles(tasks, (task) => (task.parentId ? [task.parentId] : [])).forEach((task) => {

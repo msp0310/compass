@@ -1368,6 +1368,10 @@
   stroke-width: 1.4;
 }
 
+.dependency-overlay path.dependency-planned-path {
+  stroke-dasharray: 3 4;
+}
+
 .dependency-overlay path.dependency-warning-path {
   stroke: rgba(190, 104, 20, 0.72);
   stroke-dasharray: 5 4;

@@ -152,8 +152,8 @@ export function TaskRelationsSection({
             {warnings.some((warning) => warning.dateConflict) ? (
               <div className="dependency-repair-card">
                 <div>
-                  <strong>日程競合があります</strong>
-                  <small>最も遅い前提タスクの翌稼働日に開始を合わせます</small>
+                  <strong>前提タスクと期間が重なっています</strong>
+                  <small>重なりをなくす場合は、最も遅い前提の翌稼働日に開始を合わせます</small>
                 </div>
                 <button
                   disabled={task.type === "summary"}

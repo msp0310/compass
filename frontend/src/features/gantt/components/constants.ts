@@ -1,3 +1,4 @@
+import { getTodayKey } from "../../../lib/schedule/dates";
+
 export const rowHeight = 30;
-const now = new Date();
-export const todayKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+export const todayKey = getTodayKey();

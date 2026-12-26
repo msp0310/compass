@@ -69,6 +69,7 @@ export function TimelineTaskRow({
   timeline,
   visibleSlotWindow,
 }: TimelineTaskRowProps) {
+  const hasDependencyAlert = dependencyIssues.some((issue) => issue.severity === "alert");
   const [progressEditorOpen, setProgressEditorOpen] = useState(false);
   const [progressEditorAlignLeft, setProgressEditorAlignLeft] = useState(false);
   const span = getTaskTimelineSpan(task, timeline);
@@ -188,7 +189,7 @@ export function TimelineTaskRow({
           aria-pressed={selected}
           className={`milestone status-${task.status} ${selected ? "selected" : ""} ${
             searchMatched ? "search-match" : ""
-          } ${dependencyIssues.length > 0 ? "dependency-issue" : ""}`}
+          } ${hasDependencyAlert ? "dependency-issue" : ""}`}
           data-task-id={task.id}
           onClick={handleTaskClick}
           onContextMenu={onContextMenu}
@@ -233,9 +234,7 @@ export function TimelineTaskRow({
         aria-pressed={selected}
         className={`gantt-bar ${task.type} ${task.hasChildren ? "has-children" : "leaf-task"} status-${task.status} ${selected ? "selected" : ""} ${
           canMove ? "draggable" : "readonly"
-        } ${searchMatched ? "search-match" : ""} ${
-          dependencyIssues.length > 0 ? "dependency-issue" : ""
-        }`}
+        } ${searchMatched ? "search-match" : ""} ${hasDependencyAlert ? "dependency-issue" : ""}`}
         data-task-id={task.id}
         onClick={handleTaskClick}
         onContextMenu={onContextMenu}

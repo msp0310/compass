@@ -47,9 +47,9 @@ export function TimelineDependencyOverlay({
         return;
       }
       paths.push({
-        issue: (dependencyIssueByTaskId.get(task.id) ?? []).some(
-          (issue) => issue.dependency.id === dependencyId,
-        ),
+        severity: dependencyIssueByTaskId
+          .get(task.id)
+          ?.find((issue) => issue.dependency.id === dependencyId)?.severity,
         path: buildDependencyPath(x1, y1, x2, y2),
         sourceId: source.task.id,
         targetId: task.id,
@@ -65,7 +65,7 @@ export function TimelineDependencyOverlay({
     <svg className="dependency-overlay" aria-hidden="true">
       {paths.map((item) => (
         <path
-          className={item.issue ? "dependency-warning-path" : undefined}
+          className={item.severity ? severityClassNames[item.severity] : undefined}
           data-dependency-source-id={item.sourceId}
           data-dependency-target-id={item.targetId}
           data-source-x={item.x1}
@@ -80,9 +80,14 @@ export function TimelineDependencyOverlay({
   );
 }
 
+const severityClassNames: Record<DependencyIssue["severity"], string> = {
+  alert: "dependency-warning-path",
+  planned: "dependency-planned-path",
+};
+
 type DependencyPath = {
-  issue: boolean;
   path: string;
+  severity?: DependencyIssue["severity"];
   sourceId: string;
   targetId: string;
   x1: number;

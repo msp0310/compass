@@ -11,6 +11,11 @@ export function toDateKey(date: Date): string {
   return `${year}-${month}-${day}`;
 }
 
+/** 端末のタイムゾーンでの今日を返します。 */
+export function getTodayKey(): string {
+  return toDateKey(new Date());
+}
+
 export function addDays(date: Date, days: number): Date {
   const next = new Date(date);
   next.setDate(next.getDate() + days);

@@ -211,14 +211,10 @@ export function TaskTitleCell({
           {task.title}
         </button>
       )}
-      {dependencyIssues.length > 0 ? (
+      {dependencyIssueSummary ? (
         <span
           aria-label={dependencyIssueSummary}
-          className={
-            dependencyIssues.some((issue) => issue.dateOrder)
-              ? "dependency-alert-badge critical"
-              : "dependency-alert-badge"
-          }
+          className="dependency-alert-badge critical"
           title={dependencyIssueSummary}
         >
           <ExclamationTriangleIcon />
@@ -243,17 +239,19 @@ export function TaskTitleCell({
   );
 }
 
+/** 対応が必要な前提タスクだけを要約します。計画上の重なりは依存線で示すため含めません。 */
 function formatDependencyIssueSummary(issues: DependencyIssue[]) {
-  const dateIssues = issues.filter((issue) => issue.dateOrder);
-  const incompleteIssues = issues.filter((issue) => issue.incomplete);
+  const titlesOf = (reason: DependencyIssue["reason"]) =>
+    issues
+      .filter((issue) => issue.reason === reason)
+      .map((issue) => issue.dependency.title)
+      .join(" / ");
+  const lateTitles = titlesOf("late");
+  const slippedTitles = titlesOf("slipped");
   return [
-    dateIssues.length > 0
-      ? `日付要確認: ${dateIssues.map((issue) => issue.dependency.title).join(" / ")}`
-      : null,
-    incompleteIssues.length > 0
-      ? `前提未完了: ${incompleteIssues.map((issue) => issue.dependency.title).join(" / ")}`
-      : null,
+    lateTitles ? `前提が遅れています: ${lateTitles}` : null,
+    slippedTitles ? `基準計画より重なりが増えています: ${slippedTitles}` : null,
   ]
-    .filter((message): message is string => Boolean(message))
+    .filter(Boolean)
     .join("\n");
 }

@@ -63,6 +63,7 @@ export function TaskTableRow({
   titleEditSignal = 0,
   treeGuideState,
 }: TaskTableRowProps) {
+  const hasDependencyAlert = dependencyIssues.some((issue) => issue.severity === "alert");
   const searchMatched = taskMatchesQuery(task, query);
 
   function handleRowClick(event: MouseEvent<HTMLDivElement>) {
@@ -89,7 +90,7 @@ export function TaskTableRow({
     <div
       className={`task-table-row ${selected ? "selected" : ""} ${
         searchMatched ? "search-match" : ""
-      } ${dependencyIssues.length > 0 ? "dependency-issue" : ""} ${
+      } ${hasDependencyAlert ? "dependency-issue" : ""} ${
         dragReordering ? "reorder-dragging" : ""
       } ${task.hasChildren ? "has-children" : "leaf-task"} row-${task.type} status-${task.status}`}
       data-task-id={task.id}
