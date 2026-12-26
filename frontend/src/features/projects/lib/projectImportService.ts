@@ -54,7 +54,7 @@ export function createPendingTaskImport({
   warnings: sourceWarnings = [],
 }: CreatePendingTaskImportInput): PendingTaskCsvImport {
   const memberResolution = resolveTaskImportMembers(members, sourceMembers, draft);
-  const membersToCreate = memberResolution.membersToCreate;
+  const { membersToCreate } = memberResolution;
   const resolvedDraft = memberResolution.draft;
   const importMembers = [...members, ...membersToCreate];
   try {

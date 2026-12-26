@@ -28,9 +28,7 @@ export function CreateTaskSheet({ members, onClose, onCreateTask, tasks }: Creat
     () => tasks.filter((task) => task.type === "phase" || task.type === "summary"),
     [tasks],
   );
-  const assigneeOptions = useMemo(() => {
-    return getActiveMembers(members);
-  }, [members]);
+  const assigneeOptions = useMemo(() => getActiveMembers(members), [members]);
   const form = useForm({
     defaultValues: {
       assigneeIds: assigneeOptions[0] ? [assigneeOptions[0].id] : [],

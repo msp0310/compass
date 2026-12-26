@@ -22,10 +22,7 @@ import { useSuppressedTableClick } from "../hooks/useSuppressedTableClick";
 import { useTaskContextMenu } from "../hooks/useTaskContextMenu";
 import { useTaskDragSelection } from "../hooks/useTaskDragSelection";
 import { useTaskRowReorder } from "../hooks/useTaskRowReorder";
-import {
-  buildTaskTreeGuideStates,
-  sortTaskRowsPreservingHierarchy,
-} from "../lib/taskTableModel";
+import { buildTaskTreeGuideStates, sortTaskRowsPreservingHierarchy } from "../lib/taskTableModel";
 import type { TaskTableSortKey, TaskTableSortState } from "../types/ganttState";
 import { rowHeight } from "./constants";
 import { FilterPanel } from "./FilterPanel";
@@ -199,10 +196,7 @@ export function GanttWorkbench({
       displayMode === "table" ? sortTaskRowsPreservingHierarchy(rows, tableSort, members) : rows,
     [displayMode, members, rows, tableSort],
   );
-  const taskTreeGuideStates = useMemo(
-    () => buildTaskTreeGuideStates(displayRows),
-    [displayRows],
-  );
+  const taskTreeGuideStates = useMemo(() => buildTaskTreeGuideStates(displayRows), [displayRows]);
   const taskTableColumns = useMemo(
     () =>
       (displayMode === "table"

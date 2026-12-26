@@ -44,10 +44,7 @@ export function useDailyReportsController({
   const [comment, setComment] = useState("");
   const [message, setMessage] = useState("読み込み中...");
   const [viewMode, setViewMode] = useState<"mine" | "team">("team");
-  const members = useMemo(
-    () => getActiveMembers(collectScheduleMembers(schedules)),
-    [schedules],
-  );
+  const members = useMemo(() => getActiveMembers(collectScheduleMembers(schedules)), [schedules]);
   const currentMember = findCurrentMember(members, currentUser);
   const canManageTeam = canManageTeamReports(team, currentUser);
   const teamMembers = useMemo(

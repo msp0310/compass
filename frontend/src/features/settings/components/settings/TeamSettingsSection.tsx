@@ -71,7 +71,11 @@ export function TeamSettingsSection({
   }
 
   async function deleteTeam() {
-    if (!window.confirm(`チーム「${selectedTeam.name}」を削除しますか？\n所属プロジェクトがあるチームは削除できません。`)) {
+    if (
+      !window.confirm(
+        `チーム「${selectedTeam.name}」を削除しますか？\n所属プロジェクトがあるチームは削除できません。`,
+      )
+    ) {
       return;
     }
     await onDeleteTeam(selectedTeam.id);

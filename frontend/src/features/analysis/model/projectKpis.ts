@@ -67,8 +67,7 @@ export function buildProjectKpis({
   const actionableTasks = tasks.filter((task) => task.type === "task");
   const effortRows = actionableTasks.map((task) => {
     const { end, start } = getPlanRange(task);
-    const effortHours =
-      task.effortHours ?? getWorkingDays(start, end, calendar, calendarAware) * 8;
+    const effortHours = task.effortHours ?? getWorkingDays(start, end, calendar, calendarAware) * 8;
     const plannedProgress = getPlannedProgress(task, asOfDate, calendar, calendarAware);
     return {
       actualProgress: clampPercent(task.progress),
@@ -95,7 +94,8 @@ export function buildProjectKpis({
       : null;
   const plannedRate =
     totalPlannedHours > 0 ? Math.round((plannedHoursToDate / totalPlannedHours) * 100) : 0;
-  const actualRate = totalPlannedHours > 0 ? Math.round((earnedHours / totalPlannedHours) * 100) : 0;
+  const actualRate =
+    totalPlannedHours > 0 ? Math.round((earnedHours / totalPlannedHours) * 100) : 0;
   const achievementRate =
     plannedRate > 0 ? Math.round((actualRate / plannedRate) * 100) : actualRate > 0 ? 100 : null;
   const onTimeCount = deliveryResults.filter((result) => result.actualEnd <= result.dueDate).length;
@@ -146,7 +146,9 @@ function getPlannedProgress(
   if (totalDays > 0) {
     return clampPercent((elapsedDays / totalDays) * 100);
   }
-  return clampPercent((daysInclusive(start, asOfDate) / Math.max(daysInclusive(start, end), 1)) * 100);
+  return clampPercent(
+    (daysInclusive(start, asOfDate) / Math.max(daysInclusive(start, end), 1)) * 100,
+  );
 }
 
 function getPlanRange(task: ScheduleTask) {

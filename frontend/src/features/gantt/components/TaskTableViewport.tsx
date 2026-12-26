@@ -14,8 +14,8 @@ import type {
   TaskInspectorFocusTarget,
   TaskRow,
 } from "../../../types/schedule";
-import type { TaskRowReorderState, TaskTableSortKey } from "../types/ganttState";
 import type { TaskTreeGuideState } from "../lib/taskTableModel";
+import type { TaskRowReorderState, TaskTableSortKey } from "../types/ganttState";
 import { TaskTableRow } from "./TaskTableRow";
 
 type TaskTableViewportProps = {

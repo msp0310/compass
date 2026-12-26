@@ -28,9 +28,7 @@ export function MilestonePanel({
   const [title, setTitle] = useState("");
   const [date, setDate] = useState(project.nextMilestone.date);
   const [parentId, setParentId] = useState(parentCandidates[0]?.id ?? "");
-  const assigneeOptions = useMemo(() => {
-    return getActiveMembers(members);
-  }, [members]);
+  const assigneeOptions = useMemo(() => getActiveMembers(members), [members]);
   const [assigneeId, setAssigneeId] = useState(assigneeOptions[0]?.id ?? "");
   const milestones = useMemo(
     () =>

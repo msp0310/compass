@@ -21,9 +21,7 @@ test("担当者フィルターは該当行とその祖先だけを残す", () =>
   ];
 
   assert.deepEqual(
-    filterTaskRows(rows, { assigneeId: "member-a", query: "", statuses }).map(
-      (task) => task.id,
-    ),
+    filterTaskRows(rows, { assigneeId: "member-a", query: "", statuses }).map((task) => task.id),
     ["root", "matched-phase", "matched-task"],
   );
 });
@@ -38,9 +36,7 @@ test("未割当フィルターは構造行自体を未割当として扱わな�
   ];
 
   assert.deepEqual(
-    filterTaskRows(rows, { assigneeId: "unassigned", query: "", statuses }).map(
-      (task) => task.id,
-    ),
+    filterTaskRows(rows, { assigneeId: "unassigned", query: "", statuses }).map((task) => task.id),
     ["root", "target-phase", "unassigned-task"],
   );
 });

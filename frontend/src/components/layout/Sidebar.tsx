@@ -17,18 +17,12 @@ import {
   UserGroupIcon,
   WrenchScrewdriverIcon,
 } from "@heroicons/react/24/outline";
-import {
-  type ComponentType,
-  type SVGProps,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { type ComponentType, type SVGProps, useEffect, useRef, useState } from "react";
 
 import compassMark from "../../assets/compass-mark.png";
+import { SidebarImportExportDialog } from "./SidebarImportExportDialog";
 import type { ExportFormat } from "./topbar/types";
 import type { ViewTab } from "./ViewTabs";
-import { SidebarImportExportDialog } from "./SidebarImportExportDialog";
 
 import * as styles from "./Sidebar.css";
 
@@ -194,7 +188,9 @@ export function Sidebar({
           ) : null}
           <button
             aria-current={helpOpen ? "page" : undefined}
-            className={helpOpen ? `${styles.helpButton} ${styles.helpButtonActive}` : styles.helpButton}
+            className={
+              helpOpen ? `${styles.helpButton} ${styles.helpButtonActive}` : styles.helpButton
+            }
             data-tour="help"
             onClick={onHelp}
             title="ヘルプ"

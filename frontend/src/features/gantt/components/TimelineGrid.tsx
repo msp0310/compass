@@ -10,8 +10,8 @@ import type {
   TimelineColumn,
   TimelineDay,
 } from "../../../types/schedule";
-import type { VisibleTimelineSlotWindow } from "../types/ganttState";
 import { useTimelinePan } from "../hooks/useTimelinePan";
+import type { VisibleTimelineSlotWindow } from "../types/ganttState";
 import { rowHeight } from "./constants";
 import { TimelineCalendarBackdrop } from "./TimelineCalendarBackdrop";
 import { TimelineDependencyOverlay } from "./TimelineDependencyOverlay";

@@ -40,7 +40,7 @@ export function useTimelinePan() {
   }, []);
 
   const handlePointerDown = useCallback((event: ReactPointerEvent<HTMLDivElement>) => {
-    const target = event.target;
+    const { target } = event;
     if (
       event.button !== 0 ||
       event.pointerType === "touch" ||

@@ -64,10 +64,16 @@ export function MasterSettingsPage({
       setAllMembers(members);
       return;
     }
-    void authRepository.listMembersWithAccounts().then(setAllMembers).catch(() => setAllMembers(members));
+    void authRepository
+      .listMembersWithAccounts()
+      .then(setAllMembers)
+      .catch(() => setAllMembers(members));
   }, [canManageMembers, members]);
   useEffect(() => {
-    if (!canManageMembers && (activeSection === "members" || activeSection === "pjmgt" || activeSection === "audit")) {
+    if (
+      !canManageMembers &&
+      (activeSection === "members" || activeSection === "pjmgt" || activeSection === "audit")
+    ) {
       setActiveSection("teams");
     }
   }, [activeSection, canManageMembers]);
@@ -80,7 +86,9 @@ export function MasterSettingsPage({
           <h2>管理設定</h2>
         </div>
         <strong>
-          {canManageMembers ? "チーム / メンバー / カレンダー / PJMGT連携 / 監査ログ" : "チーム / カレンダー"}
+          {canManageMembers
+            ? "チーム / メンバー / カレンダー / PJMGT連携 / 監査ログ"
+            : "チーム / カレンダー"}
         </strong>
       </div>
 
@@ -130,7 +138,12 @@ export function MasterSettingsPage({
             onSaveCalendar={onSaveCalendar}
             team={team}
           />
-          {canManageMembers ? <PjmgtIntegrationSection active={activeSection === "pjmgt"} onSyncComplete={onSyncComplete} /> : null}
+          {canManageMembers ? (
+            <PjmgtIntegrationSection
+              active={activeSection === "pjmgt"}
+              onSyncComplete={onSyncComplete}
+            />
+          ) : null}
           {canManageMembers ? <AuditLogSection active={activeSection === "audit"} /> : null}
         </div>
       </div>

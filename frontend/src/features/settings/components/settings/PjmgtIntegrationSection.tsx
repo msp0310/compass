@@ -56,12 +56,16 @@ export function PjmgtIntegrationSection({ active, onSyncComplete }: PjmgtIntegra
     await run("test", async () => {
       const result = await testPjmgtConnection();
       setNotice({ message: result.message, tone: result.succeeded ? "success" : "error" });
-      setSettings((current) => current ? {
-        ...current,
-        lastConnectionCheckedAt: result.checkedAt,
-        lastConnectionMessage: result.message,
-        lastConnectionSucceeded: result.succeeded,
-      } : current);
+      setSettings((current) =>
+        current
+          ? {
+              ...current,
+              lastConnectionCheckedAt: result.checkedAt,
+              lastConnectionMessage: result.message,
+              lastConnectionSucceeded: result.succeeded,
+            }
+          : current,
+      );
     });
   }
 
@@ -70,7 +74,10 @@ export function PjmgtIntegrationSection({ active, onSyncComplete }: PjmgtIntegra
       const result = await previewPjmgtSync();
       setSummary(result);
       setNotice({
-        message: result.errors.length > 0 ? "同期前にエラーを修正してください。" : "同期内容を確認しました。",
+        message:
+          result.errors.length > 0
+            ? "同期前にエラーを修正してください。"
+            : "同期内容を確認しました。",
         tone: result.errors.length > 0 ? "error" : "success",
       });
     });
@@ -80,13 +87,20 @@ export function PjmgtIntegrationSection({ active, onSyncComplete }: PjmgtIntegra
     await run("sync", async () => {
       const result = await synchronizePjmgt();
       setSummary(result.summary);
-      setSettings((current) => current ? { ...current, lastSyncedAt: result.syncedAt, lastSyncSummary: result.summary } : current);
+      setSettings((current) =>
+        current
+          ? { ...current, lastSyncedAt: result.syncedAt, lastSyncSummary: result.summary }
+          : current,
+      );
       setNotice({ message: "PJMGTのデータを同期しました。", tone: "success" });
       onSyncComplete();
     });
   }
 
-  async function run(nextOperation: Exclude<Operation, "load" | null>, action: () => Promise<void>) {
+  async function run(
+    nextOperation: Exclude<Operation, "load" | null>,
+    action: () => Promise<void>,
+  ) {
     setOperation(nextOperation);
     setNotice(null);
     try {
@@ -135,13 +149,24 @@ export function PjmgtIntegrationSection({ active, onSyncComplete }: PjmgtIntegra
           </label>
         </div>
         <p className="integration-secret-note">
-          APIキーはサーバー環境変数 <code>Pjmgt__ApiKey</code> で設定します。画面やDBには保存しません。
+          APIキーはサーバー環境変数 <code>Pjmgt__ApiKey</code>{" "}
+          で設定します。画面やDBには保存しません。
         </p>
         <div className="integration-actions">
-          <button className="primary-button" disabled={busy || !baseUrl.trim()} onClick={() => void save()} type="button">
+          <button
+            className="primary-button"
+            disabled={busy || !baseUrl.trim()}
+            onClick={() => void save()}
+            type="button"
+          >
             {operation === "save" ? "保存中..." : "設定を保存"}
           </button>
-          <button className="subtle-action" disabled={busy || !settings?.baseUrl} onClick={() => void testConnection()} type="button">
+          <button
+            className="subtle-action"
+            disabled={busy || !settings?.baseUrl}
+            onClick={() => void testConnection()}
+            type="button"
+          >
             {operation === "test" ? "接続中..." : "接続テスト"}
           </button>
         </div>
@@ -150,16 +175,28 @@ export function PjmgtIntegrationSection({ active, onSyncComplete }: PjmgtIntegra
       <section className="settings-card integration-sync-card">
         <div className="settings-card-heading">
           <strong>同期</strong>
-          <span>{settings?.lastSyncedAt ? `最終同期 ${formatDate(settings.lastSyncedAt)}` : "未同期"}</span>
+          <span>
+            {settings?.lastSyncedAt ? `最終同期 ${formatDate(settings.lastSyncedAt)}` : "未同期"}
+          </span>
         </div>
         <p className="integration-description">
           削除・失注案件は常に除外します。同期対象外になった既存案件はCOMPASS上でアーカイブします。
         </p>
         <div className="integration-actions">
-          <button className="subtle-action" disabled={busy || !settings?.baseUrl} onClick={() => void preview()} type="button">
+          <button
+            className="subtle-action"
+            disabled={busy || !settings?.baseUrl}
+            onClick={() => void preview()}
+            type="button"
+          >
             {operation === "preview" ? "確認中..." : "同期内容を確認"}
           </button>
-          <button className="primary-button" disabled={busy || !summary || summary.errors.length > 0} onClick={() => void sync()} type="button">
+          <button
+            className="primary-button"
+            disabled={busy || !summary || summary.errors.length > 0}
+            onClick={() => void sync()}
+            type="button"
+          >
             {operation === "sync" ? "同期中..." : "同期を実行"}
           </button>
         </div>
@@ -180,21 +217,44 @@ function SyncSummary({ summary }: { summary: PjmgtSyncSummary }) {
     <div className="integration-summary">
       <div className="integration-summary-grid">
         {items.map(([label, created, updated]) => (
-          <div key={label}><span>{label}</span><strong>新規 {created} / 更新 {updated}</strong></div>
+          <div key={label}>
+            <span>{label}</span>
+            <strong>
+              新規 {created} / 更新 {updated}
+            </strong>
+          </div>
         ))}
-        <div><span>アサイン</span><strong>{summary.assignmentsImported}件</strong></div>
-        <div><span>除外案件</span><strong>{summary.projectsSkipped}件</strong></div>
-        <div><span>アーカイブ</span><strong>{summary.projectsArchived}件</strong></div>
+        <div>
+          <span>アサイン</span>
+          <strong>{summary.assignmentsImported}件</strong>
+        </div>
+        <div>
+          <span>除外案件</span>
+          <strong>{summary.projectsSkipped}件</strong>
+        </div>
+        <div>
+          <span>アーカイブ</span>
+          <strong>{summary.projectsArchived}件</strong>
+        </div>
       </div>
       {[...summary.errors, ...summary.warnings].map((message) => (
-        <p className={summary.errors.includes(message) ? "integration-issue error" : "integration-issue"} key={message}>{message}</p>
+        <p
+          className={
+            summary.errors.includes(message) ? "integration-issue error" : "integration-issue"
+          }
+          key={message}
+        >
+          {message}
+        </p>
       ))}
     </div>
   );
 }
 
 function formatDate(value: string) {
-  return new Intl.DateTimeFormat("ja-JP", { dateStyle: "short", timeStyle: "short" }).format(new Date(value));
+  return new Intl.DateTimeFormat("ja-JP", { dateStyle: "short", timeStyle: "short" }).format(
+    new Date(value),
+  );
 }
 
 function errorMessage(error: unknown) {
@@ -202,7 +262,11 @@ function errorMessage(error: unknown) {
     return "処理に失敗しました。";
   }
   try {
-    const parsed = JSON.parse(error.message) as { detail?: string; message?: string; title?: string };
+    const parsed = JSON.parse(error.message) as {
+      detail?: string;
+      message?: string;
+      title?: string;
+    };
     return parsed.message ?? parsed.detail ?? parsed.title ?? error.message;
   } catch {
     return error.message;

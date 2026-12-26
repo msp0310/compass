@@ -66,7 +66,9 @@ export function CalendarPanel({
             <strong>
               {item.month}/{item.day}
             </strong>
-            <small>{item.eventCount > 0 ? `${item.eventCount}件` : item.working ? "稼働" : "休み"}</small>
+            <small>
+              {item.eventCount > 0 ? `${item.eventCount}件` : item.working ? "稼働" : "休み"}
+            </small>
           </button>
         ))}
       </div>
