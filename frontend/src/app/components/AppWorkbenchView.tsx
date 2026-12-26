@@ -1,4 +1,4 @@
-import type { AppWorkbenchController } from "../AppWorkbench";
+import type { AppWorkbenchController } from "../useAppWorkbenchController";
 import { WorkbenchMainViews } from "./WorkbenchMainViews";
 import { WorkbenchSidebar, WorkbenchTopbar } from "./WorkbenchNavigation";
 import { WorkbenchOverlays } from "./WorkbenchOverlays";

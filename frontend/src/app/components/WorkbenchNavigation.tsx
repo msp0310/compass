@@ -1,6 +1,6 @@
 import { Sidebar } from "../../components/layout/Sidebar";
 import { Topbar } from "../../components/layout/Topbar";
-import type { AppWorkbenchController } from "../AppWorkbench";
+import type { AppWorkbenchController } from "../useAppWorkbenchController";
 
 type WorkbenchNavigationProps = {
   controller: AppWorkbenchController;

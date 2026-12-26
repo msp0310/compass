@@ -1,7 +1,7 @@
 import { todayKey } from "../../features/gantt/components/constants";
 import { GanttWorkbench } from "../../features/gantt/components/GanttWorkbench";
 import { initialFilters } from "../appState";
-import type { AppWorkbenchController } from "../AppWorkbench";
+import type { AppWorkbenchController } from "../useAppWorkbenchController";
 import {
   ActivityPanel,
   AnalysisPanel,

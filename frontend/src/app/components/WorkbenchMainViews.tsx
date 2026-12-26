@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 
-import type { AppWorkbenchController } from "../AppWorkbench";
+import type { AppWorkbenchController } from "../useAppWorkbenchController";
 import { ViewLoading } from "../workbenchHelpers";
 import { WorkbenchConfigurationViews } from "./WorkbenchConfigurationViews";
 import { WorkbenchOrganizationViews } from "./WorkbenchOrganizationViews";

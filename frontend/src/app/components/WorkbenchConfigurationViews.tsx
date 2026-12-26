@@ -1,5 +1,5 @@
 import { tourScenarios } from "../../features/onboarding/tourScenarios";
-import type { AppWorkbenchController } from "../AppWorkbench";
+import type { AppWorkbenchController } from "../useAppWorkbenchController";
 import { HelpPage, MasterSettingsPage, ProjectSettingsPage } from "../workbenchLazyViews";
 
 type WorkbenchConfigurationViewsProps = {

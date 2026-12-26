@@ -424,3 +424,27 @@ export function mergeProjectScopedSavedDraft(
     },
   };
 }
+
+/** 端末だけに保存する表示状態を、案件データを変えずに別のドラフトへ写します。 */
+export function copyLocalDraftState(
+  target: PersistableDraft,
+  source: PersistableDraft,
+): PersistableDraft {
+  return {
+    ...target,
+    activeProjectId: source.activeProjectId,
+    activeTab: source.activeTab,
+    activeTeamId: source.activeTeamId,
+    activityLogs: source.activityLogs,
+    calendarAware: source.calendarAware,
+    collapsedIdsByProject: source.collapsedIdsByProject,
+    columnVisibility: source.columnVisibility,
+    favoriteProjectIds: source.favoriteProjectIds,
+    filterOpen: source.filterOpen,
+    filters: source.filters,
+    resourceDisplaySettings: source.resourceDisplaySettings,
+    resourceScope: source.resourceScope,
+    scale: source.scale,
+    timeUnit: source.timeUnit,
+  };
+}

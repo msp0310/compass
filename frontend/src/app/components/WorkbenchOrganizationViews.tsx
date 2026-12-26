@@ -1,5 +1,5 @@
 import { todayKey } from "../../features/gantt/components/constants";
-import type { AppWorkbenchController } from "../AppWorkbench";
+import type { AppWorkbenchController } from "../useAppWorkbenchController";
 import {
   DailyReportPage,
   PersonalAnalyticsPage,

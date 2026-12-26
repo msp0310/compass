@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { ToastViewport } from "../../components/ui/ToastViewport";
 import { OnboardingTour } from "../../features/onboarding/components/OnboardingTour";
 import { tourScenarios } from "../../features/onboarding/tourScenarios";
-import type { AppWorkbenchController } from "../AppWorkbench";
+import type { AppWorkbenchController } from "../useAppWorkbenchController";
 import {
   BrabioTaskImportSheet,
   CreateTaskSheet,
@@ -34,7 +34,6 @@ export function WorkbenchOverlays({ controller }: WorkbenchOverlaysProps) {
     closeTour,
     configChangeReview,
     createProject,
-    currentDraftRef,
     deleteProjectAttachment,
     dismissToast,
     importExistingProject,
@@ -160,7 +159,7 @@ export function WorkbenchOverlays({ controller }: WorkbenchOverlaysProps) {
           <SaveReviewDialog
             configReview={configChangeReview}
             onClose={() => setShowSaveReview(false)}
-            onConfirm={(changeReason) => saveDraft(currentDraftRef.current, changeReason)}
+            onConfirm={saveDraft}
             onSelectTask={selectTaskFromSecondaryView}
             project={schedule.project}
             review={taskChangeReview}
