@@ -195,6 +195,80 @@ export const navSubmenu = style({
   },
 });
 
+export const linkMenu = style({
+  position: "fixed",
+  zIndex: 55,
+  boxSizing: "border-box",
+  overflowY: "auto",
+  border: "1px solid #dfe6ef",
+  borderRadius: 8,
+  background: "#fff",
+  boxShadow: "0 12px 28px rgba(24, 45, 78, 0.18)",
+  padding: 6,
+});
+
+export const linkMenuLabel = style({
+  display: "block",
+  padding: "8px 10px 3px",
+  color: "#66758b",
+  fontSize: 11,
+  fontWeight: 700,
+});
+
+export const linkMenuItem = style({
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  gap: 10,
+  padding: "7px 10px",
+  borderRadius: 6,
+  color: "#25334a",
+  fontSize: 13,
+  fontWeight: 600,
+  lineHeight: 1.4,
+  overflowWrap: "anywhere",
+  textDecoration: "none",
+  ":hover": { color: "#174bbf", background: "#f2f6ff" },
+  ":focus-visible": { outline: "2px solid #8fb5ff", outlineOffset: -2 },
+});
+
+globalStyle(`${linkMenuItem} small`, {
+  display: "block",
+  color: "#66758b",
+  fontSize: 11,
+  fontWeight: 500,
+});
+
+globalStyle(`${linkMenuItem} svg`, {
+  width: 14,
+  height: 14,
+  flex: "0 0 auto",
+  color: "#8a99b0",
+});
+
+export const linkMenuEmpty = style({
+  margin: 0,
+  padding: "10px",
+  color: "#66758b",
+  fontSize: 12,
+});
+
+export const linkMenuManage = style({
+  width: "100%",
+  marginTop: 6,
+  padding: "9px 10px",
+  border: 0,
+  borderTop: "1px solid #edf1f6",
+  color: "#1f57d6",
+  background: "transparent",
+  cursor: "pointer",
+  fontSize: 12,
+  fontWeight: 700,
+  textAlign: "left",
+  ":hover": { background: "#f2f6ff" },
+  ":focus-visible": { outline: "2px solid #8fb5ff", outlineOffset: -2 },
+});
+
 export const navSubItem = style({
   minHeight: 34,
   border: "1px solid transparent",
@@ -469,24 +543,6 @@ export const projectNavGroup = style({
       gap: 4,
     },
   },
-});
-
-export const projectLinks = style({
-  width: 168,
-  boxSizing: "border-box",
-  padding: "0 8px 18px",
-  "@media": {
-    "(max-width: 760px)": {
-      width: "100%",
-      overflowX: "auto",
-      paddingBottom: 8,
-    },
-  },
-});
-
-// 長い名前でも列が広がらないようにし、末尾を省略記号で示します。
-globalStyle(`${projectLinks} > ${projectNavGroup}`, {
-  "@media": { "(min-width: 761px)": { gridTemplateColumns: "minmax(0, 1fr)" } },
 });
 
 export const projectNavEntry = style({

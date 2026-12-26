@@ -21,7 +21,7 @@ import { type ComponentType, type SVGProps, useEffect, useRef, useState } from "
 
 import compassMark from "../../assets/compass-mark.png";
 import { SidebarImportExportDialog } from "./SidebarImportExportDialog";
-import { type SidebarProjectLink, SidebarProjectLinks } from "./SidebarProjectLinks";
+import { type SidebarLinkGroup, SidebarProjectLinks } from "./SidebarProjectLinks";
 import type { ExportFormat } from "./topbar/types";
 import type { ViewTab } from "./ViewTabs";
 
@@ -115,7 +115,7 @@ type SidebarProps = {
   onMasterSettingsOpen: () => void;
   onNavigate: (tab: ViewTab) => void;
   onProjectSettingsOpen: () => void;
-  projectLinks?: SidebarProjectLink[];
+  projectLinkGroups?: SidebarLinkGroup[];
   projectName: string;
   projectNo: string;
   projectNavigationVisible: boolean;
@@ -139,7 +139,7 @@ export function Sidebar({
   onMasterSettingsOpen,
   onNavigate,
   onProjectSettingsOpen,
-  projectLinks,
+  projectLinkGroups,
   projectName,
   projectNo,
   projectNavigationVisible,
@@ -285,15 +285,17 @@ export function Sidebar({
                             </div>
                           );
                         })}
+                        {groupIndex === 0 ? (
+                          <SidebarProjectLinks
+                            canEdit={canEditProjectLinks}
+                            groups={projectLinkGroups}
+                            onManage={() => onNavigate("Status")}
+                          />
+                        ) : null}
                       </div>
                     );
                   })}
                 </nav>
-                <SidebarProjectLinks
-                  canEdit={canEditProjectLinks}
-                  links={projectLinks}
-                  onOpenAll={() => onNavigate("Status")}
-                />
               </>
             ) : null}
           </aside>

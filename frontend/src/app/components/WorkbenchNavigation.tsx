@@ -33,7 +33,7 @@ export function WorkbenchSidebar({ controller }: WorkbenchNavigationProps) {
         activeTab !== "Workload" &&
         activeTab !== "DailyReports" &&
         activeTab !== "PersonalAnalytics"));
-  const projectLinks = useProjectLinks(schedule.project.id, projectNavigationVisible);
+  const projectLinkGroups = useProjectLinks(schedule.project.id, projectNavigationVisible);
 
   return (
     <Sidebar
@@ -48,7 +48,7 @@ export function WorkbenchSidebar({ controller }: WorkbenchNavigationProps) {
       onMasterSettingsOpen={openMasterSettings}
       onNavigate={changeTab}
       onProjectSettingsOpen={openProjectSettings}
-      projectLinks={projectLinks}
+      projectLinkGroups={projectLinkGroups}
       projectName={schedule.project.workspace}
       projectNo={schedule.project.projectNo ?? schedule.project.name}
       projectNavigationVisible={projectNavigationVisible}
