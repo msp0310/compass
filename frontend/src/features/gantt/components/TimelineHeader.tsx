@@ -91,7 +91,7 @@ export function TimelineHeader({
   );
 }
 
-export function getExactTimelineSlotIndex(dateKey: string, timeline: TimelineDay[]): number {
+function getExactTimelineSlotIndex(dateKey: string, timeline: TimelineDay[]): number {
   return timeline.findIndex((day) => dateKey >= day.start && dateKey <= day.end);
 }
 

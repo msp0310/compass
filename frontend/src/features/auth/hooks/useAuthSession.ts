@@ -55,7 +55,6 @@ export function useAuthSession() {
 
   const expireSession = useCallback(
     (message = "セッションが切れました。もう一度ログインしてください。") => {
-      authRepository.clearSession();
       clearLocalScheduleDraft();
       queryClient.removeQueries();
       queryClient.setQueryData(authQueryKeys.currentUser, null);

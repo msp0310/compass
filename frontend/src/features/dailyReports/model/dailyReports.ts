@@ -6,7 +6,6 @@ import type {
   Project,
   ScheduleTask,
   Team,
-  WorkLogCategory,
 } from "../../../types/schedule";
 import { isDailyReportRequired } from "../utils/dailyReportSubmission";
 
@@ -75,15 +74,6 @@ export function formatLongReportDate(date: string) {
     year: "numeric",
   }).format(parsed);
 }
-
-export const categoryLabels: Record<WorkLogCategory, string> = {
-  improvement: "改善",
-  incident: "障害",
-  maintenance: "保守",
-  meeting: "会議",
-  other: "その他",
-  support: "問い合わせ",
-};
 
 export function collectScheduleMembers(schedules: DailyReportSchedule[]) {
   return [

@@ -113,7 +113,7 @@ export function buildWorkLogMonthOptions(workLogs: ProjectWorkLog[]) {
   return [...new Set(workLogs.map((log) => log.date.slice(0, 7)))].toSorted().toReversed();
 }
 
-export function sumWorkLogHours(workLogs: ProjectWorkLog[]) {
+function sumWorkLogHours(workLogs: ProjectWorkLog[]) {
   return workLogs.reduce((total, log) => total + log.hours, 0);
 }
 

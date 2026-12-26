@@ -26,7 +26,7 @@ export function isProjectArchived(project: Project) {
 export function getOperationalProjectStatus(project: Project) {
   return projectLifecycleLabels[getProjectLifecycleStatus(project)];
 }
-export function getProjectMemberIds(project: Project, team?: Team) {
+function getProjectMemberIds(project: Project, team?: Team) {
   return project.memberIds ?? team?.memberIds ?? [];
 }
 export function getProjectAssignedMembers({

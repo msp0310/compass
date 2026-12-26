@@ -33,21 +33,19 @@ export const initialFilters: ScheduleFilters = {
 };
 
 /** タスク名の可読性を優先し、補助情報を任意表示にする既定列です。 */
-export const defaultColumnVisibility: GanttColumnVisibility = {
+const defaultColumnVisibility: GanttColumnVisibility = {
   assignee: false,
   progress: false,
   status: true,
 };
 
 /** 過去の保存データを、現在の既定値を保ちながら正規化します。 */
-export function normalizeColumnVisibility(
-  visibility?: GanttColumnVisibility,
-): GanttColumnVisibility {
+function normalizeColumnVisibility(visibility?: GanttColumnVisibility): GanttColumnVisibility {
   return { ...defaultColumnVisibility, ...visibility, progress: false };
 }
 
 /** ワークスペース内の各プロジェクトに独立したUndo/Redo履歴を作成します。 */
-export function createTaskHistories(workspace: ScheduleWorkspace): Record<string, TaskHistory> {
+function createTaskHistories(workspace: ScheduleWorkspace): Record<string, TaskHistory> {
   return Object.fromEntries(
     workspace.schedules.map((schedule) => [
       schedule.project.id,
@@ -57,7 +55,7 @@ export function createTaskHistories(workspace: ScheduleWorkspace): Record<string
 }
 
 /** 履歴を持たないプロジェクトのために最小限のアクティビティを作成します。 */
-export function createInitialActivityLogs(
+function createInitialActivityLogs(
   workspace: ScheduleWorkspace,
   happenedAt = new Date().toISOString(),
 ): Record<string, ActivityLogEntry[]> {
@@ -81,7 +79,7 @@ export function createInitialActivityLogs(
 }
 
 /** 古いバージョンで作成されたプロジェクトの不足アクティビティを補います。 */
-export function ensureActivityLogs(
+function ensureActivityLogs(
   workspace: ScheduleWorkspace,
   activityLogs: Record<string, ActivityLogEntry[]> | undefined,
 ): Record<string, ActivityLogEntry[]> {
@@ -95,7 +93,7 @@ export function ensureActivityLogs(
 }
 
 /** 各保存スナップショットのタスクを、現在のUndo履歴の内容で置き換えます。 */
-export function mergeWorkspaceTasks(
+function mergeWorkspaceTasks(
   workspace: ScheduleWorkspace,
   histories: Record<string, TaskHistory>,
 ): ScheduleWorkspace {
@@ -109,7 +107,7 @@ export function mergeWorkspaceTasks(
 }
 
 /** タスクの日付範囲を返し、タスクがなければプロジェクト範囲を使います。 */
-export function getTaskRange(tasks: ScheduleTask[], project: Project) {
+function getTaskRange(tasks: ScheduleTask[], project: Project) {
   if (tasks.length === 0) {
     return null;
   }
@@ -155,9 +153,7 @@ export function createConfigChangeReviewFromRows(
 }
 
 /** 折りたたみ状態を決定的な順序で直列化し、比較コストを抑えます。 */
-export function serializeCollapsedIdsByProject(
-  value: Record<string, string[]>,
-): Record<string, string[]> {
+function serializeCollapsedIdsByProject(value: Record<string, string[]>): Record<string, string[]> {
   return Object.fromEntries(
     Object.entries(value)
       .map(([projectId, taskIds]): [string, string[]] => [
@@ -170,7 +166,7 @@ export function serializeCollapsedIdsByProject(
 }
 
 /** JSON互換の状態を比較し、呼び出し側に直列化の詳細を漏らしません。 */
-export function areDraftValuesEqual(left: unknown, right: unknown) {
+function areDraftValuesEqual(left: unknown, right: unknown) {
   return JSON.stringify(left) === JSON.stringify(right);
 }
 

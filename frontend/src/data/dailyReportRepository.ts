@@ -32,12 +32,6 @@ export function sendDailyReportReminders(teamId: string, date: string, memberIds
   });
 }
 
-export function markDailyReportReminderRead(reminderId: string) {
-  return requestJson<void>(`/daily-reports/reminders/${reminderId}/read`, {
-    method: "POST",
-  });
-}
-
 export function saveDailyReport(report: DailyReport) {
   return requestJson<DailyReport>(`/daily-reports/${report.id}`, {
     body: JSON.stringify({

@@ -20,7 +20,7 @@ function addProjectContext(tasks: ScheduleTask[], snapshot: ScheduleSnapshot): S
 }
 
 /** 利用率を、画面の警告色に対応する3段階へ変換します。 */
-export function getResourceUtilizationTone(percent: number): UtilizationTone {
+function getResourceUtilizationTone(percent: number): UtilizationTone {
   if (percent >= 100) {
     return "danger";
   }

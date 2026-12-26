@@ -1,0 +1,615 @@
+@media (max-width: 1280px) {
+  .workbench-toolbar {
+    gap: 4px;
+  }
+
+  .assignee-quick-filter {
+    width: 158px;
+    flex-basis: 158px;
+  }
+
+  .timeline-nav-control button:not(.today-jump) {
+    min-width: 28px;
+    width: 28px;
+    padding: 0;
+  }
+
+  .timeline-nav-label,
+  .calendar-toggle-label,
+  .toolbar-button-label {
+    display: none;
+  }
+
+  .toolbar-popover-wrap > .subtle-action,
+  .filter-button {
+    width: 34px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .filter-button {
+    position: relative;
+  }
+
+  .filter-button .filter-count {
+    position: absolute;
+    top: -5px;
+    right: -4px;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #fff;
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 1120px) {
+  .workbench-toolbar {
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .workbench-toolbar > * {
+    flex: 0 0 auto;
+  }
+
+  .summary-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .analysis-main-grid,
+  .analysis-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .analysis-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .analysis-data-status {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .portfolio-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .portfolio-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .portfolio-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+    padding-block: 14px;
+  }
+
+  .gantt-shell {
+    grid-template-columns: 408px minmax(0, 1fr);
+  }
+
+  .calendar-layout,
+  .issue-layout,
+  .milestone-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .milestone-card {
+    grid-template-columns: 38px minmax(0, 1fr);
+  }
+
+  .milestone-controls,
+  .milestone-assignee {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 760px) {
+  .analysis-project-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .analysis-data-status {
+    grid-template-columns: 1fr;
+  }
+
+  .analysis-data-status button {
+    justify-self: start;
+  }
+
+  .gantt-out-of-range-guide {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .gantt-out-of-range-guide button {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .portfolio-attention-row {
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
+
+  .portfolio-attention-action {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .weekly-report-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .weekly-report-header-meta {
+    justify-items: start;
+    text-align: left;
+  }
+
+  .weekly-progress-heading,
+  .weekly-progress-detail-heading,
+  .weekly-progress-issues-heading {
+    flex-direction: column;
+  }
+
+  .weekly-progress-issues-summary {
+    flex-wrap: wrap;
+    white-space: normal;
+  }
+
+  .weekly-progress-issue-row {
+    grid-template-columns: 1fr;
+  }
+
+  .weekly-progress-issue-badges {
+    max-width: none;
+  }
+
+  .weekly-progress-meta {
+    justify-items: start;
+  }
+
+  .weekly-progress-overview {
+    grid-template-columns: 1fr;
+  }
+
+  .weekly-progress-navigation {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .weekly-progress-navigation-actions {
+    justify-content: flex-end;
+  }
+
+  .weekly-progress-groups {
+    grid-template-columns: 1fr;
+  }
+
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .workspace {
+    padding-inline: 12px;
+  }
+
+  .help-page-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .help-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .help-index {
+    position: static;
+    max-height: none;
+  }
+
+  .help-article {
+    padding: 20px 18px 24px;
+  }
+
+  .topbar-actions,
+  .workbench-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .topbar-actions {
+    width: 100%;
+  }
+
+  .topbar {
+    margin-inline: -12px;
+    padding-inline: 12px;
+  }
+
+  .context-picker {
+    flex-wrap: wrap;
+  }
+
+  .context-picker select {
+    max-width: min(210px, calc(100vw - 112px));
+  }
+
+  .topbar-popover.project-switcher-popover {
+    position: fixed;
+    top: 96px;
+    right: 12px;
+    left: 12px;
+    width: auto;
+    max-height: calc(100vh - 116px);
+  }
+
+  .project-switcher-list {
+    max-height: min(280px, calc(100vh - 250px));
+  }
+
+  .tab {
+    flex: 0 0 auto;
+  }
+
+  .summary-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .portfolio-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .portfolio-header-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .portfolio-header .primary-button {
+    width: 100%;
+  }
+
+  .portfolio-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .portfolio-project-list {
+    grid-template-columns: 1fr;
+  }
+
+  .portfolio-card-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .portfolio-progress-ring {
+    width: 58px;
+    height: 58px;
+  }
+
+  .portfolio-card-metrics dl {
+    grid-template-columns: 1fr;
+  }
+
+  .portfolio-card-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .portfolio-card-actions {
+    justify-content: space-between;
+  }
+
+  .portfolio-lifecycle-select {
+    max-width: none;
+    flex: 1 1 auto;
+  }
+
+  .portfolio-card-members {
+    grid-template-columns: 18px minmax(0, 1fr);
+  }
+
+  .portfolio-member-stack {
+    display: none;
+  }
+
+  .portfolio-card-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .portfolio-card-footer button {
+    width: 100%;
+  }
+
+  .activity-header,
+  .issue-header,
+  .worklog-header,
+  .worklog-detail-page-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .activity-search,
+  .issue-search,
+  .worklog-search {
+    width: 100%;
+  }
+
+  .activity-summary,
+  .issue-summary,
+  .worklog-summary {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .issue-toolbar,
+  .issue-field-grid,
+  .worklog-toolbar,
+  .worklog-field-grid,
+  .worklog-editor-layout,
+  .worklog-link-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .worklog-detail-page-header > div {
+    justify-content: flex-start;
+  }
+
+  .worklog-markdown-field {
+    min-height: 340px;
+  }
+
+  .worklog-markdown-editor,
+  .worklog-markdown-preview {
+    min-height: 270px;
+  }
+
+  .issue-dialog-overlay {
+    align-items: stretch;
+    padding: 12px;
+  }
+
+  .issue-dialog {
+    width: 100%;
+    max-height: calc(100vh - 24px);
+  }
+
+  .issue-dialog-actions {
+    align-items: stretch;
+    flex-direction: column-reverse;
+  }
+
+  .issue-dialog-actions button {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .issue-row {
+    grid-template-columns: 34px minmax(0, 1fr);
+  }
+
+  .issue-status-badge {
+    justify-self: start;
+    grid-column: 2;
+  }
+
+  .change-review-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .change-review-heading button {
+    width: 100%;
+  }
+
+  .change-review-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .change-review-row {
+    grid-template-columns: 1fr;
+  }
+
+  .change-review-row > span {
+    justify-self: start;
+  }
+
+  .change-review-row li {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .activity-row {
+    grid-template-columns: 38px minmax(0, 1fr);
+  }
+
+  .activity-meta {
+    grid-column: 2;
+    justify-items: start;
+  }
+
+  .dashboard-panel {
+    padding: 12px;
+  }
+
+  .phase-row,
+  .load-row {
+    grid-template-columns: 1fr;
+  }
+
+  .phase-progress > span,
+  .load-meter > span {
+    text-align: left;
+  }
+
+  .calendar-header,
+  .milestone-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .calendar-layout,
+  .milestone-layout {
+    padding: 10px;
+  }
+
+  .calendar-side {
+    order: -1;
+  }
+
+  .milestone-gate-item {
+    grid-template-columns: 8px minmax(0, 1fr);
+  }
+
+  .milestone-gate-item small {
+    grid-column: 2;
+    white-space: normal;
+  }
+
+  .month-grid {
+    min-width: 720px;
+  }
+
+  .calendar-main {
+    overflow: auto;
+  }
+
+  .gantt-shell {
+    grid-template-columns: 360px minmax(560px, 1fr);
+    overflow: auto;
+  }
+
+  .task-inspector,
+  .create-sheet,
+  .project-create-sheet,
+  .project-settings-sheet,
+  .project-import-sheet,
+  .save-review-sheet {
+    right: 12px;
+    left: 12px;
+    width: auto;
+  }
+
+  .project-settings-sheet,
+  .project-create-sheet,
+  .project-import-sheet,
+  .save-review-sheet {
+    top: 72px;
+  }
+
+  .project-template-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .import-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .csv-mapping-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .save-review-message {
+    grid-template-columns: 1fr;
+  }
+
+  .member-create-grid,
+  .member-settings-row,
+  .team-member-checks label {
+    grid-template-columns: 1fr;
+  }
+
+  .master-settings-summary,
+  .team-master-layout,
+  .weekday-toggle-grid,
+  .calendar-holiday-create {
+    grid-template-columns: 1fr;
+  }
+
+  .team-create-control,
+  .team-master-row {
+    grid-template-columns: 1fr;
+  }
+
+  .member-settings-avatar,
+  .team-member-checks label > span {
+    justify-self: start;
+  }
+
+  .member-availability-editor {
+    grid-column: 1;
+  }
+
+  .member-availability-create {
+    grid-template-columns: 1fr;
+  }
+
+  .resource-suggestion-card {
+    align-items: stretch;
+    grid-template-columns: 1fr;
+  }
+
+  .resource-header,
+  .resource-header-actions,
+  .resource-scope-note {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .resource-scope-toggle {
+    width: 100%;
+  }
+
+  .resource-scope-toggle button {
+    flex: 1;
+  }
+
+  .resource-scope-note span {
+    white-space: normal;
+  }
+
+  .resource-suggestion-impact {
+    justify-items: start;
+  }
+
+  .resource-suggestion-actions {
+    justify-content: flex-start;
+  }
+
+  .resource-share-candidates {
+    grid-template-columns: 1fr;
+  }
+
+  .resource-share-button {
+    width: 100%;
+    max-width: none;
+  }
+
+  .shortcut-sheet {
+    top: 76px;
+    width: calc(100vw - 24px);
+  }
+
+  .shortcut-groups {
+    grid-template-columns: 1fr;
+  }
+
+  .shortcut-group.is-wide {
+    grid-column: auto;
+  }
+
+  .shortcut-group.is-wide dl {
+    grid-template-columns: 1fr;
+  }
+
+  .shortcut-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}

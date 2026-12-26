@@ -2,7 +2,7 @@ import { queryOptions } from "@tanstack/react-query";
 
 import { listDailyReportReminders, listDailyReports } from "../../../data/dailyReportRepository";
 
-export const dailyReportQueryKeys = {
+const dailyReportQueryKeys = {
   all: ["daily-reports"] as const,
   list: ["daily-reports", "list"] as const,
   reminders: (refreshKey: string) => ["daily-reports", "reminders", refreshKey] as const,

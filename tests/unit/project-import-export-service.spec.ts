@@ -1,6 +1,5 @@
 import { expect, test } from "@playwright/test";
 
-import { calendar, members, project, tasks, teams } from "../../frontend/src/data/mockSchedule";
 import type {
   ScheduleSnapshot,
   ScheduleWorkspace,
@@ -8,6 +7,7 @@ import type {
 import { createProjectExportFile } from "../../frontend/src/features/projects/lib/projectExportService";
 import { prepareProjectImport } from "../../frontend/src/features/projects/lib/projectImportService";
 import type { PendingProjectImport } from "../../frontend/src/types/projectImport";
+import { calendar, members, project, tasks, teams } from "../fixtures/schedule";
 
 const schedule: ScheduleSnapshot = {
   calendar,

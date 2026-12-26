@@ -34,19 +34,7 @@ export type ResetMemberPasswordInput = {
   passwordResetRequired: boolean;
 };
 
-function getAuthenticatedHeaders() {
-  return {};
-}
-
 export const authRepository = {
-  clearSession() {
-    // セッションはHttpOnly Cookieで管理するため、ブラウザー側に削除対象はありません。
-  },
-
-  getAccessToken() {
-    return null;
-  },
-
   async getCurrentUser() {
     try {
       return await requestJson<AuthUser>("/auth/me");
@@ -80,9 +68,7 @@ export const authRepository = {
   },
 
   async listMembersWithAccounts() {
-    return requestJson<Member[]>("/auth/members", {
-      headers: getAuthenticatedHeaders(),
-    });
+    return requestJson<Member[]>("/auth/members", {});
   },
 
   async saveMemberAccount(memberId: string, input: SaveMemberAccountInput) {
@@ -90,7 +76,6 @@ export const authRepository = {
       `/auth/members/${encodeURIComponent(memberId)}/account`,
       {
         body: JSON.stringify(input),
-        headers: getAuthenticatedHeaders(),
         method: "PUT",
       },
     );
@@ -101,7 +86,6 @@ export const authRepository = {
       `/auth/members/${encodeURIComponent(memberId)}/reset-password`,
       {
         body: JSON.stringify(input),
-        headers: getAuthenticatedHeaders(),
         method: "POST",
       },
     );
