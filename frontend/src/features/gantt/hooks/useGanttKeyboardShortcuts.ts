@@ -11,7 +11,7 @@ type UseGanttKeyboardShortcutsOptions = {
   hasTaskClipboard: boolean;
   onChangeTab: (tab: ViewTab) => void;
   onClearTaskSelection: () => void;
-  onCancelDateCascade: () => void;
+  onCloseBlockingDialog: () => void;
   onCloseCreateSheet: () => void;
   onCloseFilter: () => void;
   onCloseProjectCreateSheet: () => void;
@@ -43,7 +43,7 @@ type UseGanttKeyboardShortcutsOptions = {
   onShiftSelectedTasks: (deltaDays: number) => void;
   onShowToday: () => void;
   onUndo: () => void;
-  pendingDateCascade: boolean;
+  blockingDialogOpen: boolean;
   pendingProjectImport: boolean;
   pendingTaskCsvImport: boolean;
   selectedTaskId: string | null;
@@ -71,7 +71,7 @@ export function useGanttKeyboardShortcuts({
   hasTaskClipboard,
   onChangeTab,
   onClearTaskSelection,
-  onCancelDateCascade,
+  onCloseBlockingDialog,
   onCloseCreateSheet,
   onCloseFilter,
   onCloseProjectCreateSheet,
@@ -103,7 +103,7 @@ export function useGanttKeyboardShortcuts({
   onShiftSelectedTasks,
   onShowToday,
   onUndo,
-  pendingDateCascade,
+  blockingDialogOpen,
   pendingProjectImport,
   pendingTaskCsvImport,
   selectedTaskId,
@@ -256,11 +256,11 @@ export function useGanttKeyboardShortcuts({
 
       const key = event.key.toLowerCase();
       const commandKey = event.metaKey || event.ctrlKey;
-      if (pendingDateCascade) {
-        // 日程変更の確認中は、確定前の計画を保存・取り消し・編集させません。
+      if (blockingDialogOpen) {
+        // 日程変更の確認中などは、背後の計画を保存・取り消し・編集させません。
         if (event.key === "Escape") {
           event.preventDefault();
-          onCancelDateCascade();
+          onCloseBlockingDialog();
         } else if (commandKey && (key === "s" || key === "z")) {
           event.preventDefault();
         }
@@ -531,7 +531,7 @@ export function useGanttKeyboardShortcuts({
     hasTaskClipboard,
     onChangeTab,
     onClearTaskSelection,
-    onCancelDateCascade,
+    onCloseBlockingDialog,
     onCloseCreateSheet,
     onCloseFilter,
     onCloseProjectCreateSheet,
@@ -563,7 +563,7 @@ export function useGanttKeyboardShortcuts({
     onShiftSelectedTasks,
     onShowToday,
     onUndo,
-    pendingDateCascade,
+    blockingDialogOpen,
     pendingProjectImport,
     pendingTaskCsvImport,
     selectedTaskId,

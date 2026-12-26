@@ -29,6 +29,10 @@ COMPASS_DATA_DIR=/data COMPASS_BACKUP_DIR=/backups ./scripts/backup.sh
 
 添付アップロードとDB更新を完全に同一時点へ揃える必要がある場合は、メンテナンス表示中に実行してください。日次バックアップに加えて世代管理と別ストレージへの転送を設定し、四半期ごとに復元試験を行います。
 
+## AI連携（MCP）
+
+初期状態では無効です。有効にする前の確認事項と設定は[AI連携（MCP）](mcp.md)を参照してください。
+
 ## PostgreSQL
 
 本番環境でPostgreSQLを使用する場合は、次の環境変数を設定します。起動時にPostgreSQL専用Migrationが自動適用されます。

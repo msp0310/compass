@@ -310,7 +310,7 @@ public sealed class AuthService(ScheduleDbContext db)
         return Guid.NewGuid().ToString("N");
     }
 
-    /// <summary>指定ユーザーの既存セッションを無効化します。</summary>
+    /// <summary>指定ユーザーの既存セッションとアクセスキーを無効化します。</summary>
     private async Task RevokeUserSessionsAsync(string userId, CancellationToken cancellationToken)
     {
         var now = DateTimeOffset.UtcNow.ToString("O");
@@ -320,6 +320,15 @@ public sealed class AuthService(ScheduleDbContext db)
         foreach (var session in sessions)
         {
             session.RevokedAt = now;
+        }
+
+        // 端末やパスワードの漏えいに備えた操作でもあるため、AI連携用のキーも一緒に無効化します。
+        var accessTokens = await db.PersonalAccessTokens
+            .Where(entity => entity.UserId == userId && entity.RevokedAt == null)
+            .ToListAsync(cancellationToken);
+        foreach (var accessToken in accessTokens)
+        {
+            accessToken.RevokedAt = now;
         }
     }
 

@@ -34,6 +34,22 @@ public sealed class AuthSessionEntity
     public UserEntity? User { get; set; }
 }
 
+/// <summary>AIツールなどから本人の権限で案件を扱うためのアクセスキーです。キーはハッシュだけを保存します。</summary>
+public sealed class PersonalAccessTokenEntity
+{
+    [Key]
+    public string Id { get; set; } = "";
+    public string UserId { get; set; } = "";
+    public string Name { get; set; } = "";
+    public string TokenHash { get; set; } = "";
+    public bool CanWrite { get; set; }
+    public string CreatedAt { get; set; } = "";
+    public string ExpiresAt { get; set; } = "";
+    public string? LastUsedAt { get; set; }
+    public string? RevokedAt { get; set; }
+    public UserEntity? User { get; set; }
+}
+
 /// <summary>チームマスターの永続化エンティティです。</summary>
 public sealed class TeamEntity
 {

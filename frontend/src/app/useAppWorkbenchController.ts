@@ -116,11 +116,13 @@ export function useAppWorkbenchController({
     pendingTaskCsvImport,
     setPendingProjectImport,
     setPendingTaskCsvImport,
+    setShowAiConnection,
     setShowCreateSheet,
     setShowProjectCreateSheet,
     setShowResetConfirm,
     setShowSaveReview,
     setShowShortcutHelp,
+    showAiConnection,
     showCreateSheet,
     showProjectCreateSheet,
     showResetConfirm,
@@ -613,7 +615,10 @@ export function useAppWorkbenchController({
     hasTaskClipboard: Boolean(taskClipboardRef.current || taskClipboard),
     onChangeTab: changeTab,
     onClearTaskSelection: clearTaskSelection,
-    onCancelDateCascade: taskActions.dateCascade.cancel,
+    onCloseBlockingDialog: () => {
+      taskActions.dateCascade.cancel();
+      setShowAiConnection(false);
+    },
     onCloseCreateSheet: () => setShowCreateSheet(false),
     onCloseFilter: () => setFilterOpen(false),
     onCloseProjectCreateSheet: () => setShowProjectCreateSheet(false),
@@ -655,7 +660,7 @@ export function useAppWorkbenchController({
     onShiftSelectedTasks: taskActions.shiftSelectedTasksByDays,
     onShowToday: () => setTodaySignal((value) => value + 1),
     onUndo: undo,
-    pendingDateCascade: taskActions.dateCascade.pending != null,
+    blockingDialogOpen: taskActions.dateCascade.pending != null || showAiConnection,
     pendingProjectImport: pendingProjectImport != null,
     pendingTaskCsvImport: pendingTaskCsvImport != null,
     selectedTaskId,
@@ -682,6 +687,8 @@ export function useAppWorkbenchController({
   const showMainProjectViews = !showMasterSettings && !showProjectSettings && !showHelpPage;
 
   return {
+    setShowAiConnection,
+    showAiConnection,
     lastSavedAt,
     localDraftChangeSummary,
     activeActivityEntries,

@@ -413,6 +413,50 @@ namespace Schedule.Api.Infrastructure.PostgresMigrations
                     b.ToTable("Members");
                 });
 
+            modelBuilder.Entity("Schedule.Api.Domain.PersonalAccessTokenEntity", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("text");
+
+                    b.Property<bool>("CanWrite")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("CreatedAt")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("ExpiresAt")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("LastUsedAt")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("RevokedAt")
+                        .HasColumnType("text");
+
+                    b.Property<string>("TokenHash")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TokenHash")
+                        .IsUnique();
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("PersonalAccessTokens");
+                });
+
             modelBuilder.Entity("Schedule.Api.Domain.PjmgtIntegrationSettingEntity", b =>
                 {
                     b.Property<string>("Id")
@@ -1169,6 +1213,17 @@ namespace Schedule.Api.Infrastructure.PostgresMigrations
                         .IsRequired();
 
                     b.Navigation("Calendar");
+                });
+
+            modelBuilder.Entity("Schedule.Api.Domain.PersonalAccessTokenEntity", b =>
+                {
+                    b.HasOne("Schedule.Api.Domain.UserEntity", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Schedule.Api.Domain.ProjectAssignmentEntity", b =>

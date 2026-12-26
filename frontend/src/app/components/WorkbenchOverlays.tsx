@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import { Suspense, useCallback } from "react";
 
 import { ToastViewport } from "../../components/ui/ToastViewport";
 import { OnboardingTour } from "../../features/onboarding/components/OnboardingTour";
@@ -6,6 +6,7 @@ import { tourScenarios } from "../../features/onboarding/tourScenarios";
 import type { AppWorkbenchController } from "../useAppWorkbenchController";
 import {
   BrabioTaskImportSheet,
+  AiConnectionDialog,
   CreateTaskSheet,
   DependencyCascadeDialog,
   ProjectCreateSheet,
@@ -27,6 +28,7 @@ export function WorkbenchOverlays({ controller }: WorkbenchOverlaysProps) {
     activeTab,
     activeTeam,
     activeTourId,
+    addToast,
     addProjectAttachment,
     applyPendingProjectImport,
     applyPendingTaskCsvImport,
@@ -52,11 +54,13 @@ export function WorkbenchOverlays({ controller }: WorkbenchOverlaysProps) {
     selectTaskFromSecondaryView,
     setPendingProjectImport,
     setPendingTaskCsvImport,
+    setShowAiConnection,
     setShowCreateSheet,
     setShowProjectCreateSheet,
     setShowResetConfirm,
     setShowSaveReview,
     setShowShortcutHelp,
+    showAiConnection,
     showCreateSheet,
     showMainProjectViews,
     showProjectCreateSheet,
@@ -75,6 +79,7 @@ export function WorkbenchOverlays({ controller }: WorkbenchOverlaysProps) {
     workspaceTaskChangeReview,
     hasUnsavedChanges,
   } = controller;
+  const closeAiConnection = useCallback(() => setShowAiConnection(false), [setShowAiConnection]);
 
   return (
     <>
@@ -163,6 +168,9 @@ export function WorkbenchOverlays({ controller }: WorkbenchOverlaysProps) {
             plan={taskActions.dateCascade.pending.plan}
             projectEnd={schedule.project.rangeEnd}
           />
+        ) : null}
+        {showAiConnection ? (
+          <AiConnectionDialog onClose={closeAiConnection} onToast={addToast} />
         ) : null}
         {showShortcutHelp ? <ShortcutHelpSheet onClose={() => setShowShortcutHelp(false)} /> : null}
         {showSaveReview ? (

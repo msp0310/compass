@@ -23,8 +23,8 @@ COMPASSの主な情報構造は `Team > Project > Task` です。
 - 外部APIはクライアント別APIキー、スコープ、案件許可リスト、流量制限で保護する
 - 案件一覧は軽量集計、タスク詳細は案件単位で取得する
 - 書き込みは`ETag`と`If-Match`で案件バージョンを検証し、既存の検証・監査サービスを経由する
-- 将来のMCPサーバーは固有の永続化処理を持たず、外部REST APIまたは同じApplication Serviceを目的別Toolから呼び出す
-- MCPの読み取りToolと書き込みToolを分け、計画変更など影響の大きい操作は利用者の意図確認を必須にする
+- MCPは固有の永続化処理を持たず、同じApplication Serviceを目的別Toolから呼び出す。個人のアクセスキーで認証し、画面と同じ権限で判定する（[詳細](mcp.md)）
+- MCPの更新には、更新を許可したキーと案件権限の両方を必要とする。計画変更など影響の大きい操作は、影響の確認と変更理由を必須にする
 
 ## 保存方針
 
@@ -42,15 +42,17 @@ COMPASSの主な情報構造は `Team > Project > Task` です。
 
 `backend/src/Schedule.Api/Application/Schedules/` で、案件スケジュールの読み書きを次のように分けています。
 
-| クラス                  | 責務                                         |
-| ----------------------- | -------------------------------------------- |
-| `ScheduleQueryService`  | 案件一覧、案件詳細、変更履歴の読み取り       |
-| `ScheduleService`       | 権限とバージョンの検証、保存の確定、監査ログ |
-| `ProjectPlanWriter`     | 要員、カレンダー、タスク計画の差分反映       |
-| `ProjectActivityWriter` | 課題、作業時間、コメントの差分反映           |
-| `TaskChangeRecorder`    | 分析用のタスク変更履歴の記録                 |
-| `SchedulePlanComparer`  | 権限外の計画変更の検出                       |
-| `TaskActualUpdater`     | 実績の入力規則と親行への集計                 |
+| クラス                     | 責務                                                      |
+| -------------------------- | --------------------------------------------------------- |
+| `ScheduleQueryService`     | 案件一覧、案件詳細、変更履歴の読み取り                    |
+| `ScheduleService`          | 権限とバージョンの検証、保存の確定、監査ログ              |
+| `ProjectPlanWriter`        | 要員、カレンダー、タスク計画の差分反映                    |
+| `ProjectActivityWriter`    | 課題、作業時間、コメントの差分反映                        |
+| `TaskChangeRecorder`       | 分析用のタスク変更履歴の記録                              |
+| `SchedulePlanComparer`     | 権限外の計画変更の検出                                    |
+| `ProjectActivityService`   | 課題・コメント・タスク日程の1件ずつの更新（AI連携で使用） |
+| `DependencyCascadePlanner` | 前提タスクの遅れに合わせた後続の移動案                    |
+| `TaskActualUpdater`        | 実績の入力規則と親行への集計                              |
 
 `...Writer`と`TaskChangeRecorder`はDbContextへ変更を積むだけで、保存の確定は`ScheduleService`だけが行います。
 

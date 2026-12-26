@@ -56,6 +56,7 @@ export type TopbarProps = {
   hasUnsavedChanges: boolean;
   notifications: TopbarNotification[];
   onFavoriteToggle: () => void;
+  onAiConnectionOpen: () => void;
   onLogout: () => Promise<void>;
   onRetryApiSync: () => void;
   onProjectChange: (projectId: string) => void;

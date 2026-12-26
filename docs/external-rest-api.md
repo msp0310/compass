@@ -105,14 +105,6 @@ curl -X PATCH \
 
 開発環境では`/openapi/v1.json`に外部APIも含まれます。クライアント生成時も`/api/external/v1`配下だけを外部契約として扱ってください。
 
-## MCPへの拡張
+## MCP
 
-将来のMCPでは、RESTのリソースをそのまま大量返却せず、目的別Toolへ変換します。
-
-- `list_projects`: 案件検索とページング
-- `get_project_overview`: 案件の目的・対象範囲・関連資料の取得
-- `get_project_tasks`: 指定案件のタスク取得
-- `update_task_actual`: 担当タスクの実績更新
-- `replace_task_plan`: PM/PL向け計画同期
-
-MCPサーバーには専用APIキーと限定スコープを発行し、利用者の意図確認が必要な書き込みToolは明示的に分離します。
+ClaudeなどのAIツールから読み取る場合は、個人の権限で動く[MCP連携](mcp.md)を使います。このページのAPIキーは、システム間のデータ連携専用です。

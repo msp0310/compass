@@ -165,7 +165,7 @@ npm run dev -- --port 5174
 
 [http://127.0.0.1:5174/](http://127.0.0.1:5174/) を開きます。Viteの`/api`プロキシは`http://127.0.0.1:5080`へ接続します。
 
-社内システムや将来のMCPサーバーから連携する場合は、[外部データ連携REST API](docs/external-rest-api.md)を参照してください。
+社内システムと連携する場合は[外部データ連携REST API](docs/external-rest-api.md)、ClaudeなどのAIツールから使う場合は[AI連携（MCP）](docs/mcp.md)を参照してください。
 
 ```bash
 # API health check
@@ -337,6 +337,7 @@ docs: READMEに連携ロードマップを追加
 - [`docs/databases/README.md`](docs/databases/README.md): データモデルとDB設計
 - [`docs/api-frontend-notes.md`](docs/api-frontend-notes.md): APIとフロントエンドの接続メモ
 - [`docs/frontend-architecture.md`](docs/frontend-architecture.md): フロントエンドの依存方向と責務境界
+- [`docs/mcp.md`](docs/mcp.md): ClaudeやChatGPTからの状況確認と更新
 - [`docs/operations.md`](docs/operations.md): 監視、バックアップ、PostgreSQL、復元
 - [`docs/roadmap.md`](docs/roadmap.md): 現在の到達点と次の開発候補
 - [`docs/archive/README.md`](docs/archive/README.md): 過去の検証記録

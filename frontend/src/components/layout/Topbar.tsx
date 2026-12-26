@@ -28,6 +28,7 @@ export function Topbar({
   hasUnsavedChanges,
   notifications,
   onFavoriteToggle,
+  onAiConnectionOpen,
   onLogout,
   onProjectChange,
   onProjectRestore,
@@ -93,6 +94,7 @@ export function Topbar({
         <TopbarAccount
           currentUser={currentUser}
           onClose={closeMenu}
+          onAiConnectionOpen={onAiConnectionOpen}
           onLogout={onLogout}
           onToggle={() => toggleMenu("account")}
           open={openMenu === "account"}

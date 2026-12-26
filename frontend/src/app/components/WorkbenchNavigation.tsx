@@ -85,6 +85,7 @@ export function WorkbenchTopbar({ controller }: WorkbenchNavigationProps) {
     restoreProject,
     retryApiSync,
     schedule,
+    setShowAiConnection,
     setShowResetConfirm,
     showHelpPage,
     showMasterSettings,
@@ -121,6 +122,7 @@ export function WorkbenchTopbar({ controller }: WorkbenchNavigationProps) {
       hasUnsavedChanges={hasUnsavedChanges}
       notifications={topbarNotifications}
       onFavoriteToggle={toggleFavoriteProject}
+      onAiConnectionOpen={() => setShowAiConnection(true)}
       onLogout={onLogout}
       onProjectChange={changeProject}
       onProjectRestore={restoreProject}

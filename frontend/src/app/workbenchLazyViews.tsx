@@ -134,3 +134,8 @@ export const ProjectOverviewPanel = lazy(() =>
     default: module.ProjectOverviewPanel,
   })),
 );
+export const AiConnectionDialog = lazy(() =>
+  import("../features/aiConnection/components/AiConnectionDialog").then((module) => ({
+    default: module.AiConnectionDialog,
+  })),
+);

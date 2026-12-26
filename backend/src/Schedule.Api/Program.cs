@@ -6,6 +6,7 @@ using Schedule.Api.Application;
 using Schedule.Api.Endpoints;
 using Schedule.Api.ExternalApi;
 using Schedule.Api.Infrastructure;
+using Schedule.Api.Mcp;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading.RateLimiting;
@@ -36,6 +37,14 @@ builder.Services.AddRateLimiter(options =>
         _ => new FixedWindowRateLimiterOptions
         {
             PermitLimit = externalPermitLimit,
+            QueueLimit = 0,
+            Window = TimeSpan.FromMinutes(1)
+        }));
+    options.AddPolicy("mcp", context => RateLimitPartition.GetFixedWindowLimiter(
+        (context.Items["CurrentUser"] as Schedule.Api.Contracts.AuthUserDto)?.Id ?? "unknown",
+        _ => new FixedWindowRateLimiterOptions
+        {
+            PermitLimit = 120,
             QueueLimit = 0,
             Window = TimeSpan.FromMinutes(1)
         }));
@@ -83,6 +92,9 @@ builder.Services.AddScoped<ProjectActivityWriter>();
 builder.Services.AddScoped<TaskChangeRecorder>();
 builder.Services.AddScoped<ScheduleService>();
 builder.Services.AddScoped<ProjectOverviewService>();
+builder.Services.AddScoped<ProjectStatusService>();
+builder.Services.AddScoped<ProjectActivityService>();
+builder.Services.AddCompassMcp(builder.Configuration);
 builder.Services.AddScoped<AttachmentService>();
 builder.Services.AddScoped<DailyReportService>();
 builder.Services.AddOptions<ExternalApiOptions>()
@@ -125,6 +137,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseCors("frontend");
+// 利用者ごとに流量を制限するため、レート制限より先に認証します。
+app.UseMiddleware<McpAuthenticationMiddleware>();
 app.UseRateLimiter();
 app.UseResponseCompression();
 app.UseMiddleware<ExternalApiAuthenticationMiddleware>();
@@ -194,6 +208,8 @@ app.MapProjectOverviewEndpoints();
 app.MapDailyReportEndpoints();
 app.MapAdministrationEndpoints();
 app.MapPjmgtIntegrationEndpoints();
+app.MapPersonalAccessTokenEndpoints();
+app.MapCompassMcp();
 app.MapExternalApiEndpoints();
 // TanStack Routerの直接アクセスでも、Viteで生成したSPAの入口を返します。
 app.MapFallbackToFile("index.html");
@@ -241,7 +257,8 @@ static bool RequiresAuthentication(HttpRequest request)
         return false;
     }
 
-    if (request.Path.StartsWithSegments(ExternalApiAuthenticationMiddleware.RoutePrefix))
+    if (request.Path.StartsWithSegments(ExternalApiAuthenticationMiddleware.RoutePrefix) ||
+        request.Path.StartsWithSegments(McpAuthenticationMiddleware.RoutePrefix))
     {
         return false;
     }

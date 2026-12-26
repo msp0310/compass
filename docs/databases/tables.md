@@ -47,6 +47,27 @@
 - 一意: `TokenHash`
 - 検索: `UserId`, `ExpiresAt`
 
+## PersonalAccessTokens
+
+AIツールなどから本人の権限で案件を扱うためのアクセスキーです。キーはハッシュだけを保存します。
+
+| 列         | 型     | NULL | 主キー |
+| ---------- | ------ | ---- | ------ |
+| Id         | string |      | ○      |
+| UserId     | string |      |        |
+| Name       | string |      |        |
+| TokenHash  | string |      |        |
+| CanWrite   | bool   |      |        |
+| CreatedAt  | string |      |        |
+| ExpiresAt  | string |      |        |
+| LastUsedAt | string | 可   |        |
+| RevokedAt  | string | 可   |        |
+
+インデックス:
+
+- 一意: `TokenHash`
+- 検索: `UserId`
+
 ## Teams
 
 チームマスターの永続化エンティティです。

@@ -1,18 +1,24 @@
-import { ArrowRightOnRectangleIcon, UserCircleIcon } from "@heroicons/react/24/outline";
+import {
+  ArrowRightOnRectangleIcon,
+  SparklesIcon,
+  UserCircleIcon,
+} from "@heroicons/react/24/outline";
 
 import type { TopbarAuthUser } from "./types";
 
 type TopbarAccountProps = {
   currentUser: TopbarAuthUser;
+  onAiConnectionOpen: () => void;
   onClose: () => void;
   onLogout: () => Promise<void>;
   onToggle: () => void;
   open: boolean;
 };
 
-/** ログイン中ユーザーの要約とログアウト操作を表示します。 */
+/** ログイン中ユーザーの要約とAI連携の設定、ログアウト操作を表示します。 */
 export function TopbarAccount({
   currentUser,
+  onAiConnectionOpen,
   onClose,
   onLogout,
   onToggle,
@@ -41,6 +47,17 @@ export function TopbarAccount({
               <small>{currentUser.role}</small>
             </div>
           </div>
+          <button
+            className="subtle-action full"
+            onClick={() => {
+              onClose();
+              onAiConnectionOpen();
+            }}
+            type="button"
+          >
+            <SparklesIcon />
+            AI連携
+          </button>
           <button
             className="subtle-action full"
             onClick={() => {

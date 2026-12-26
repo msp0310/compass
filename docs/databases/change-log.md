@@ -17,3 +17,4 @@
 - 初版で予定していた `activity_logs`、`task_comments`、`task_links`、`task_checklist_items` などの個別テーブルは作らず、JSON列または端末内の履歴として実装している。
 - `task_schedule_changes` は `ScheduleChangeLogs` として実装している。
 - 案件概要（`ProjectOverviews`）とリンク集（`ProjectLinks`）を追加した。日程の編集と競合させないため、`Projects`の列にはせず独立したバージョンで保存する。
+- AI連携で使う個人のアクセスキー（`PersonalAccessTokens`）を追加した。画面用の`AuthSessions`とは用途と有効期限が異なるため分ける。

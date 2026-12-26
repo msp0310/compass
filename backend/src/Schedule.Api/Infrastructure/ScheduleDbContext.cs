@@ -8,6 +8,7 @@ public class ScheduleDbContext(DbContextOptions options) : DbContext(options)
 {
     public DbSet<UserEntity> Users => Set<UserEntity>();
     public DbSet<AuthSessionEntity> AuthSessions => Set<AuthSessionEntity>();
+    public DbSet<PersonalAccessTokenEntity> PersonalAccessTokens => Set<PersonalAccessTokenEntity>();
     public DbSet<TeamEntity> Teams => Set<TeamEntity>();
     public DbSet<TeamMemberEntity> TeamMembers => Set<TeamMemberEntity>();
     public DbSet<MemberEntity> Members => Set<MemberEntity>();
@@ -43,6 +44,8 @@ public class ScheduleDbContext(DbContextOptions options) : DbContext(options)
             .HasFilter("\"MemberId\" IS NOT NULL");
         modelBuilder.Entity<AuthSessionEntity>().HasIndex(entity => entity.TokenHash).IsUnique();
         modelBuilder.Entity<AuthSessionEntity>().HasIndex(entity => new { entity.UserId, entity.ExpiresAt });
+        modelBuilder.Entity<PersonalAccessTokenEntity>().HasIndex(entity => entity.TokenHash).IsUnique();
+        modelBuilder.Entity<PersonalAccessTokenEntity>().HasIndex(entity => entity.UserId);
         modelBuilder.Entity<TeamEntity>()
             .HasIndex(entity => new { entity.ExternalSource, entity.ExternalId })
             .IsUnique()
@@ -63,6 +66,12 @@ public class ScheduleDbContext(DbContextOptions options) : DbContext(options)
         modelBuilder.Entity<AuthSessionEntity>()
             .HasOne(entity => entity.User)
             .WithMany(entity => entity.Sessions)
+            .HasForeignKey(entity => entity.UserId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<PersonalAccessTokenEntity>()
+            .HasOne(entity => entity.User)
+            .WithMany()
             .HasForeignKey(entity => entity.UserId)
             .OnDelete(DeleteBehavior.Cascade);
 
