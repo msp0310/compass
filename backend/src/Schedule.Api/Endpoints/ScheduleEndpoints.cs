@@ -32,7 +32,7 @@ public static class ScheduleEndpoints
 
         api.MapGet("/workspace/summary", async (
             HttpContext context,
-            ScheduleService schedules,
+            ScheduleQueryService schedules,
             CancellationToken cancellationToken) =>
         {
             var user = GetCurrentUser(context);
@@ -43,7 +43,7 @@ public static class ScheduleEndpoints
 
         api.MapGet("/projects/summary", async (
             HttpContext context,
-            ScheduleService schedules,
+            ScheduleQueryService schedules,
             CancellationToken cancellationToken) =>
         {
             var user = GetCurrentUser(context);
@@ -55,7 +55,7 @@ public static class ScheduleEndpoints
         api.MapGet("/projects/{projectId}/schedule", async (
             string projectId,
             HttpContext context,
-            ScheduleService schedules,
+            ScheduleQueryService schedules,
             CancellationToken cancellationToken) =>
         {
             var user = GetCurrentUser(context);
@@ -185,7 +185,7 @@ public static class ScheduleEndpoints
             string projectId,
             HttpContext context,
             ProjectAuthorizationService authorization,
-            ScheduleService schedules,
+            ScheduleQueryService schedules,
             CancellationToken cancellationToken) =>
         {
             var user = GetCurrentUser(context);

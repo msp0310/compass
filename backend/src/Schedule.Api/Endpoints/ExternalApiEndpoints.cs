@@ -26,7 +26,7 @@ public static class ExternalApiEndpoints
 
         api.MapGet("/projects", async (
             HttpContext context,
-            ScheduleService schedules,
+            ScheduleQueryService schedules,
             [FromQuery] string? teamId,
             [FromQuery] string? lifecycleStatus,
             [FromQuery] string? query,
@@ -61,7 +61,7 @@ public static class ExternalApiEndpoints
         api.MapGet("/projects/{projectId}", async (
             string projectId,
             HttpContext context,
-            ScheduleService schedules,
+            ScheduleQueryService schedules,
             CancellationToken cancellationToken) =>
         {
             var client = GetClient(context);
@@ -78,7 +78,7 @@ public static class ExternalApiEndpoints
         api.MapGet("/projects/{projectId}/tasks", async (
             string projectId,
             HttpContext context,
-            ScheduleService schedules,
+            ScheduleQueryService schedules,
             CancellationToken cancellationToken) =>
         {
             var client = GetClient(context);
