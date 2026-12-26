@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import test from "node:test";
+
+import { test } from "@playwright/test";
 
 import {
   buildTaskChildrenMap,
@@ -8,9 +9,9 @@ import {
   getReorderRootIds,
   getTaskRowReorderMode,
   sortTaskRowsPreservingHierarchy,
-} from "../src/features/gantt/lib/taskTableModel.ts";
-import { buildDependencyPath } from "../src/features/gantt/lib/timelineGeometry.ts";
-import type { Member, ScheduleTask, TaskRow } from "../src/types/schedule.ts";
+} from "../../frontend/src/features/gantt/lib/taskTableModel";
+import { buildDependencyPath } from "../../frontend/src/features/gantt/lib/timelineGeometry";
+import type { Member, ScheduleTask, TaskRow } from "../../frontend/src/types/schedule";
 
 function task(id: string, parentId: string | null): ScheduleTask {
   return { id, parentId } as ScheduleTask;
@@ -19,6 +20,7 @@ function task(id: string, parentId: string | null): ScheduleTask {
 function row(id: string, parentId: string | null, depth: number, title: string): TaskRow {
   return {
     assigneeIds: [],
+    color: "#89b7ff",
     depth,
     end: "2026-07-31",
     id,
@@ -26,8 +28,10 @@ function row(id: string, parentId: string | null, depth: number, title: string):
     progress: 0,
     start: "2026-07-01",
     status: "notStarted",
+    hasChildren: false,
     title,
-  } as TaskRow;
+    type: "task",
+  };
 }
 
 test("階層ソートは子タスクを親の直後に保持する", () => {

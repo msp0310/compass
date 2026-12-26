@@ -32,6 +32,8 @@ test("10万段のタスク階層を安全に平坦化し、担当者で絞り込
   const elapsedMs = performance.now() - startedAt;
 
   expect(rows).toHaveLength(100_000);
-  expect(matchedRows).toHaveLength(1);
+  // 階層を保って表示するため、一致した末端だけでなく祖先行もすべて残ります。
+  expect(matchedRows).toHaveLength(100_000);
+  expect(matchedRows.at(-1)?.assigneeIds).toEqual(["target-member"]);
   expect(elapsedMs, `階層展開と絞り込みが${elapsedMs.toFixed(1)}msかかりました`).toBeLessThan(1000);
 });

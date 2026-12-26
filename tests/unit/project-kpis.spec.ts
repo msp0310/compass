@@ -1,13 +1,14 @@
 import assert from "node:assert/strict";
-import test from "node:test";
 
-import { buildProjectKpis } from "../src/features/analysis/model/projectKpis.ts";
+import { test } from "@playwright/test";
+
+import { buildProjectKpis } from "../../frontend/src/features/analysis/model/projectKpis";
 import type {
   CalendarDefinition,
   ProjectWorkLog,
   ScheduleChangeLog,
   ScheduleTask,
-} from "../src/types/schedule.ts";
+} from "../../frontend/src/types/schedule";
 
 const calendar: CalendarDefinition = {
   holidays: [],

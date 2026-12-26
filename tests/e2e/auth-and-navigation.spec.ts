@@ -32,7 +32,8 @@ async function loginApi(request: APIRequestContext) {
 
 async function showSeedPlanningPeriod(workload: Locator) {
   const now = new Date();
-  const seedYear = 2025;
+  // 1年分の表示範囲に、サンプル案件の期間(2025年5〜7月)が入る開始年を選びます。
+  const seedYear = now.getMonth() <= 4 ? 2025 : 2024;
   const delta = now.getFullYear() - seedYear;
   const buttonName = delta >= 0 ? "前の期間" : "次の期間";
   for (let index = 0; index < Math.abs(delta); index += 1) {
@@ -132,7 +133,7 @@ test.describe("COMPASSの認証とプロジェクト導線", () => {
   test("権限に応じた全操作ツアーを最後まで進められる", async ({ page }) => {
     await login(page);
     const scenarios = ["基本操作", "ガント操作", "メンバー向け", "PM・PL向け", "管理者向け"];
-    const mainNavigation = page.getByRole("complementary", { name: "メインナビゲーション" });
+    const mainNavigation = page.getByRole("complementary", { name: "全体ナビゲーション" });
 
     for (const scenarioTitle of scenarios) {
       await mainNavigation.getByRole("button", { name: "ヘルプ", exact: true }).click();
@@ -329,7 +330,9 @@ test.describe("COMPASSの認証とプロジェクト導線", () => {
     await page.goto("/projects/crm-integration/issues");
 
     await expect(page).toHaveURL(/\/projects\/crm-integration\/issues$/);
-    await expect(page.getByRole("heading", { name: "CRM連携基盤構築", level: 1 })).toBeVisible();
+    await expect(
+      page.getByRole("complementary", { name: "選択中案件 CRM連携基盤構築 のメニュー" }),
+    ).toBeVisible();
     await expect(page.getByRole("region", { name: "課題管理" })).toBeVisible();
   });
 
@@ -668,14 +671,17 @@ test.describe("COMPASSの認証とプロジェクト導線", () => {
       hasText: "販売管理システム刷新",
     });
     await projectCard.getByRole("button", { name: "Ganttへ" }).click();
-    await page.getByRole("button", { name: "分析", exact: true }).click();
+    await page
+      .getByRole("complementary", { name: "全体ナビゲーション" })
+      .getByRole("button", { name: "分析", exact: true })
+      .click();
     await expect(page.getByLabel("分析のサブメニュー")).toBeVisible();
     await page.getByRole("button", { name: "プロジェクト分析", exact: true }).click();
     await expect(page.getByLabel("分析のサブメニュー")).toHaveCount(0);
     const projectAnalysis = page.getByRole("region", { name: "プロジェクト分析" });
     await expect(projectAnalysis).toBeVisible();
     await expect(projectAnalysis.locator(".analysis-data-status")).toContainText(
-      "実績タスク状態・進捗・日程変更は最新入力値",
+      "実績タスク状態・進捗・完了日・作業時間は最新入力値",
     );
     await expect(projectAnalysis.locator(".analysis-data-status")).toContainText(
       "予測バーンダウンは現在進捗からの線形補間",

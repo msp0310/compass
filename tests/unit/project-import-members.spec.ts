@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
-import test from "node:test";
 
-import type { TaskCsvImportDraft } from "../src/data/projectImport/types.ts";
-import { resolveTaskImportMembers } from "../src/features/projects/lib/projectImportMembers.ts";
-import type { Member } from "../src/types/schedule.ts";
+import { test } from "@playwright/test";
+
+import type { TaskCsvImportDraft } from "../../frontend/src/data/projectImport/types";
+import { resolveTaskImportMembers } from "../../frontend/src/features/projects/lib/projectImportMembers";
+import type { Member } from "../../frontend/src/types/schedule";
 
 function member(id: string, name: string): Member {
   return {

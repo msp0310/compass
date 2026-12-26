@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
-import test from "node:test";
 
-import { buildCalendarDateStrip } from "../src/features/calendar/model/calendarView.ts";
-import type { CalendarDefinition, ScheduleTask } from "../src/types/schedule.ts";
+import { test } from "@playwright/test";
+
+import { buildCalendarDateStrip } from "../../frontend/src/features/calendar/model/calendarView";
+import type { CalendarDefinition, ScheduleTask } from "../../frontend/src/types/schedule";
 
 const calendar: CalendarDefinition = {
   holidays: [],

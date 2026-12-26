@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
-import test from "node:test";
 
-import { getActiveTeamMembers, getAssignableMembers } from "../src/lib/members.ts";
-import type { Member } from "../src/types/schedule.ts";
+import { test } from "@playwright/test";
+
+import { getActiveTeamMembers, getAssignableMembers } from "../../frontend/src/lib/members";
+import type { Member } from "../../frontend/src/types/schedule";
 
 test("日報のチームメンバーには退職者を含めない", () => {
   const members = [

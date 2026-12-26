@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
-import test from "node:test";
 
-import { filterTaskRows } from "../src/lib/schedule/taskRows.ts";
-import type { ScheduleFilters, TaskRow, TaskType } from "../src/types/schedule.ts";
+import { test } from "@playwright/test";
+
+import { filterTaskRows } from "../../frontend/src/lib/schedule/taskRows";
+import type { ScheduleFilters, TaskRow, TaskType } from "../../frontend/src/types/schedule";
 
 const statuses: ScheduleFilters["statuses"] = {
   delayed: true,
