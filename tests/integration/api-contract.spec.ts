@@ -624,3 +624,40 @@ test("案件の作業ログへ添付ファイルを保存・取得・削除で�
     expect(deleteResponse.status()).toBe(204);
   }
 });
+
+test("既存案件のカレンダーを複製して案件を作成できる", async ({ request }) => {
+  const session = await login(request);
+  const sourceResponse = await request.get("/api/projects/crm-integration/schedule");
+  const source = (await sourceResponse.json()) as {
+    calendar: { holidays: unknown[]; id: string };
+    members: unknown[];
+    project: Record<string, unknown>;
+  };
+
+  const projectId = `calendar-copy-${Date.now()}`;
+  const created = await request.post("/api/projects", {
+    data: {
+      calendar: source.calendar,
+      expectedVersion: null,
+      issues: [],
+      members: source.members,
+      project: {
+        ...source.project,
+        assignments: [],
+        id: projectId,
+        name: "カレンダー複製の確認",
+        staffingDemands: [],
+        workspace: "カレンダー複製の確認",
+      },
+      tasks: [],
+      workLogs: [],
+    },
+    headers: csrfHeaders(session),
+  });
+  expect(created.ok(), await created.text()).toBe(true);
+
+  const copyResponse = await request.get(`/api/projects/${projectId}/schedule`);
+  const copy = (await copyResponse.json()) as typeof source;
+  expect(copy.calendar.id).not.toBe(source.calendar.id);
+  expect(copy.calendar.holidays).toEqual(source.calendar.holidays);
+});

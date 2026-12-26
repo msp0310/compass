@@ -113,7 +113,10 @@ public sealed class AdministrationService(
             throw new ProjectAccessDeniedException();
 
         var project = ScheduleMapper.ToEntity(request.Project, 1);
-        project.Calendar = ScheduleMapper.ToEntity(request.Calendar, project.Id);
+        // 画面は既存案件のカレンダーを複製して送るため、IDは案件ごとに振り直します。
+        project.Calendar = ScheduleMapper.ToEntity(
+            request.Calendar with { Id = $"calendar-{project.Id}" },
+            project.Id);
         project.Tasks = request.Tasks.Select((task, index) => ScheduleMapper.ToEntity(task, project.Id, index)).ToList();
         project.Issues = (request.Issues ?? []).Select(issue => ScheduleMapper.ToEntity(issue, project.Id)).ToList();
         project.WorkLogs = (request.WorkLogs ?? []).Select(log => ScheduleMapper.ToEntity(log, project.Id)).ToList();
