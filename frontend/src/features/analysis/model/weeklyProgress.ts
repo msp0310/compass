@@ -1,4 +1,4 @@
-import { addDays, parseDate, toDateKey } from "../../../lib/schedule/dates";
+import { addDays, endOfWeek, parseDate, startOfWeek, toDateKey } from "../../../lib/schedule/dates";
 import type {
   Member,
   ProjectIssue,
@@ -222,6 +222,12 @@ function createWeekRows(projectStart: string, projectEnd: string): WeeklyProgres
     cursor = addDays(cursor, 7);
   }
   return rows;
+}
+
+/** 指定日を含む週の月曜日と日曜日を返します。 */
+export function getWeekRange(dateKey: string): [string, string] {
+  const date = parseDate(dateKey);
+  return [toDateKey(startOfWeek(date)), toDateKey(endOfWeek(date))];
 }
 
 function getWeekStartKey(value: string) {

@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 
 import type { ScheduleSnapshot } from "../../../data/scheduleRepository";
+import { shiftDateKey } from "../../../lib/schedule/dates";
 import type { DailyReport, Member } from "../../../types/schedule";
 import { getTeamDailyReportDay, getTeamReportDateOptions } from "../model/dailyReports";
 import { TeamDailyReportSummary } from "./TeamDailyReportSummary";
@@ -53,9 +54,7 @@ export function TeamDailyReportsView({
   const ownReport = day.reportByMember.get(currentMemberId);
 
   function moveDate(days: number) {
-    const date = new Date(`${selectedDate}T00:00:00`);
-    date.setDate(date.getDate() + days);
-    setSelectedDate(date.toISOString().slice(0, 10));
+    setSelectedDate(shiftDateKey(selectedDate, days));
     setSelectedMemberIds(new Set());
   }
 
