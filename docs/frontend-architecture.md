@@ -224,6 +224,9 @@ repository呼び出しはController Hookだけが行い、編集コンポーネ�
 - `useAppWorkbenchController`: feature Controllerを統合し、画面へ渡すView Modelと名前付き操作を公開する
 - `useSavedDraftState`: 未保存判定の基準となる、最後に保存した内容を管理する
 - `useWorkbenchSave`: 未保存差分、保存前確認、API送信、離脱警告を一つの保存境界にまとめる
+- `saveWithMerge`: 409のときに最新版を取得し、変更を合わせて送り直す。同じ項目が重なれば選択待ちとして返す
+- `useAdoptLatestSchedule`: 未保存の編集を残したまま、案件を最新版へ更新する。日報の提出後や実績更新後もここを通す
+- `useNewerSchedule`: 他の人やAIの保存を検知し、取り込む操作を提供する
 - `useProjectRouteSync` / `useSharedLinkNotice`: URLの案件と表示中の案件を同期し、共有リンクの結果を通知する
 - `useTaskDeepNavigation`: 分析や健全性レポートから該当タスク・画面へ移動する
 - `AppWorkbenchView`: Sidebar、Topbar、MainViews、Overlaysの配置だけを担当する
@@ -267,6 +270,7 @@ repository呼び出しはController Hookだけが行い、編集コンポーネ�
 | --------------------- | ------------------------------------------------------------------------------ |
 | `lib/schedule/`       | 日付、稼働日、タイムライン、行の平坦化と絞り込み、依存関係、担当配分、負荷集計 |
 | `lib/tasks/`          | タスクの作成、日程変更、階層、並べ替え、複製・貼り付け、親行の集計             |
+| `lib/scheduleMerge/`  | 編集前・自分・最新の3つを比べる統合規則と、競合・循環の検出                    |
 | `lib/changeReview/`   | 保存前後のタスク差分と設定差分                                                 |
 | `data/projectImport/` | JSON、CSV、Brabio XLSXの形式別の読み取りと、共通の検証                         |
 

@@ -4,6 +4,7 @@ import { apiScheduleRepository } from "../../../data/apiScheduleRepository";
 
 export const projectQueryKeys = {
   all: ["projects"] as const,
+  latestVersion: (projectId: string) => ["projects", "latest-version", projectId] as const,
   schedule: (projectId: string) => ["projects", "schedule", projectId] as const,
   schedules: ["projects", "schedule"] as const,
   workspaceSummary: ["projects", "workspace-summary"] as const,

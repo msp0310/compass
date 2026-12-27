@@ -1,4 +1,5 @@
 import type { AppWorkbenchController } from "../useAppWorkbenchController";
+import { NewerScheduleNotice } from "./NewerScheduleNotice";
 import { WorkbenchMainViews } from "./WorkbenchMainViews";
 import { WorkbenchSidebar, WorkbenchTopbar } from "./WorkbenchNavigation";
 import { WorkbenchOverlays } from "./WorkbenchOverlays";
@@ -9,7 +10,8 @@ type AppWorkbenchViewProps = {
 
 /** 認証後シェルを構成し、各領域の描画責務を専用コンポーネントへ委譲します。 */
 export function AppWorkbenchView({ controller }: AppWorkbenchViewProps) {
-  const { loadingProjectId, teamResourcesLoading } = controller;
+  const { hasNewerSchedule, isTakingLatest, loadingProjectId, takeLatest, teamResourcesLoading } =
+    controller;
 
   return (
     <div className="app-shell">
@@ -22,6 +24,9 @@ export function AppWorkbenchView({ controller }: AppWorkbenchViewProps) {
           </div>
         ) : null}
         <WorkbenchTopbar controller={controller} />
+        {hasNewerSchedule ? (
+          <NewerScheduleNotice isTakingLatest={isTakingLatest} onTakeLatest={() => takeLatest()} />
+        ) : null}
         <WorkbenchMainViews controller={controller} />
       </main>
       <WorkbenchOverlays controller={controller} />

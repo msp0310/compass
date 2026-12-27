@@ -13,6 +13,7 @@ import {
   ProjectImportSheet,
   ResetDraftDialog,
   SaveReviewDialog,
+  ScheduleConflictDialog,
   ShortcutHelpSheet,
   TaskCsvImportSheet,
   TaskInspector,
@@ -33,15 +34,18 @@ export function WorkbenchOverlays({ controller }: WorkbenchOverlaysProps) {
     applyPendingProjectImport,
     applyPendingTaskCsvImport,
     calendarAware,
+    cancelMerge,
     closeTaskInspector,
     closeTour,
     configChangeReview,
+    confirmMerge,
     createProject,
     deleteProjectAttachment,
     dismissToast,
     importExistingProject,
     lastSavedAt,
     localDraftChangeSummary,
+    mergeConflicts,
     nextProjectIndex,
     pendingProjectImport,
     pendingTaskCsvImport,
@@ -182,6 +186,13 @@ export function WorkbenchOverlays({ controller }: WorkbenchOverlaysProps) {
             project={schedule.project}
             review={taskChangeReview}
             scopeLabel={saveScopeLabel}
+          />
+        ) : null}
+        {mergeConflicts ? (
+          <ScheduleConflictDialog
+            conflicts={mergeConflicts}
+            onClose={cancelMerge}
+            onConfirm={confirmMerge}
           />
         ) : null}
         {showResetConfirm ? (

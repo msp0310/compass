@@ -13,6 +13,7 @@ import {
   mergeProjectScopedSavedDraft,
 } from "./appState";
 import type { ApiSyncState } from "./appTypes";
+import { type AdoptLatestSchedule, useNewerSchedule } from "./useLatestSchedule";
 import type { SavedDraftState } from "./useSavedDraftState";
 import { useScheduleSync } from "./useScheduleSync";
 import { useWorkbenchDraftModel } from "./useWorkbenchDraftModel";
@@ -20,6 +21,7 @@ import { useWorkbenchDraftModel } from "./useWorkbenchDraftModel";
 type UseWorkbenchSaveOptions = {
   activeTab: ViewTab;
   addToast: (input: ToastInput) => void;
+  adoptLatest: AdoptLatestSchedule;
   appendActivityEntry: (entry: ActivityLogEntry) => Record<string, ActivityLogEntry[]>;
   createActivityEntry: (input: ActivityInput) => ActivityLogEntry;
   currentReviewSchedules: ScheduleSnapshot[];
@@ -37,6 +39,7 @@ type UseWorkbenchSaveOptions = {
 export function useWorkbenchSave({
   activeTab,
   addToast,
+  adoptLatest,
   appendActivityEntry,
   createActivityEntry,
   currentReviewSchedules,
@@ -95,18 +98,29 @@ export function useWorkbenchSave({
   const hasUnsavedChangesRef = useRef(hasUnsavedChanges);
   const taskChangeReviewRef = useRef(taskChangeReview);
   const configChangeReviewRef = useRef(configChangeReview);
-  const { retryApiSync, scheduleApiSync } = useScheduleSync({
+  const { cancelMerge, confirmMerge, mergeConflicts, retryApiSync, scheduleApiSync } =
+    useScheduleSync({
+      addToast,
+      adoptLatest,
+      apiSyncState,
+      hasUnsavedChangesRef,
+      requestSaveDraft,
+      saveOperationIdRef,
+      savedDraftRef,
+      setApiSyncState,
+      setLastSavedAt,
+      setSavedSignature,
+      setSavedWorkspace,
+      setWorkspace,
+    });
+
+  const newerSchedule = useNewerSchedule({
     addToast,
-    apiSyncState,
-    hasUnsavedChangesRef,
-    requestSaveDraft,
-    saveOperationIdRef,
-    savedDraftRef,
-    setApiSyncState,
-    setLastSavedAt,
-    setSavedSignature,
-    setSavedWorkspace,
-    setWorkspace,
+    adoptLatest,
+    // 自分の保存で版が進んだだけの間は、他の人の更新として知らせません。
+    enabled: isProjectSaveScope && apiSyncState.status !== "sending",
+    projectId: schedule.project.id,
+    version: schedule.project.version,
   });
 
   useEffect(() => {
@@ -197,5 +211,14 @@ export function useWorkbenchSave({
     setSaveRequestId((value) => value + 1);
   }
 
-  return { ...draftModel, requestSaveDraft, retryApiSync, saveDraft };
+  return {
+    ...draftModel,
+    ...newerSchedule,
+    cancelMerge,
+    confirmMerge,
+    mergeConflicts,
+    requestSaveDraft,
+    retryApiSync,
+    saveDraft,
+  };
 }

@@ -12,6 +12,11 @@ export class ApiRequestError extends Error {
   }
 }
 
+/** 読み込んだ後に他の人が保存していたため、更新できなかったかを返します。 */
+export function isVersionConflict(error: unknown) {
+  return error instanceof ApiRequestError && error.status === 409;
+}
+
 /** 認証ヘッダーなどを受け取り、共通のAPI JSON通信を実行します。 */
 export async function requestJson<T>(
   path: string,

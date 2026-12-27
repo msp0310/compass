@@ -24,7 +24,6 @@ import { useToastQueue } from "../hooks/useToastQueue";
 import { countMemberAssignments } from "../lib/members";
 import { getProgressStats } from "../lib/schedule/taskStatus";
 import { buildScheduleHealthReport } from "../lib/scheduleHealth";
-import { mergeScheduleIntoWorkspace } from "../lib/scheduleWorkspace";
 import { type TaskPasteMode } from "../lib/tasks/taskClipboard";
 import { normalizeSummaryTasks } from "../lib/tasks/taskSummary";
 import type { AppInitialState } from "./appTypes";
@@ -32,6 +31,7 @@ import { useProjectRouteSync } from "./routing/useProjectRouteSync";
 import { useSharedLinkNotice } from "./routing/useSharedLinkNotice";
 import { useWorkbenchRouting } from "./routing/useWorkbenchRouting";
 import { useDailyReportReminders } from "./useDailyReportReminders";
+import { useAdoptLatestSchedule } from "./useLatestSchedule";
 import { useSavedDraftState } from "./useSavedDraftState";
 import { useTaskDeepNavigation } from "./useTaskDeepNavigation";
 import { useTeamScheduleLoading } from "./useTeamScheduleLoading";
@@ -184,6 +184,12 @@ export function useAppWorkbenchController({
       })),
     [taskHistories, workspace.schedules],
   );
+  const adoptLatest = useAdoptLatestSchedule({
+    currentSchedules: currentReviewSchedules,
+    replaceProject,
+    savedState,
+    setWorkspace,
+  });
 
   const { collapsedIds, ganttColumns, projectMembers, resourceWeeks, timeline, visibleRows } =
     useWorkbenchGanttModel({
@@ -284,11 +290,9 @@ export function useAppWorkbenchController({
     ? commitTasks
     : () => addToast({ title: "計画の編集権限がありません", tone: "warning" });
   const updateTaskActual = useTaskActualUpdater({
-    onReplaceProject: replaceProject,
+    onSaved: adoptLatest,
     onToast: addToast,
-    projectId: schedule.project.id,
-    projectVersion: schedule.project.version,
-    setWorkspace,
+    schedule,
     tasks,
   });
   const taskActions = useTaskActions({
@@ -494,21 +498,28 @@ export function useAppWorkbenchController({
     ],
   );
   const {
+    cancelMerge,
     configChangeReview,
+    confirmMerge,
+    hasNewerSchedule,
     hasUnsavedChanges,
+    isTakingLatest,
     localDraftChangeSummary,
+    mergeConflicts,
     requestSaveDraft,
     retryApiSync,
     saveDraft,
     saveScopeLabel,
     syncQueueItems,
     syncStatus,
+    takeLatest,
     taskChangeReview,
     workspaceConfigChangeReview,
     workspaceTaskChangeReview,
   } = useWorkbenchSave({
     activeTab,
     addToast,
+    adoptLatest,
     appendActivityEntry,
     createActivityEntry,
     currentReviewSchedules,
@@ -529,10 +540,10 @@ export function useAppWorkbenchController({
           apiScheduleRepository.getProjectSchedule(projectId),
         ),
       );
-      setWorkspace((current) => loadedSchedules.reduce(mergeScheduleIntoWorkspace, current));
-      mergeSavedSchedules(loadedSchedules);
+      // 同じ項目を編集中の案件は変えません。保存するときに、残すほうを選んでもらいます。
+      loadedSchedules.forEach((latest) => adoptLatest(latest));
     },
-    [mergeSavedSchedules],
+    [adoptLatest],
   );
   const teamResourcesLoading = useTeamScheduleLoading({
     activeTab,
@@ -617,6 +628,7 @@ export function useAppWorkbenchController({
     onClearTaskSelection: clearTaskSelection,
     onCloseBlockingDialog: () => {
       taskActions.dateCascade.cancel();
+      cancelMerge();
       setShowAiConnection(false);
     },
     onCloseCreateSheet: () => setShowCreateSheet(false),
@@ -660,7 +672,8 @@ export function useAppWorkbenchController({
     onShiftSelectedTasks: taskActions.shiftSelectedTasksByDays,
     onShowToday: () => setTodaySignal((value) => value + 1),
     onUndo: undo,
-    blockingDialogOpen: taskActions.dateCascade.pending != null || showAiConnection,
+    blockingDialogOpen:
+      taskActions.dateCascade.pending != null || mergeConflicts != null || showAiConnection,
     pendingProjectImport: pendingProjectImport != null,
     pendingTaskCsvImport: pendingTaskCsvImport != null,
     selectedTaskId,
@@ -687,6 +700,12 @@ export function useAppWorkbenchController({
   const showMainProjectViews = !showMasterSettings && !showProjectSettings && !showHelpPage;
 
   return {
+    cancelMerge,
+    confirmMerge,
+    hasNewerSchedule,
+    isTakingLatest,
+    mergeConflicts,
+    takeLatest,
     setShowAiConnection,
     showAiConnection,
     lastSavedAt,
