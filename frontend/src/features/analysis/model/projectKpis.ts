@@ -1,4 +1,4 @@
-import { daysInclusive } from "../../../lib/schedule/dates";
+import { daysInclusive, timestampToDateKey } from "../../../lib/schedule/dates";
 import { getWorkingDays } from "../../../lib/schedule/workingDays";
 import type {
   CalendarDefinition,
@@ -169,7 +169,7 @@ function getCompletionDateByTaskId(changeLogs: ScheduleChangeLog[]) {
     if (!current || current.changedAt < log.changedAt) {
       completionDateByTaskId.set(log.taskId, {
         changedAt: log.changedAt,
-        date: log.changedAt.slice(0, 10),
+        date: timestampToDateKey(log.changedAt),
       });
     }
   });

@@ -6,6 +6,7 @@ import {
   diffDays,
   formatShortDate,
   parseDate,
+  timestampToDateKey,
   toDateKey,
 } from "../../lib/schedule/dates";
 import { getWorkingDays } from "../../lib/schedule/workingDays";
@@ -145,7 +146,7 @@ export function BurndownChart({
       <small className="burndown-note">
         現在予測は、現在の進捗から終了日までを線形に補間した参考値です。
         {hasBaseline && baselineCapturedAt
-          ? ` 基準計画: ${formatShortDate(baselineCapturedAt.slice(0, 10))}`
+          ? ` 基準計画: ${formatShortDate(timestampToDateKey(baselineCapturedAt))}`
           : " 基準計画が未設定のため、期間内に均等消化する参考線と比較しています。"}
       </small>
     </section>

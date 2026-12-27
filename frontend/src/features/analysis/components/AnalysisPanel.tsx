@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 
 import { BurndownChart } from "../../../components/charts/BurndownChart";
+import { timestampToDateKey } from "../../../lib/schedule/dates";
 import { hasDependencyAlert } from "../../../lib/schedule/dependencies";
 import { getProgressStats } from "../../../lib/schedule/taskStatus";
 import type {
@@ -97,7 +98,7 @@ export function AnalysisPanel({
           </strong>
           <span>
             {hasBaseline && baselineCapturedAt
-              ? `基準計画 ${formatDate(baselineCapturedAt)}`
+              ? `基準計画 ${formatDate(timestampToDateKey(baselineCapturedAt))}`
               : baselineTaskCount > 0
                 ? `基準計画 一部設定（${baselineTaskCount}/${stats.total}件）`
                 : "基準計画 未設定"}
@@ -265,7 +266,7 @@ export function AnalysisPanel({
           <div className="analysis-baseline-content">
             <p>
               {baselineCapturedAt
-                ? `最終設定 ${formatDate(baselineCapturedAt)}`
+                ? `最終設定 ${formatDate(timestampToDateKey(baselineCapturedAt))}`
                 : "まだ基準計画が設定されていません。"}
             </p>
             <small>
