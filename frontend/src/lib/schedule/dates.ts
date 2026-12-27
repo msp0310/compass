@@ -15,6 +15,16 @@ export function toDateKey(date: Date): string {
   return `${year}-${month}-${day}`;
 }
 
+/** 保存済みの日時を、端末のタイムゾーンでの日付キーへ変換します。 */
+export function timestampToDateKey(value: string): string {
+  const date = new Date(value);
+  // 日付だけの値はUTCの0時と解釈されるため変換せず、不正な値も元の表記を残します。
+  if (value.length <= 10 || Number.isNaN(date.getTime())) {
+    return value.slice(0, 10);
+  }
+  return toDateKey(date);
+}
+
 /** 端末のタイムゾーンでの今日を返します。 */
 export function getTodayKey(): string {
   return toDateKey(new Date());
