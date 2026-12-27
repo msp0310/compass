@@ -1,3 +1,4 @@
+import { toDateKey } from "../../../lib/schedule/dates";
 import type {
   Member,
   ProjectIssue,
@@ -89,7 +90,7 @@ export function createBlankWorkLogDraft(
     category: "maintenance",
     createdAt: now,
     createdBy: currentUser.name,
-    date: now.slice(0, 10),
+    date: toDateKey(new Date(now)),
     hours: 1,
     id: "worklog-draft",
     memberId: members[0]?.id ?? "",

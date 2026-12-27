@@ -6,6 +6,7 @@ import type {
   ScheduleTask,
   TaskInspectorFocusTarget,
 } from "../../../types/schedule";
+import { getWeekRange } from "../model/weeklyProgress";
 import { WeeklyProgressSummary } from "./WeeklyProgressSummary";
 
 type WeeklyReportPanelProps = {
@@ -34,7 +35,7 @@ export function WeeklyReportPanel({
   todayKey,
   workLogs,
 }: WeeklyReportPanelProps) {
-  const [weekStart, weekEnd] = weekRange(todayKey);
+  const [weekStart, weekEnd] = getWeekRange(todayKey);
   const dailyReportLogs = workLogs.filter(
     (log) => log.dailyReportId && log.date >= weekStart && log.date <= weekEnd,
   );
@@ -107,14 +108,4 @@ export function WeeklyReportPanel({
       />
     </section>
   );
-}
-
-function weekRange(dateKey: string): [string, string] {
-  const date = new Date(`${dateKey}T00:00:00`);
-  const day = date.getDay() || 7;
-  const start = new Date(date);
-  start.setDate(date.getDate() - day + 1);
-  const end = new Date(start);
-  end.setDate(start.getDate() + 6);
-  return [start.toISOString().slice(0, 10), end.toISOString().slice(0, 10)];
 }

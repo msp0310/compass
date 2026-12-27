@@ -1,4 +1,5 @@
 import type { ScheduleSnapshot } from "../../../data/scheduleRepository";
+import { toDateKey } from "../../../lib/schedule/dates";
 import type { ScheduleTask, Team } from "../../../types/schedule";
 
 type ProjectExportFormat = "csv" | "json";
@@ -9,8 +10,9 @@ export function createProjectExportFile(
   schedule: ScheduleSnapshot,
   tasks: ScheduleTask[],
   team?: Team,
+  now = new Date(),
 ) {
-  const exportDate = new Date().toISOString().slice(0, 10);
+  const exportDate = toDateKey(now);
   const fileBase = `${schedule.project.workspace}-${exportDate}`;
   if (format === "json") {
     return {

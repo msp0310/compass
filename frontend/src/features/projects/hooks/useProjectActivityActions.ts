@@ -1,6 +1,7 @@
 import { type Dispatch, type SetStateAction, useCallback } from "react";
 
 import type { ScheduleWorkspace } from "../../../data/scheduleRepository";
+import { getTodayKey } from "../../../lib/schedule/dates";
 import type {
   ActivityCategory,
   ActivityTone,
@@ -144,7 +145,7 @@ export function useProjectActivityActions({
         category: patch.category ?? "maintenance",
         createdAt: now,
         createdBy: patch.createdBy ?? currentUserName,
-        date: patch.date ?? now.slice(0, 10),
+        date: patch.date ?? getTodayKey(),
         hours: patch.hours ?? 0,
         id: workLogId,
         issueId: patch.issueId,

@@ -4,6 +4,10 @@ export function parseDate(value: string): Date {
   return new Date(`${value}T00:00:00`);
 }
 
+/**
+ * 端末のタイムゾーンでの日付キーを返します。
+ * toISOString() はUTCへ変換するため、日本時間の9時より前は前日の日付になります。
+ */
 export function toDateKey(date: Date): string {
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, "0");
@@ -20,6 +24,11 @@ export function addDays(date: Date, days: number): Date {
   const next = new Date(date);
   next.setDate(next.getDate() + days);
   return next;
+}
+
+/** 日付キーを指定日数だけ前後へ移動します。 */
+export function shiftDateKey(dateKey: string, days: number): string {
+  return toDateKey(addDays(parseDate(dateKey), days));
 }
 
 export function addMonths(date: Date, months: number): Date {
